@@ -144,11 +144,11 @@ module.exports = class MyDevice extends OAuth2Device {
           }
         }
         // check if data is very old
-        if ((Date.now() - this.lastPoll) > 61 * 60 * 1000) this.setUnavailable('No updates from device').catch((error) => this.error(error));
+        if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) this.setUnavailable('No updates from device').catch((error) => this.error(error));
       } catch (error) {
         this.error(error);
         // check if data is very old
-        if ((Date.now() - this.lastPoll) > 61 * 60 * 1000) this.setUnavailable('No updates from device').catch((error) => this.error(error));
+        if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) this.setUnavailable('No updates from device').catch((error) => this.error(error));
       }
     };
     this.homey.on('everyXminutes', this.eventListenerEveryXminutes);
