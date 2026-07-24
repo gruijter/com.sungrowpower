@@ -66,6 +66,53 @@ module.exports = class SungrowApp extends OAuth2App {
     this.log('Sungrow app has been initialized with OAuth2');
   }
 
+  saveOAuth2Client({ configId, sessionId, client }) {
+    super.saveOAuth2Client({ configId, sessionId, client });
+
+    const token = client.getToken();
+    if (!token || !token.access_token) return;
+
+    const sourcePsList = Array.isArray(token.auth_ps_list) ? token.auth_ps_list : null;
+    if (!sourcePsList || sourcePsList.length === 0) return;
+
+    try {
+      const savedSessions = this.getSavedOAuth2Sessions();
+      let updated = false;
+
+      for (const [sId, sess] of Object.entries(savedSessions)) {
+        if (sId !== sessionId && sess) {
+          const isSameRegion = (sess.configId === configId || (configId === 'default' && sess.configId === 'eu') || (configId === 'eu' && sess.configId === 'default'));
+          const targetPsList = sess.token && Array.isArray(sess.token.auth_ps_list) ? sess.token.auth_ps_list : null;
+          const isSameAccount = isSameRegion && targetPsList && sourcePsList.some((id) => targetPsList.includes(id));
+
+          if (isSameAccount) {
+            this.log(`Syncing fresh OAuth2 token from session '${sessionId}' to session '${sId}' (Account PS: ${sourcePsList.join(',')})`);
+            sess.token = (token.toJSON ? token.toJSON() : token);
+            updated = true;
+
+            try {
+              if (this.hasOAuth2Client({ configId: sess.configId, sessionId: sId })) {
+                const activeClient = this.getOAuth2Client({ configId: sess.configId, sessionId: sId });
+                if (activeClient) {
+                  activeClient.setToken({ token });
+                }
+              }
+            } catch (err) {
+              // Ignore if client is not instantiated yet
+            }
+          }
+        }
+      }
+
+      if (updated) {
+        this.homey.settings.set('OAuth2Sessions', savedSessions);
+        this.log(`Successfully synced fresh token across all devices for account (${sourcePsList.join(',')})`);
+      }
+    } catch (err) {
+      this.error('Error syncing OAuth2 token across sessions:', err);
+    }
+  }
+
   // Register one OAuth2 config per iSolarCloud region. The driver's pick_region pair step
   // selects which configId a new pairing uses, swapping gateway + authorization host together.
   //
