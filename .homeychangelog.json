@@ -1,4 +1,7 @@
 {
+  "2.0.1": {
+    "en": "Addedn data fallback logic when iHomeManager is installed. Increase unavailable timeout to 24 hrs."
+  },
   "2.0.0": {
     "en": "Added support for multiple accounts and regions (EU, AU, International). Fixed showing non-owned systems. Added improved rate limit handling. Added translations. Fixed minor memory leaks."
   },
