@@ -135,12 +135,48 @@ module.exports = class MyDevice extends OAuth2Device {
         }
         // poll device data
         if (this.deviceType !== 'plant') {
-          const devicesInfo = await this.driver.pollDeviceType({
-            client: this.oAuth2Client, psKeyList: [this.psKey], pointIdList: this.pointIdList, deviceType: this.deviceType,
-          });
-          const deviceInfo = devicesInfo.find((info) => info.device_point.ps_key === this.psKey);
-          if (deviceInfo) {
-            this.handleData(deviceInfo.device_point).catch((error) => this.error(error));
+          let data = null;
+          if (this.driver.id === 'meter' && this.usePlantFallback) {
+            const [devicesInfo, plantData] = await Promise.all([
+              this.driver.pollDeviceType({
+                client: this.oAuth2Client, psKeyList: [this.psKey], pointIdList: this.pointIdList, deviceType: this.deviceType,
+              }),
+              this.driver.pollPlants({
+                client: this.oAuth2Client, psIdList: [this.psId], pointIdList: ['83033', '83024', '83022', '83105', '83075'],
+              }).catch((error) => this.error(error)),
+            ]);
+            const deviceInfo = devicesInfo.find((info) => info.device_point.ps_key === this.psKey);
+            if (deviceInfo) {
+              data = { ...deviceInfo.device_point };
+              if (plantData && plantData.length > 0) {
+                Object.assign(data, plantData[0]);
+              }
+              if (data.p13149 !== null && data.p13149 !== undefined) {
+                this.usePlantFallback = false;
+              }
+            }
+          } else {
+            const devicesInfo = await this.driver.pollDeviceType({
+              client: this.oAuth2Client, psKeyList: [this.psKey], pointIdList: this.pointIdList, deviceType: this.deviceType,
+            });
+            const deviceInfo = devicesInfo.find((info) => info.device_point.ps_key === this.psKey);
+            if (deviceInfo) {
+              data = { ...deviceInfo.device_point };
+              if (this.driver.id === 'meter' && (data.p13149 === null || data.p13149 === undefined)) {
+                this.usePlantFallback = true;
+                const plantData = await this.driver.pollPlants({
+                  client: this.oAuth2Client,
+                  psIdList: [this.psId],
+                  pointIdList: ['83033', '83024', '83022', '83105', '83075'],
+                }).catch((error) => this.error(error));
+                if (plantData && plantData.length > 0) {
+                  Object.assign(data, plantData[0]);
+                }
+              }
+            }
+          }
+          if (data) {
+            this.handleData(data).catch((error) => this.error(error));
           }
         }
         // check if data is very old
