@@ -191,12 +191,24 @@ module.exports = class MyDevice extends OAuth2Device {
       }
     };
     this.homey.on('everyXminutes', this.eventListenerEveryXminutes);
+
+    if (this.oAuth2Client) {
+      this.tokenUpdatedHandler = () => {
+        this.log('OAuth2 token updated, triggering immediate poll on', this.getName());
+        this.eventListenerEveryXminutes().catch((error) => this.error(error));
+      };
+      this.oAuth2Client.on('token_updated', this.tokenUpdatedHandler);
+    }
   }
 
   // remove listeners
   destroyListeners() {
     this.log('removing listeners', this.getName());
     if (this.eventListenerEveryXminutes) this.homey.removeListener('everyXminutes', this.eventListenerEveryXminutes);
+    if (this.tokenUpdatedHandler && this.oAuth2Client) {
+      this.oAuth2Client.removeListener('token_updated', this.tokenUpdatedHandler);
+      this.tokenUpdatedHandler = null;
+    }
   }
 
 };

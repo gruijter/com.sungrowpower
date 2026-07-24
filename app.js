@@ -95,6 +95,7 @@ module.exports = class SungrowApp extends OAuth2App {
                 const activeClient = this.getOAuth2Client({ configId: sess.configId, sessionId: sId });
                 if (activeClient) {
                   activeClient.setToken({ token });
+                  activeClient.emit('token_updated');
                 }
               }
             } catch (err) {
