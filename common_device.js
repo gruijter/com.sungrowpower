@@ -183,8 +183,11 @@ module.exports = class MyDevice extends OAuth2Device {
         if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) this.setUnavailable('No updates from device').catch((error) => this.error(error));
       } catch (error) {
         this.error(error);
-        // check if data is very old
-        if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) this.setUnavailable('No updates from device').catch((error) => this.error(error));
+        if (error.message && (error.message.includes('refresh token') || error.message.includes('invalid_grant'))) {
+          this.setUnavailable('Inloggen vereist. Herstel het apparaat.').catch((err) => this.error(err));
+        } else if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
+          this.setUnavailable('No updates from device').catch((err) => this.error(err));
+        }
       }
     };
     this.homey.on('everyXminutes', this.eventListenerEveryXminutes);
