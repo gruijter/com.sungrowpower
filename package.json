@@ -1,6 +1,6 @@
 {
   "name": "com.sungrowpower",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "main": "app.js",
   "engines": {
     "node": ">=22.0.0"
