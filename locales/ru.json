@@ -1,12 +1,20 @@
 {
   "Clean Power for All.": "Чистая энергия для всех.",
   "This will try to update the status of all devices immediately. Careful: too many updates will cause the server to temporarily block you.": "Это попытается немедленно обновить статус всех устройств. Осторожно: слишком много обновлений приведет к временной блокировке на сервере.",
-  "pair.pick_region.title": "Выберите ваш регион",
-  "pair.pick_region.intro": "Выберите регион iSolarCloud, к которому относится ваша учетная запись. Это определяет, какой шлюз и страница входа используются.",
-  "pair.regions.eu": "Европа",
-  "pair.regions.au": "Австралия",
-  "pair.regions.intl": "Международный",
-  "error.reauthorize_required": "Срок действия входа истёк. Восстановите это устройство, чтобы войти снова.",
-  "error.no_updates": "Нет обновлений от устройства",
-  "error.api_timeout": "iSolarCloud не ответил вовремя. Попробуйте ещё раз."
+  "pair": {
+    "pick_region": {
+      "title": "Выберите ваш регион",
+      "intro": "Выберите регион iSolarCloud, к которому относится ваша учетная запись. Это определяет, какой шлюз и страница входа используются."
+    },
+    "regions": {
+      "eu": "Европа",
+      "au": "Австралия",
+      "intl": "Международный"
+    }
+  },
+  "error": {
+    "reauthorize_required": "Срок действия входа истёк. Восстановите это устройство, чтобы войти снова.",
+    "no_updates": "Нет обновлений от устройства",
+    "api_timeout": "iSolarCloud не ответил вовремя. Попробуйте ещё раз."
+  }
 }

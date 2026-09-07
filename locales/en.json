@@ -1,12 +1,20 @@
 {
   "Clean Power for All.": "Clean Power for All.",
   "This will try to update the status of all devices immediately. Careful: too many updates will cause the server to temporarily block you.": "This will try to update the status of all devices immediately. Careful: too many updates will cause the server to temporarily block you.",
-  "pair.pick_region.title": "Select your region",
-  "pair.pick_region.intro": "Choose the iSolarCloud region your account belongs to. This determines which gateway and login page is used.",
-  "pair.regions.eu": "eu",
-  "pair.regions.au": "au",
-  "pair.regions.intl": "intl",
-  "error.reauthorize_required": "Login expired. Repair this device to log in again.",
-  "error.no_updates": "No updates from device",
-  "error.api_timeout": "iSolarCloud did not respond in time. Please try again."
+  "pair": {
+    "pick_region": {
+      "title": "Select your region",
+      "intro": "Choose the iSolarCloud region your account belongs to. This determines which gateway and login page is used."
+    },
+    "regions": {
+      "eu": "Europe",
+      "au": "Australia",
+      "intl": "International"
+    }
+  },
+  "error": {
+    "reauthorize_required": "Login expired. Repair this device to log in again.",
+    "no_updates": "No updates from device",
+    "api_timeout": "iSolarCloud did not respond in time. Please try again."
+  }
 }

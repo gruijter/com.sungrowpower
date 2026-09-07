@@ -1,12 +1,20 @@
 {
   "Clean Power for All.": "Schone energie voor iedereen.",
   "This will try to update the status of all devices immediately. Careful: too many updates will cause the server to temporarily block you.": "Dit probeert de status van alle apparaten direct bij te werken. Let op: te veel updates zorgen ervoor dat de server je tijdelijk blokkeert.",
-  "pair.pick_region.title": "Selecteer je regio",
-  "pair.pick_region.intro": "Kies de iSolarCloud-regio waartoe je account behoort. Dit bepaalt welke gateway en inlogpagina worden gebruikt.",
-  "pair.regions.eu": "Europa",
-  "pair.regions.au": "Australië",
-  "pair.regions.intl": "Internationaal",
-  "error.reauthorize_required": "Login verlopen. Herstel dit apparaat om opnieuw in te loggen.",
-  "error.no_updates": "Geen updates van apparaat",
-  "error.api_timeout": "iSolarCloud reageerde niet op tijd. Probeer het opnieuw."
+  "pair": {
+    "pick_region": {
+      "title": "Selecteer je regio",
+      "intro": "Kies de iSolarCloud-regio waartoe je account behoort. Dit bepaalt welke gateway en inlogpagina worden gebruikt."
+    },
+    "regions": {
+      "eu": "Europa",
+      "au": "Australië",
+      "intl": "Internationaal"
+    }
+  },
+  "error": {
+    "reauthorize_required": "Login verlopen. Herstel dit apparaat om opnieuw in te loggen.",
+    "no_updates": "Geen updates van apparaat",
+    "api_timeout": "iSolarCloud reageerde niet op tijd. Probeer het opnieuw."
+  }
 }

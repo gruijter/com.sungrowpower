@@ -1,12 +1,20 @@
 {
   "Clean Power for All.": "Ren strøm for alle.",
   "This will try to update the status of all devices immediately. Careful: too many updates will cause the server to temporarily block you.": "Dette vil prøve å oppdatere statusen for alle enheter umiddelbart. Forsiktig: for mange oppdateringer vil føre til at serveren midlertidig blokkerer deg.",
-  "pair.pick_region.title": "Velg din region",
-  "pair.pick_region.intro": "Velg iSolarCloud-regionen kontoen din tilhører. Dette bestemmer hvilken gateway og innloggingsside som brukes.",
-  "pair.regions.eu": "Europa",
-  "pair.regions.au": "Australia",
-  "pair.regions.intl": "Internasjonal",
-  "error.reauthorize_required": "Innloggingen er utløpt. Reparer denne enheten for å logge inn igjen.",
-  "error.no_updates": "Ingen oppdateringer fra enheten",
-  "error.api_timeout": "iSolarCloud svarte ikke i tide. Prøv igjen."
+  "pair": {
+    "pick_region": {
+      "title": "Velg din region",
+      "intro": "Velg iSolarCloud-regionen kontoen din tilhører. Dette bestemmer hvilken gateway og innloggingsside som brukes."
+    },
+    "regions": {
+      "eu": "Europa",
+      "au": "Australia",
+      "intl": "Internasjonal"
+    }
+  },
+  "error": {
+    "reauthorize_required": "Innloggingen er utløpt. Reparer denne enheten for å logge inn igjen.",
+    "no_updates": "Ingen oppdateringer fra enheten",
+    "api_timeout": "iSolarCloud svarte ikke i tide. Prøv igjen."
+  }
 }

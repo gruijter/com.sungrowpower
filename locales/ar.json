@@ -1,12 +1,20 @@
 {
   "Clean Power for All.": "طاقة نظيفة للجميع.",
   "This will try to update the status of all devices immediately. Careful: too many updates will cause the server to temporarily block you.": "سيحاول هذا تحديث حالة جميع الأجهزة على الفور. احذر: كثرة التحديثات ستؤدي إلى حظرك مؤقتًا من قبل الخادم.",
-  "pair.pick_region.title": "اختر منطقتك",
-  "pair.pick_region.intro": "اختر منطقة iSolarCloud التي ينتمي إليها حسابك. هذا يحدد البوابة وصفحة تسجيل الدخول المستخدمة.",
-  "pair.regions.eu": "أوروبا",
-  "pair.regions.au": "أستراليا",
-  "pair.regions.intl": "دولية",
-  "error.reauthorize_required": "انتهت صلاحية تسجيل الدخول. أصلح هذا الجهاز لتسجيل الدخول مرة أخرى.",
-  "error.no_updates": "لا توجد تحديثات من الجهاز",
-  "error.api_timeout": "لم يستجب iSolarCloud في الوقت المناسب. يرجى المحاولة مرة أخرى."
+  "pair": {
+    "pick_region": {
+      "title": "اختر منطقتك",
+      "intro": "اختر منطقة iSolarCloud التي ينتمي إليها حسابك. هذا يحدد البوابة وصفحة تسجيل الدخول المستخدمة."
+    },
+    "regions": {
+      "eu": "أوروبا",
+      "au": "أستراليا",
+      "intl": "دولية"
+    }
+  },
+  "error": {
+    "reauthorize_required": "انتهت صلاحية تسجيل الدخول. أصلح هذا الجهاز لتسجيل الدخول مرة أخرى.",
+    "no_updates": "لا توجد تحديثات من الجهاز",
+    "api_timeout": "لم يستجب iSolarCloud في الوقت المناسب. يرجى المحاولة مرة أخرى."
+  }
 }
