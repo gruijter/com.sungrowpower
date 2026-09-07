@@ -55,6 +55,104 @@
       "Omvormer",
       "Zonnepanelen",
       "PV"
+    ],
+    "de": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Wechselrichter",
+      "Solar",
+      "Solarmodule",
+      "PV"
+    ],
+    "fr": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Onduleur",
+      "Solaire",
+      "Panneaux solaires",
+      "PV"
+    ],
+    "it": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Inverter",
+      "Solare",
+      "Pannelli solari",
+      "PV"
+    ],
+    "es": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Inversor",
+      "Solar",
+      "Paneles solares",
+      "PV"
+    ],
+    "pl": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Falownik",
+      "Inwerter",
+      "Panele słoneczne",
+      "PV"
+    ],
+    "sv": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Växelriktare",
+      "Solceller",
+      "Solpaneler",
+      "PV"
+    ],
+    "no": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Vekselretter",
+      "Solceller",
+      "Solcellepanel",
+      "PV"
+    ],
+    "da": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Inverter",
+      "Vekselretter",
+      "Solceller",
+      "PV"
+    ],
+    "ru": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "Инвертор",
+      "Солнечные панели",
+      "PV"
+    ],
+    "ko": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "인버터",
+      "태양광",
+      "태양광 패널",
+      "PV"
+    ],
+    "ar": [
+      "sungrow",
+      "isolar",
+      "isolarcloud",
+      "عاكس",
+      "طاقة شمسية",
+      "ألواح شمسية",
+      "PV"
     ]
   },
   "category": [
