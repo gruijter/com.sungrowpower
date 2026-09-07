@@ -51,6 +51,7 @@ module.exports = class MyDevice extends OAuth2Device {
   async onOAuth2Init() {
     try {
       this.restarting = false;
+      this.lastPoll = this.lastPoll || Date.now();
       await this.setAvailable();
       this.startListeners();
 
@@ -62,12 +63,24 @@ module.exports = class MyDevice extends OAuth2Device {
       await this.eventListenerEveryXminutes().catch((error) => this.error(error));
       this.log(this.getName(), 'has been initialized');
     } catch (error) {
-      const msg = error.message && error.message.includes('"msg":') ? JSON.parse(error.message).msg : error;
+      const msg = error.message && error.message.includes('"msg":') ? JSON.parse(error.message).msg : (error && error.message) || String(error || 'Initialization failed');
       this.error(error);
-      this.setUnavailable(msg).catch(this.error);
+      this.setUnavailable(msg).catch((err) => this.error(err));
       this.restarting = false;
-      this.restartDevice(60 * 1000).catch((error) => this.error(error));
+      this.restartDevice(60 * 1000).catch((err) => this.error(err));
     }
+  }
+
+  _t(key, fallback) {
+    try {
+      if (this.homey && typeof this.homey.__ === 'function') {
+        const translated = this.homey.__(key);
+        if (translated && translated !== key) return translated;
+      }
+    } catch (err) {
+      // fall through
+    }
+    return fallback;
   }
 
   async onOAuth2Deleted() {
@@ -201,13 +214,15 @@ module.exports = class MyDevice extends OAuth2Device {
           }
         }
         // check if data is very old
-        if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) this.setUnavailable(this.homey.__('error.no_updates')).catch((error) => this.error(error));
+        if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
+          this.setUnavailable(this._t('error.no_updates', 'No updates from device')).catch((error) => this.error(error));
+        }
       } catch (error) {
         this.error(error);
         if (isReauthRequired(error)) {
-          this.setUnavailable(this.homey.__('error.reauthorize_required')).catch((err) => this.error(err));
+          this.setUnavailable(this._t('error.reauthorize_required', 'Login expired. Repair this device to log in again.')).catch((err) => this.error(err));
         } else if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
-          this.setUnavailable(this.homey.__('error.no_updates')).catch((err) => this.error(err));
+          this.setUnavailable(this._t('error.no_updates', 'No updates from device')).catch((err) => this.error(err));
         }
       } finally {
         this.isPolling = false;
@@ -231,7 +246,7 @@ module.exports = class MyDevice extends OAuth2Device {
 
       this.authFailedHandler = (reason) => {
         this.error('Authorization failed, re-authorization required:', reason);
-        this.setUnavailable(this.homey.__('error.reauthorize_required')).catch((err) => this.error(err));
+        this.setUnavailable(this._t('error.reauthorize_required', 'Login expired. Repair this device to log in again.')).catch((err) => this.error(err));
       };
       this.oAuth2Client.on('auth_failed', this.authFailedHandler);
     }
