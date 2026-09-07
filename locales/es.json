@@ -15,6 +15,7 @@
   "error": {
     "reauthorize_required": "Sesión caducada. Repare este dispositivo para volver a iniciar sesión.",
     "no_updates": "Sin actualizaciones del dispositivo",
-    "api_timeout": "iSolarCloud no respondió a tiempo. Inténtelo de nuevo."
+    "api_timeout": "iSolarCloud no respondió a tiempo. Inténtelo de nuevo.",
+    "rate_limited": "Demasiadas solicitudes (429). Inténtelo de nuevo más tarde."
   }
 }

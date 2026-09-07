@@ -15,6 +15,7 @@
   "error": {
     "reauthorize_required": "Innloggingen er utløpt. Reparer denne enheten for å logge inn igjen.",
     "no_updates": "Ingen oppdateringer fra enheten",
-    "api_timeout": "iSolarCloud svarte ikke i tide. Prøv igjen."
+    "api_timeout": "iSolarCloud svarte ikke i tide. Prøv igjen.",
+    "rate_limited": "For mange forespørsler (429). Prøv igjen senere."
   }
 }
