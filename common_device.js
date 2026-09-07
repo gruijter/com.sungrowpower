@@ -27,6 +27,19 @@ const sungrowPointMap = require('./lib/sungrowPointMap');
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
+// Two non-obvious rules govern every this.homey.__() + setUnavailable() pair below. Getting
+// either wrong leaves a broken device looking perfectly healthy, with nothing logged:
+//
+//  1. homey.__() resolves dots as a PATH, so locales/*.json must nest these keys
+//     ({ "error": { "reauthorize_required": ... } }). A flat "error.reauthorize_required"
+//     key packages and validates fine, then silently returns null at runtime.
+//  2. setUnavailable(null) is a silent no-op. getAvailable() flips to false locally, so the
+//     app believes it succeeded, while Homey keeps the device available with no message.
+//
+// Together those two hid a dead OAuth token behind stale readings. Verified on a Homey Pro
+// 2023 (2026-09-07): flat key -> msg=null -> available stayed true; nested key -> available
+// false with the message. Do not flatten these keys.
+
 // SungrowOAuth2Client flags this precisely on the error it throws; the message checks are a
 // fallback for failures raised elsewhere (e.g. straight from homey-oauth2app).
 const isReauthRequired = (error) => !!error && (error.reauthRequired === true

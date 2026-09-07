@@ -118,6 +118,12 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
             OAuth2ConfigId: configId,
           },
         }));
+      } catch (err) {
+        // The pair dialog shows this to the user, but without logging it a diagnostics report
+        // contains only a request and no outcome -- which is exactly the ambiguity that made the
+        // original stalled-body bug so hard to identify. Record it, then let it reach the dialog.
+        this.error('Pairing failed while listing devices:', (err && err.message) || err);
+        throw err;
       } finally {
         client.clearPairBudget();
       }
