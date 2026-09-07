@@ -9,7 +9,19 @@
     "cloud"
   ],
   "name": {
-    "en": "Sungrow"
+    "en": "Sungrow",
+    "nl": "Sungrow",
+    "de": "Sungrow",
+    "fr": "Sungrow",
+    "it": "Sungrow",
+    "es": "Sungrow",
+    "pl": "Sungrow",
+    "sv": "Sungrow",
+    "no": "Sungrow",
+    "da": "Sungrow",
+    "ru": "Sungrow",
+    "ko": "Sungrow",
+    "ar": "Sungrow"
   },
   "description": {
     "en": "Clean Power for All.",
@@ -23,7 +35,8 @@
     "da": "Ren strøm til alle.",
     "ru": "Чистая энергия для всех.",
     "ko": "모두를 위한 깨끗한 에너지.",
-    "ar": "طاقة نظيفة للجميع."
+    "ar": "طاقة نظيفة للجميع.",
+    "nl": "Schone energie voor iedereen."
   },
   "brandColor": "#ff7900",
   "tags": {
@@ -427,7 +440,8 @@
             "da": "Opladet energi",
             "ru": "Заряженная энергия",
             "ko": "충전된 에너지",
-            "ar": "الطاقة المشحونة"
+            "ar": "الطاقة المشحونة",
+            "nl": "Geladen energie"
           }
         },
         "meter_power.discharged": {
@@ -443,7 +457,8 @@
             "da": "Afladet energi",
             "ru": "Разряженная энергия",
             "ko": "방전된 에너지",
-            "ar": "الطاقة المفرغة"
+            "ar": "الطاقة المفرغة",
+            "nl": "Ontladen energie"
           }
         }
       },
@@ -475,8 +490,36 @@
           "id": "login_oauth2",
           "template": "login_oauth2",
           "options": {
-            "hint": "Try again when pairing fails first time",
-            "button": "Log-in"
+            "hint": {
+              "en": "Try again when pairing fails first time",
+              "nl": "Probeer het opnieuw als koppelen de eerste keer mislukt",
+              "de": "Versuchen Sie es erneut, wenn das Koppeln beim ersten Mal fehlschlägt",
+              "fr": "Réessayez si l'association échoue la première fois",
+              "it": "Riprova se l'associazione non riesce al primo tentativo",
+              "es": "Vuelva a intentarlo si el emparejamiento falla la primera vez",
+              "pl": "Spróbuj ponownie, jeśli parowanie nie powiedzie się za pierwszym razem",
+              "sv": "Försök igen om parkopplingen misslyckas första gången",
+              "no": "Prøv igjen hvis paringen mislykkes første gang",
+              "da": "Prøv igen, hvis parringen mislykkes første gang",
+              "ru": "Повторите попытку, если сопряжение не удалось с первого раза",
+              "ko": "처음에 페어링이 실패하면 다시 시도하세요",
+              "ar": "أعد المحاولة إذا فشل الإقران في المرة الأولى"
+            },
+            "button": {
+              "en": "Log-in",
+              "nl": "Inloggen",
+              "de": "Anmelden",
+              "fr": "Connexion",
+              "it": "Accedi",
+              "es": "Iniciar sesión",
+              "pl": "Zaloguj się",
+              "sv": "Logga in",
+              "no": "Logg inn",
+              "da": "Log ind",
+              "ru": "Войти",
+              "ko": "로그인",
+              "ar": "تسجيل الدخول"
+            }
           }
         },
         {
@@ -669,8 +712,36 @@
           "id": "login_oauth2",
           "template": "login_oauth2",
           "options": {
-            "hint": "Try again when pairing fails first time",
-            "button": "Log-in"
+            "hint": {
+              "en": "Try again when pairing fails first time",
+              "nl": "Probeer het opnieuw als koppelen de eerste keer mislukt",
+              "de": "Versuchen Sie es erneut, wenn das Koppeln beim ersten Mal fehlschlägt",
+              "fr": "Réessayez si l'association échoue la première fois",
+              "it": "Riprova se l'associazione non riesce al primo tentativo",
+              "es": "Vuelva a intentarlo si el emparejamiento falla la primera vez",
+              "pl": "Spróbuj ponownie, jeśli parowanie nie powiedzie się za pierwszym razem",
+              "sv": "Försök igen om parkopplingen misslyckas första gången",
+              "no": "Prøv igjen hvis paringen mislykkes første gang",
+              "da": "Prøv igen, hvis parringen mislykkes første gang",
+              "ru": "Повторите попытку, если сопряжение не удалось с первого раза",
+              "ko": "처음에 페어링이 실패하면 다시 시도하세요",
+              "ar": "أعد المحاولة إذا فشل الإقران في المرة الأولى"
+            },
+            "button": {
+              "en": "Log-in",
+              "nl": "Inloggen",
+              "de": "Anmelden",
+              "fr": "Connexion",
+              "it": "Accedi",
+              "es": "Iniciar sesión",
+              "pl": "Zaloguj się",
+              "sv": "Logga in",
+              "no": "Logg inn",
+              "da": "Log ind",
+              "ru": "Войти",
+              "ko": "로그인",
+              "ar": "تسجيل الدخول"
+            }
           }
         },
         {
@@ -897,8 +968,36 @@
           "id": "login_oauth2",
           "template": "login_oauth2",
           "options": {
-            "hint": "Try again when pairing fails first time",
-            "button": "Log-in"
+            "hint": {
+              "en": "Try again when pairing fails first time",
+              "nl": "Probeer het opnieuw als koppelen de eerste keer mislukt",
+              "de": "Versuchen Sie es erneut, wenn das Koppeln beim ersten Mal fehlschlägt",
+              "fr": "Réessayez si l'association échoue la première fois",
+              "it": "Riprova se l'associazione non riesce al primo tentativo",
+              "es": "Vuelva a intentarlo si el emparejamiento falla la primera vez",
+              "pl": "Spróbuj ponownie, jeśli parowanie nie powiedzie się za pierwszym razem",
+              "sv": "Försök igen om parkopplingen misslyckas första gången",
+              "no": "Prøv igjen hvis paringen mislykkes første gang",
+              "da": "Prøv igen, hvis parringen mislykkes første gang",
+              "ru": "Повторите попытку, если сопряжение не удалось с первого раза",
+              "ko": "처음에 페어링이 실패하면 다시 시도하세요",
+              "ar": "أعد المحاولة إذا فشل الإقران في المرة الأولى"
+            },
+            "button": {
+              "en": "Log-in",
+              "nl": "Inloggen",
+              "de": "Anmelden",
+              "fr": "Connexion",
+              "it": "Accedi",
+              "es": "Iniciar sesión",
+              "pl": "Zaloguj się",
+              "sv": "Logga in",
+              "no": "Logg inn",
+              "da": "Log ind",
+              "ru": "Войти",
+              "ko": "로그인",
+              "ar": "تسجيل الدخول"
+            }
           }
         },
         {
@@ -1187,8 +1286,36 @@
           "id": "login_oauth2",
           "template": "login_oauth2",
           "options": {
-            "hint": "Try again when pairing fails first time",
-            "button": "Log-in"
+            "hint": {
+              "en": "Try again when pairing fails first time",
+              "nl": "Probeer het opnieuw als koppelen de eerste keer mislukt",
+              "de": "Versuchen Sie es erneut, wenn das Koppeln beim ersten Mal fehlschlägt",
+              "fr": "Réessayez si l'association échoue la première fois",
+              "it": "Riprova se l'associazione non riesce al primo tentativo",
+              "es": "Vuelva a intentarlo si el emparejamiento falla la primera vez",
+              "pl": "Spróbuj ponownie, jeśli parowanie nie powiedzie się za pierwszym razem",
+              "sv": "Försök igen om parkopplingen misslyckas första gången",
+              "no": "Prøv igjen hvis paringen mislykkes første gang",
+              "da": "Prøv igen, hvis parringen mislykkes første gang",
+              "ru": "Повторите попытку, если сопряжение не удалось с первого раза",
+              "ko": "처음에 페어링이 실패하면 다시 시도하세요",
+              "ar": "أعد المحاولة إذا فشل الإقران في المرة الأولى"
+            },
+            "button": {
+              "en": "Log-in",
+              "nl": "Inloggen",
+              "de": "Anmelden",
+              "fr": "Connexion",
+              "it": "Accedi",
+              "es": "Iniciar sesión",
+              "pl": "Zaloguj się",
+              "sv": "Logga in",
+              "no": "Logg inn",
+              "da": "Log ind",
+              "ru": "Войти",
+              "ko": "로그인",
+              "ar": "تسجيل الدخول"
+            }
           }
         },
         {

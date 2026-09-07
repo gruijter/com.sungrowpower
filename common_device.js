@@ -186,13 +186,13 @@ module.exports = class MyDevice extends OAuth2Device {
           }
         }
         // check if data is very old
-        if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) this.setUnavailable('No updates from device').catch((error) => this.error(error));
+        if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) this.setUnavailable(this.homey.__('error.no_updates')).catch((error) => this.error(error));
       } catch (error) {
         this.error(error);
         if (isReauthRequired(error)) {
           this.setUnavailable(this.homey.__('error.reauthorize_required')).catch((err) => this.error(err));
         } else if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
-          this.setUnavailable('No updates from device').catch((err) => this.error(err));
+          this.setUnavailable(this.homey.__('error.no_updates')).catch((err) => this.error(err));
         }
       }
     };

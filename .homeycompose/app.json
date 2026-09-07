@@ -8,7 +8,19 @@
     "cloud"
   ],
   "name": {
-    "en": "Sungrow"
+    "en": "Sungrow",
+    "nl": "Sungrow",
+    "de": "Sungrow",
+    "fr": "Sungrow",
+    "it": "Sungrow",
+    "es": "Sungrow",
+    "pl": "Sungrow",
+    "sv": "Sungrow",
+    "no": "Sungrow",
+    "da": "Sungrow",
+    "ru": "Sungrow",
+    "ko": "Sungrow",
+    "ar": "Sungrow"
   },
   "description": {
     "en": "Clean Power for All.",
@@ -22,7 +34,8 @@
     "da": "Ren strøm til alle.",
     "ru": "Чистая энергия для всех.",
     "ko": "모두를 위한 깨끗한 에너지.",
-    "ar": "طاقة نظيفة للجميع."
+    "ar": "طاقة نظيفة للجميع.",
+    "nl": "Schone energie voor iedereen."
   },
   "brandColor": "#ff7900",
   "tags": {

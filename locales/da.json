@@ -6,5 +6,7 @@
   "pair.regions.eu": "Europa",
   "pair.regions.au": "Australien",
   "pair.regions.intl": "International",
-  "error.reauthorize_required": "Login udløbet. Reparer denne enhed for at logge ind igen."
+  "error.reauthorize_required": "Login udløbet. Reparer denne enhed for at logge ind igen.",
+  "error.no_updates": "Ingen opdateringer fra enheden",
+  "error.api_timeout": "iSolarCloud svarede ikke i tide. Prøv igen."
 }

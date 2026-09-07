@@ -6,5 +6,7 @@
   "pair.regions.eu": "Europa",
   "pair.regions.au": "Australia",
   "pair.regions.intl": "Międzynarodowy",
-  "error.reauthorize_required": "Sesja wygasła. Napraw to urządzenie, aby zalogować się ponownie."
+  "error.reauthorize_required": "Sesja wygasła. Napraw to urządzenie, aby zalogować się ponownie.",
+  "error.no_updates": "Brak aktualizacji z urządzenia",
+  "error.api_timeout": "iSolarCloud nie odpowiedział na czas. Spróbuj ponownie."
 }
