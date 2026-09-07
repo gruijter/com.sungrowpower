@@ -1,6 +1,6 @@
 {
-  "2.0.2": {
-    "en": "Fixed automatic token refresh and expiration handling via homey-oauth2app framework."
+  "2.1.0": {
+    "en": "Fix several oAuth issues. Fix pairing issues. Fix and add translations. General stability fixes."
   },
   "2.0.1": {
     "en": "Added data fallback logic when iHomeManager is installed. Increase unavailable timeout to 24 hrs. Auto token sync between sessions for same account."
