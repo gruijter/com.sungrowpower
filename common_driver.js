@@ -105,15 +105,22 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
     };
 
     const onListDevices = async () => {
-      const devices = await this.onPairListDevices({ oAuth2Client: client });
-      return devices.map((device) => ({
-        ...device,
-        store: {
-          ...device.store,
-          OAuth2SessionId: sessionId,
-          OAuth2ConfigId: configId,
-        },
-      }));
+      // Homey kills this handler at 30s. Give the client a shorter budget so a stalled
+      // iSolarCloud response surfaces as a real error instead of "Timeout after 30000ms".
+      client.startPairBudget();
+      try {
+        const devices = await this.onPairListDevices({ oAuth2Client: client });
+        return devices.map((device) => ({
+          ...device,
+          store: {
+            ...device.store,
+            OAuth2SessionId: sessionId,
+            OAuth2ConfigId: configId,
+          },
+        }));
+      } finally {
+        client.clearPairBudget();
+      }
     };
 
     const onAddDevice = async () => {
@@ -131,7 +138,7 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
 
   async onPairListDevices({ oAuth2Client }) {
     const devices = [];
-    const result = await oAuth2Client.getPlantList().catch(this.error);
+    const result = await oAuth2Client.getPlantList();
     if (!result || !result.result_data || !result.result_data.pageList) return devices;
     const validTypes = Object.keys(sungrowPointMap[`${this.id}Points`]);
     const token = oAuth2Client.getToken();
@@ -143,7 +150,8 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
     for (const site of sites) {
       // get plant data
       if (plantPointIdList) {
-        const data = await oAuth2Client.getPlantRealTimeData({ psIdList: [site.ps_id], pointIdList: plantPointIdList }).catch(this.error);
+        const data = await oAuth2Client.getPlantRealTimeData({ psIdList: [site.ps_id], pointIdList: plantPointIdList })
+          .catch((err) => this.error(err));
         const plantInfo = data?.result_data?.device_point_list?.[0];
         // console.dir(plantInfo, { depth: null });
         // add plant as Homey device when it is a valid type and contains desired data
@@ -170,7 +178,7 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
         }
       }
       // get device data
-      const deviceList = await oAuth2Client.getDeviceList({ psId: site.ps_id }).catch(this.error);
+      const deviceList = await oAuth2Client.getDeviceList({ psId: site.ps_id }).catch((err) => this.error(err));
       // console.dir(deviceList, { depth: null });
       const list = deviceList?.result_data?.pageList;
       if (!list || !Array.isArray(list)) continue;
