@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "Kies de iSolarCloud-regio waartoe je account behoort. Dit bepaalt welke gateway en inlogpagina worden gebruikt.",
   "pair.regions.eu": "Europa",
   "pair.regions.au": "Australië",
-  "pair.regions.intl": "Internationaal"
+  "pair.regions.intl": "Internationaal",
+  "error.reauthorize_required": "Login verlopen. Herstel dit apparaat om opnieuw in te loggen."
 }

@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "Choisissez la région iSolarCloud à laquelle appartient votre compte. Cela détermine quelle passerelle et quelle page de connexion sont utilisées.",
   "pair.regions.eu": "Europe",
   "pair.regions.au": "Australie",
-  "pair.regions.intl": "International"
+  "pair.regions.intl": "International",
+  "error.reauthorize_required": "Connexion expirée. Réparez cet appareil pour vous reconnecter."
 }

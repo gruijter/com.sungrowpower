@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "Wähle die iSolarCloud-Region, zu der dein Konto gehört. Dies bestimmt, welches Gateway und welche Anmeldeseite verwendet werden.",
   "pair.regions.eu": "Europa",
   "pair.regions.au": "Australien",
-  "pair.regions.intl": "International"
+  "pair.regions.intl": "International",
+  "error.reauthorize_required": "Anmeldung abgelaufen. Reparieren Sie dieses Gerät, um sich erneut anzumelden."
 }

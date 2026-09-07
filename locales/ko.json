@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "계정이 속한 iSolarCloud 지역을 선택하십시오. 이에 따라 사용되는 게이트웨이 및 로그인 페이지가 결정됩니다.",
   "pair.regions.eu": "유럽",
   "pair.regions.au": "호주",
-  "pair.regions.intl": "국제"
+  "pair.regions.intl": "국제",
+  "error.reauthorize_required": "로그인이 만료되었습니다. 이 기기를 복구하여 다시 로그인하세요."
 }

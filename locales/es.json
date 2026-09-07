@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "Elige la región de iSolarCloud a la que pertenece tu cuenta. Esto determina qué puerta de enlace y página de inicio de sesión se utilizan.",
   "pair.regions.eu": "Europa",
   "pair.regions.au": "Australia",
-  "pair.regions.intl": "Internacional"
+  "pair.regions.intl": "Internacional",
+  "error.reauthorize_required": "Sesión caducada. Repare este dispositivo para volver a iniciar sesión."
 }

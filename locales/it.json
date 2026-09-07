@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "Scegli la regione iSolarCloud a cui appartiene il tuo account. Questo determina quale gateway e pagina di accesso vengono utilizzati.",
   "pair.regions.eu": "Europa",
   "pair.regions.au": "Australia",
-  "pair.regions.intl": "Internazionale"
+  "pair.regions.intl": "Internazionale",
+  "error.reauthorize_required": "Accesso scaduto. Ripara questo dispositivo per accedere di nuovo."
 }

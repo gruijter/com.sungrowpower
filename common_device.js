@@ -27,6 +27,12 @@ const sungrowPointMap = require('./lib/sungrowPointMap');
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
+// SungrowOAuth2Client flags this precisely on the error it throws; the message checks are a
+// fallback for failures raised elsewhere (e.g. straight from homey-oauth2app).
+const isReauthRequired = (error) => !!error && (error.reauthRequired === true
+  || (typeof error.message === 'string'
+    && (error.message.includes('refresh token') || error.message.includes('invalid_grant'))));
+
 module.exports = class MyDevice extends OAuth2Device {
 
   async onOAuth2Init() {
@@ -183,8 +189,8 @@ module.exports = class MyDevice extends OAuth2Device {
         if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) this.setUnavailable('No updates from device').catch((error) => this.error(error));
       } catch (error) {
         this.error(error);
-        if (error.message && (error.message.includes('refresh token') || error.message.includes('invalid_grant'))) {
-          this.setUnavailable('Inloggen vereist. Herstel het apparaat.').catch((err) => this.error(err));
+        if (isReauthRequired(error)) {
+          this.setUnavailable(this.homey.__('error.reauthorize_required')).catch((err) => this.error(err));
         } else if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
           this.setUnavailable('No updates from device').catch((err) => this.error(err));
         }
@@ -198,6 +204,12 @@ module.exports = class MyDevice extends OAuth2Device {
         this.eventListenerEveryXminutes().catch((error) => this.error(error));
       };
       this.oAuth2Client.on('token_updated', this.tokenUpdatedHandler);
+
+      this.authFailedHandler = (reason) => {
+        this.error('Authorization failed, re-authorization required:', reason);
+        this.setUnavailable(this.homey.__('error.reauthorize_required')).catch((err) => this.error(err));
+      };
+      this.oAuth2Client.on('auth_failed', this.authFailedHandler);
     }
   }
 
@@ -208,6 +220,10 @@ module.exports = class MyDevice extends OAuth2Device {
     if (this.tokenUpdatedHandler && this.oAuth2Client) {
       this.oAuth2Client.removeListener('token_updated', this.tokenUpdatedHandler);
       this.tokenUpdatedHandler = null;
+    }
+    if (this.authFailedHandler && this.oAuth2Client) {
+      this.oAuth2Client.removeListener('auth_failed', this.authFailedHandler);
+      this.authFailedHandler = null;
     }
   }
 

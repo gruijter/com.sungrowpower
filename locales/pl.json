@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "Wybierz region iSolarCloud, do którego należy Twoje konto. Określa to, która brama i strona logowania zostaną użyte.",
   "pair.regions.eu": "Europa",
   "pair.regions.au": "Australia",
-  "pair.regions.intl": "Międzynarodowy"
+  "pair.regions.intl": "Międzynarodowy",
+  "error.reauthorize_required": "Sesja wygasła. Napraw to urządzenie, aby zalogować się ponownie."
 }

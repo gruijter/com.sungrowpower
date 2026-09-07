@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "اختر منطقة iSolarCloud التي ينتمي إليها حسابك. هذا يحدد البوابة وصفحة تسجيل الدخول المستخدمة.",
   "pair.regions.eu": "أوروبا",
   "pair.regions.au": "أستراليا",
-  "pair.regions.intl": "دولية"
+  "pair.regions.intl": "دولية",
+  "error.reauthorize_required": "انتهت صلاحية تسجيل الدخول. أصلح هذا الجهاز لتسجيل الدخول مرة أخرى."
 }

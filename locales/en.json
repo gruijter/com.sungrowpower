@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "Choose the iSolarCloud region your account belongs to. This determines which gateway and login page is used.",
   "pair.regions.eu": "eu",
   "pair.regions.au": "au",
-  "pair.regions.intl": "intl"
+  "pair.regions.intl": "intl",
+  "error.reauthorize_required": "Login expired. Repair this device to log in again."
 }

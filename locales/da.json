@@ -5,5 +5,6 @@
   "pair.pick_region.intro": "Vælg den iSolarCloud-region, din konto tilhører. Dette bestemmer, hvilken gateway og loginside der bruges.",
   "pair.regions.eu": "Europa",
   "pair.regions.au": "Australien",
-  "pair.regions.intl": "International"
+  "pair.regions.intl": "International",
+  "error.reauthorize_required": "Login udløbet. Reparer denne enhed for at logge ind igen."
 }
