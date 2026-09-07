@@ -142,6 +142,8 @@ module.exports = class MyDevice extends OAuth2Device {
     this.destroyListeners();
     this.log('starting listeners', this.getName());
     this.eventListenerEveryXminutes = async () => {
+      if (this.isPolling) return;
+      this.isPolling = true;
       try {
         // poll plant data
         if (this.deviceType === 'plant') {
@@ -207,14 +209,23 @@ module.exports = class MyDevice extends OAuth2Device {
         } else if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
           this.setUnavailable(this.homey.__('error.no_updates')).catch((err) => this.error(err));
         }
+      } finally {
+        this.isPolling = false;
       }
     };
     this.homey.on('everyXminutes', this.eventListenerEveryXminutes);
 
     if (this.oAuth2Client) {
       this.tokenUpdatedHandler = () => {
-        this.log('OAuth2 token updated, triggering immediate poll on', this.getName());
-        this.eventListenerEveryXminutes().catch((error) => this.error(error));
+        if (this.isPolling) return;
+        if (this._tokenUpdateTimer) this.homey.clearTimeout(this._tokenUpdateTimer);
+        this._tokenUpdateTimer = this.homey.setTimeout(() => {
+          this._tokenUpdateTimer = null;
+          if (this.isPolling) return;
+          if (this.lastPoll && (Date.now() - this.lastPoll) < 10000) return;
+          this.log('OAuth2 token updated, triggering poll on', this.getName());
+          this.eventListenerEveryXminutes().catch((error) => this.error(error));
+        }, 2000);
       };
       this.oAuth2Client.on('token_updated', this.tokenUpdatedHandler);
 
@@ -229,6 +240,10 @@ module.exports = class MyDevice extends OAuth2Device {
   // remove listeners
   destroyListeners() {
     this.log('removing listeners', this.getName());
+    if (this._tokenUpdateTimer) {
+      this.homey.clearTimeout(this._tokenUpdateTimer);
+      this._tokenUpdateTimer = null;
+    }
     if (this.eventListenerEveryXminutes) this.homey.removeListener('everyXminutes', this.eventListenerEveryXminutes);
     if (this.tokenUpdatedHandler && this.oAuth2Client) {
       this.oAuth2Client.removeListener('token_updated', this.tokenUpdatedHandler);
