@@ -24,6 +24,7 @@ const util = require('util');
 const { OAuth2Device } = require('homey-oauth2app');
 
 const sungrowPointMap = require('./lib/sungrowPointMap');
+const { solarTitle } = require('./lib/solarTitles');
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
@@ -59,6 +60,7 @@ module.exports = class MyDevice extends OAuth2Device {
       this.psKey = this.getSettings().psKey;
       this.deviceType = this.getSettings().deviceType;
       this.pointIdList = sungrowPointMap[`${this.driver.id}Points`][this.deviceType];
+      await this.applySolarTitles().catch((error) => this.error(error));
       // poll once
       await this.eventListenerEveryXminutes().catch((error) => this.error(error));
       this.log(this.getName(), 'has been initialized');
@@ -115,6 +117,26 @@ module.exports = class MyDevice extends OAuth2Device {
     this.log(`Device will restart in ${dly / 1000} seconds`);
     await setTimeoutPromise(dly);
     this.onOAuth2Init().catch((error) => this.error(error));
+  }
+
+  /** The AC/DC side in the title of an inverter's solar capabilities (sungrowPointMap.inverterSides). */
+  async applySolarTitles() {
+    const sides = (this.driver.id === 'inverter' && sungrowPointMap.inverterSides[this.deviceType]) || {};
+    const manifestOptions = this.driver.manifest.capabilitiesOptions || {};
+    for (const [capability, side] of Object.entries(sides)) {
+      if (!this.hasCapability(capability)) continue;
+      const title = solarTitle(capability, side);
+      let current = {};
+      try {
+        current = this.getCapabilityOptions(capability) || {};
+      } catch {
+        // no options of its own: the manifest's apply
+        current = manifestOptions[capability] || {};
+      }
+      if (JSON.stringify(current.title) === JSON.stringify(title)) continue;
+      // eslint-disable-next-line no-await-in-loop
+      await this.setCapabilityOptions(capability, { ...(manifestOptions[capability] || {}), title });
+    }
   }
 
   async setCapability(capability, value) {
