@@ -19,7 +19,7 @@
     {
       "type": "device",
       "name": "device",
-      "filter": "driver_id=meter"
+      "filter": "driver_id=meter|inverter_modbus&capabilities=measure_voltage.2"
     }
   ],
   "tokens": [

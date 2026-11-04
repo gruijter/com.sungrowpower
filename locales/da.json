@@ -19,7 +19,7 @@
     "manualEntry": "Manuelt",
     "manual": {
       "connect": "Forbind",
-      "intro": "Indtast IP-adressen på WiNet-S/S2-donglen. Slå først Modbus TCP til i iSolarCloud-appen, og giv donglen en fast IP-adresse.",
+      "intro": "Indtast donglens faste IP-adresse; slå først Modbus TCP til i iSolarCloud-appen.",
       "title": "Indtast IP-adresse",
       "legend": "Forbindelse"
     }
@@ -44,7 +44,7 @@
       "battery_modbus": "Inverteren svarede, men der er intet batteri tilsluttet.",
       "meter_modbus": "Inverteren svarede, men der er ingen måler tilsluttet."
     },
-    "otherEms": "En anden energistyring styrer batteriet. Sæt det først til eget forbrug.",
+    "otherEms": "En anden energistyring styrer batteriet; sæt det først til eget forbrug.",
     "socRange": "Minimum SoC skal være 0–50 % og maksimum SoC 50–100 %."
   },
   "repair": {
@@ -61,5 +61,6 @@
   },
   "notifications": {
     "controlOverridden": "**__name__**: Homeys batteristyring er overtaget et andet sted, for eksempel i iSolarCloud eller af et energiselskab."
-  }
+  },
+  "migrating": "Migrerer enhed, vent venligst..."
 }

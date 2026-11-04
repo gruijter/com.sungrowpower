@@ -19,7 +19,7 @@
     "manualEntry": "직접 입력",
     "manual": {
       "connect": "연결",
-      "intro": "WiNet-S/S2 동글의 IP 주소를 입력하세요. 먼저 iSolarCloud 앱에서 Modbus TCP를 켜고 동글에 고정 IP 주소를 지정하세요.",
+      "intro": "먼저 iSolarCloud 앱에서 Modbus TCP를 켠 뒤 동글의 고정 IP 주소를 입력하세요.",
       "title": "IP 주소 입력",
       "legend": "연결"
     }
@@ -44,7 +44,7 @@
       "battery_modbus": "인버터가 응답했지만 연결된 배터리가 없습니다.",
       "meter_modbus": "인버터가 응답했지만 연결된 계량기가 없습니다."
     },
-    "otherEms": "다른 에너지 관리자가 배터리를 제어하고 있습니다. 먼저 자가 소비로 설정하세요.",
+    "otherEms": "다른 에너지 관리자가 배터리를 제어하고 있으니 먼저 자가 소비로 설정하세요.",
     "socRange": "최소 SoC는 0–50%, 최대 SoC는 50–100%여야 합니다."
   },
   "repair": {
@@ -61,5 +61,6 @@
   },
   "notifications": {
     "controlOverridden": "**__name__**: Homey의 배터리 제어가 다른 곳(예: iSolarCloud 또는 에너지 공급업체)에서 넘겨받아졌습니다."
-  }
+  },
+  "migrating": "장치를 마이그레이션하는 중입니다. 잠시 기다려 주세요..."
 }

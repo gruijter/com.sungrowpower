@@ -19,7 +19,7 @@
     "manualEntry": "Manuel",
     "manual": {
       "connect": "Connecter",
-      "intro": "Saisissez l'adresse IP du dongle WiNet-S/S2. Activez d'abord Modbus TCP dans l'application iSolarCloud et attribuez au dongle une adresse IP fixe.",
+      "intro": "Saisissez l'adresse IP fixe du dongle ; activez d'abord Modbus TCP dans l'app iSolarCloud.",
       "title": "Saisir l'adresse IP",
       "legend": "Connexion"
     }
@@ -44,7 +44,7 @@
       "battery_modbus": "L'onduleur a répondu, mais aucune batterie n'y est raccordée.",
       "meter_modbus": "L'onduleur a répondu, mais aucun compteur n'y est raccordé."
     },
-    "otherEms": "Un autre gestionnaire d'énergie pilote la batterie. Passez-la d'abord en autoconsommation.",
+    "otherEms": "Un autre gestionnaire d'énergie pilote la batterie ; passez-la d'abord en autoconsommation.",
     "socRange": "Le SoC minimal doit être de 0 à 50 % et le SoC maximal de 50 à 100 %."
   },
   "repair": {
@@ -61,5 +61,6 @@
   },
   "notifications": {
     "controlOverridden": "**__name__** : le pilotage de la batterie par Homey a été repris ailleurs, par exemple dans iSolarCloud ou par un fournisseur d'énergie."
-  }
+  },
+  "migrating": "Migration de l'appareil, veuillez patienter..."
 }

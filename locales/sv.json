@@ -19,7 +19,7 @@
     "manualEntry": "Manuellt",
     "manual": {
       "connect": "Anslut",
-      "intro": "Ange IP-adressen till WiNet-S/S2-donglen. Slå först på Modbus TCP i iSolarCloud-appen och ge donglen en fast IP-adress.",
+      "intro": "Ange donglens fasta IP-adress; slå först på Modbus TCP i iSolarCloud-appen.",
       "title": "Ange IP-adress",
       "legend": "Anslutning"
     }
@@ -44,7 +44,7 @@
       "battery_modbus": "Växelriktaren svarade, men inget batteri är anslutet.",
       "meter_modbus": "Växelriktaren svarade, men ingen mätare är ansluten."
     },
-    "otherEms": "En annan energistyrning styr batteriet. Ställ det först på egenanvändning.",
+    "otherEms": "En annan energistyrning styr batteriet; ställ det först på egenanvändning.",
     "socRange": "Lägsta SoC måste vara 0–50 % och högsta SoC 50–100 %."
   },
   "repair": {
@@ -61,5 +61,6 @@
   },
   "notifications": {
     "controlOverridden": "**__name__**: Homeys batteristyrning har tagits över någon annanstans, till exempel i iSolarCloud eller av ett energibolag."
-  }
+  },
+  "migrating": "Migrerar enhet, vänta..."
 }

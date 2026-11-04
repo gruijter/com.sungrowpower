@@ -21,18 +21,18 @@
     "ko": "유닛 ID"
   },
   "hint": {
-    "en": "Modbus slave address. Normally 1.",
-    "nl": "Modbus slave-adres. Normaal 1.",
-    "de": "Modbus-Slave-Adresse. Normalerweise 1.",
-    "fr": "Adresse esclave Modbus. Normalement 1.",
-    "es": "Dirección de esclavo Modbus. Normalmente 1.",
-    "it": "Indirizzo slave Modbus. Normalmente 1.",
-    "da": "Modbus slave-adresse. Normalt 1.",
-    "sv": "Modbus slavadress. Normalt 1.",
-    "no": "Modbus slaveadresse. Vanligvis 1.",
-    "pl": "Adres slave Modbus. Zwykle 1.",
-    "ru": "Адрес slave Modbus. Обычно 1.",
-    "ar": "عنوان تابع Modbus. عادة 1.",
-    "ko": "Modbus 슬레이브 주소. 일반적으로 1입니다."
+    "en": "Normally 1.",
+    "nl": "Normaal 1.",
+    "de": "Normalerweise 1.",
+    "fr": "Normalement 1.",
+    "es": "Normalmente 1.",
+    "it": "Normalmente 1.",
+    "da": "Normalt 1.",
+    "sv": "Normalt 1.",
+    "no": "Vanligvis 1.",
+    "pl": "Zwykle 1.",
+    "ru": "Обычно 1.",
+    "ar": "عادة 1.",
+    "ko": "일반적으로 1입니다."
   }
 }

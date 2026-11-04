@@ -19,7 +19,7 @@
     "manualEntry": "Ręcznie",
     "manual": {
       "connect": "Połącz",
-      "intro": "Wpisz adres IP klucza WiNet-S/S2. Najpierw włącz Modbus TCP w aplikacji iSolarCloud i nadaj kluczowi stały adres IP.",
+      "intro": "Wpisz stały adres IP dongla; najpierw włącz Modbus TCP w aplikacji iSolarCloud.",
       "title": "Wpisz adres IP",
       "legend": "Połączenie"
     }
@@ -44,7 +44,7 @@
       "battery_modbus": "Falownik odpowiedział, ale nie jest do niego podłączony akumulator.",
       "meter_modbus": "Falownik odpowiedział, ale nie jest do niego podłączony licznik."
     },
-    "otherEms": "Baterią steruje inny menedżer energii. Najpierw ustaw autokonsumpcję.",
+    "otherEms": "Baterią steruje inny menedżer energii; najpierw ustaw autokonsumpcję.",
     "socRange": "Minimalny SoC musi wynosić 0–50%, a maksymalny 50–100%."
   },
   "repair": {
@@ -61,5 +61,6 @@
   },
   "notifications": {
     "controlOverridden": "**__name__**: sterowanie baterią przez Homey zostało przejęte gdzie indziej, na przykład w iSolarCloud lub przez dostawcę energii."
-  }
+  },
+  "migrating": "Migracja urządzenia, proszę czekać..."
 }

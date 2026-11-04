@@ -5,7 +5,7 @@
    the expected writes are register - 1 (13049 = EMS mode 13050). */
 
 const {
-  brand, logs, homey, serve, pairAndStart, stop,
+  brand, logs, homey, serve, pairAndStart, stop, INPUT,
 } = require('../modbus-harness');
 const { s16, unit, SH10RT_INPUT } = require('../units');
 
@@ -74,6 +74,8 @@ module.exports = async (t) => {
     });
     await device.keepAlive();
     t.eq(pairs(), '[]', 'no heartbeat after a take-over');
+    await device.poll();
+    t.eq(device.getCapabilityValue('target_power_mode'), 'self_consumption', 'after a take-over the mode is read again');
 
     // taking control while another energy manager runs is refused
     served.holding[13049] = 4;
@@ -91,6 +93,33 @@ module.exports = async (t) => {
     t.eq(pairs(), '[[13079,60],[13051,10000],[13050,187],[13049,3]]', 'force discharge at the limit');
     await device.releaseControls({ deleted: true });
     t.eq(pairs(), '[[13049,0],[13050,204]]', 'deleting the device hands back');
+
+    // a failed read-back after taking control does not fail the write
+    const { client } = device;
+    const readRegisters = client.readRegisters.bind(client);
+    client.readRegisters = async (start, ...rest) => {
+      if (start === 13049) throw Error('Timeout');
+      return readRegisters(start, ...rest);
+    };
+    await device.writeControl(power, { target_power: 1000 });
+    client.readRegisters = readRegisters;
+    t.eq(pairs(), '[[13079,60],[13051,1000],[13050,170],[13049,3]]', 'charge 1000 W written');
+    t.eq(device.getStoreValue('remoteMode'), 'homey', 'in control despite a failed read-back');
+    t.ok(logs.some((line) => line.includes('EMS read back failed')), 'failed read-back logged');
+
+    // a keep-alive that resumes while the app stops: the hand-back comes last
+    device.writeTimes[13080] = Date.now() - 61000;
+    await Promise.all([device.keepAlive(), device.releaseControls()]);
+    t.eq(JSON.stringify(writes.splice(0).slice(-2)), '[[13049,0],[13050,204]]', 'release waits for the keep-alive');
+
+    // our own registers left in External EMS (a write that failed halfway) do not block a retry
+    await device.setStoreValue('remoteMode', false);
+    Object.assign(served.holding, { 13049: 3, 13050: 170, 13051: 500 });
+    await device.noteWrites({ 13050: 3, 13051: 170, 13052: 500 });
+    await device.writeControl(power, { target_power: 600 });
+    t.eq(device.getStoreValue('remoteMode'), 'homey', 'retry over our own External EMS allowed');
+    await device.releaseControls();
+    pairs();
 
     await device.writeControl(soc, { battery_min_soc: 0.15 });
     t.eq(pairs(), '[[13058,150]]', 'min SoC 15 % to 13059');
@@ -110,4 +139,18 @@ module.exports = async (t) => {
   if (started) stop(started.device);
   blind.server.close();
   homey.app.pool.destroy();
+
+  // detection could not tell: the SoC and EMS registers are still read for their capabilities
+  const starts = brand.pointMap.battery_modbus.blocks(0, {}).filter((b) => !b.input).map((b) => b.start);
+  t.eq(JSON.stringify(starts), '[13049,13057]', 'unknown EMS and SoC support: their blocks are read');
+
+  // meter without 5601 (protocol V1.1.5 and older): Export power 13010, < 0 importing
+  const meterPower = brand.pointMap.meter_modbus.capabilities.measure_power;
+  const regs = (words) => new Map(Object.entries(words).map(([register, word]) => [INPUT + Number(register) - 1, word]));
+  t.eq(meterPower(regs({
+    5601: 0, 5602: 0, 13010: 0xfc18, 13011: 0xffff,
+  })), 1000, 'importing 1000 W from 13010');
+  t.eq(meterPower(regs({
+    5601: 0xfe0c, 5602: 0xffff, 13010: 0, 13011: 0,
+  })), -500, '5601 when it has a value');
 };

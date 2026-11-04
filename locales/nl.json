@@ -19,7 +19,7 @@
     "manualEntry": "Handmatig",
     "manual": {
       "connect": "Verbinden",
-      "intro": "Vul het IP-adres van de WiNet-S/S2-dongle in. Zet eerst Modbus TCP aan in de iSolarCloud-app en geef de dongle een vast IP-adres.",
+      "intro": "Vul het vaste IP-adres van de dongle in; zet eerst Modbus TCP aan in de iSolarCloud-app.",
       "title": "IP-adres invoeren",
       "legend": "Verbinding"
     }
@@ -44,7 +44,7 @@
       "battery_modbus": "De omvormer reageerde, maar er is geen batterij op aangesloten.",
       "meter_modbus": "De omvormer reageerde, maar er is geen meter op aangesloten."
     },
-    "otherEms": "Een andere energiemanager stuurt de batterij. Zet hem eerst op eigen verbruik.",
+    "otherEms": "Een andere energiemanager stuurt de batterij; zet hem eerst op eigen verbruik.",
     "socRange": "Minimale SoC moet 0–50% zijn en maximale SoC 50–100%."
   },
   "repair": {
@@ -61,5 +61,6 @@
   },
   "notifications": {
     "controlOverridden": "**__name__**: de batterijsturing door Homey is elders overgenomen, bijvoorbeeld in iSolarCloud of door een energieleverancier."
-  }
+  },
+  "migrating": "Apparaat wordt bijgewerkt, even geduld…"
 }
