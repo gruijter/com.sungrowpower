@@ -80,7 +80,7 @@ module.exports = class MyDevice extends OAuth2Device {
         const translated = this.homey.__(key);
         if (translated && translated !== key) return translated;
       }
-    } catch (err) {
+    } catch {
       // fall through
     }
     return fallback;

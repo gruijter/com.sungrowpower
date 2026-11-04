@@ -112,7 +112,7 @@ module.exports = class SungrowApp extends OAuth2App {
                   activeClient.emit('token_updated');
                 }
               }
-            } catch (err) {
+            } catch {
               // Ignore if client is not instantiated yet
             }
           }
