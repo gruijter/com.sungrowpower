@@ -10,6 +10,18 @@
       "eu": "Europa",
       "au": "Australien",
       "intl": "Internationell"
+    },
+    "deviceName": {
+      "inverter_modbus": "Växelriktare",
+      "battery_modbus": "Batteri",
+      "meter_modbus": "Mätare"
+    },
+    "manualEntry": "Manuellt",
+    "manual": {
+      "connect": "Anslut",
+      "intro": "Ange IP-adressen till WiNet-S/S2-donglen. Slå först på Modbus TCP i iSolarCloud-appen och ge donglen en fast IP-adress.",
+      "title": "Ange IP-adress",
+      "legend": "Anslutning"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "Inga uppdateringar från enheten",
     "api_timeout": "iSolarCloud svarade inte i tid. Försök igen.",
     "rate_limited": "För många förfrågningar (429). Försök igen senare."
+  },
+  "errors": {
+    "hostMissing": "Ingen IP-adress angiven.",
+    "hostRequired": "Ange en IP-adress.",
+    "modbusNoData": "Ingen data mottagen.",
+    "modbusUnreachable": "Enheten kan inte nås:",
+    "modbusProbeFailed": "Ingen kompatibel enhet svarade på den här adressen.",
+    "modbusWriteFailed": "Kunde inte skicka kommandot:",
+    "notSupported": "Den här enheten stöder inte det.",
+    "modbusNoUnits": "Inget av den här typen hittades på den här adressen.",
+    "notPairable": {
+      "inverter_modbus": "Den här Sungrow-modellen stöds inte via Modbus.",
+      "battery_modbus": "Växelriktaren svarade, men inget batteri är anslutet.",
+      "meter_modbus": "Växelriktaren svarade, men ingen mätare är ansluten."
+    },
+    "otherEms": "En annan energistyrning styr batteriet. Ställ det först på egenanvändning.",
+    "socRange": "Lägsta SoC måste vara 0–50 % och högsta SoC 50–100 %."
+  },
+  "repair": {
+    "manual": {
+      "intro": "Ange adressen som enheten använder nu.",
+      "title": "Ändra IP-adress"
+    },
+    "current": "nuvarande"
+  },
+  "settings": {
+    "host": "IP-adress",
+    "port": "Port",
+    "unitId": "Enhets-ID"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: Homeys batteristyrning har tagits över någon annanstans, till exempel i iSolarCloud eller av ett energibolag."
   }
 }

@@ -10,6 +10,18 @@
       "eu": "유럽",
       "au": "호주",
       "intl": "국제"
+    },
+    "deviceName": {
+      "inverter_modbus": "인버터",
+      "battery_modbus": "배터리",
+      "meter_modbus": "계량기"
+    },
+    "manualEntry": "직접 입력",
+    "manual": {
+      "connect": "연결",
+      "intro": "WiNet-S/S2 동글의 IP 주소를 입력하세요. 먼저 iSolarCloud 앱에서 Modbus TCP를 켜고 동글에 고정 IP 주소를 지정하세요.",
+      "title": "IP 주소 입력",
+      "legend": "연결"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "기기에서 업데이트 없음",
     "api_timeout": "iSolarCloud가 제시간에 응답하지 않았습니다. 다시 시도해 주세요.",
     "rate_limited": "요청이 너무 많습니다 (429). 나중에 다시 시도하세요."
+  },
+  "errors": {
+    "hostMissing": "IP 주소가 설정되지 않았습니다.",
+    "hostRequired": "IP 주소를 입력하세요.",
+    "modbusNoData": "데이터를 받지 못했습니다.",
+    "modbusUnreachable": "장치에 연결할 수 없습니다:",
+    "modbusProbeFailed": "이 주소에서 호환되는 장치가 응답하지 않았습니다.",
+    "modbusWriteFailed": "명령을 보낼 수 없습니다:",
+    "notSupported": "이 장치는 이 기능을 지원하지 않습니다.",
+    "modbusNoUnits": "이 주소에서 이 유형의 장치를 찾지 못했습니다.",
+    "notPairable": {
+      "inverter_modbus": "이 Sungrow 모델은 Modbus를 통해 지원되지 않습니다.",
+      "battery_modbus": "인버터가 응답했지만 연결된 배터리가 없습니다.",
+      "meter_modbus": "인버터가 응답했지만 연결된 계량기가 없습니다."
+    },
+    "otherEms": "다른 에너지 관리자가 배터리를 제어하고 있습니다. 먼저 자가 소비로 설정하세요.",
+    "socRange": "최소 SoC는 0–50%, 최대 SoC는 50–100%여야 합니다."
+  },
+  "repair": {
+    "manual": {
+      "intro": "장치가 현재 사용하는 주소를 입력하세요.",
+      "title": "IP 주소 변경"
+    },
+    "current": "현재"
+  },
+  "settings": {
+    "host": "IP 주소",
+    "port": "포트",
+    "unitId": "유닛 ID"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: Homey의 배터리 제어가 다른 곳(예: iSolarCloud 또는 에너지 공급업체)에서 넘겨받아졌습니다."
   }
 }

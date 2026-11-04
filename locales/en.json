@@ -10,6 +10,18 @@
       "eu": "Europe",
       "au": "Australia",
       "intl": "International"
+    },
+    "deviceName": {
+      "inverter_modbus": "Inverter",
+      "battery_modbus": "Battery",
+      "meter_modbus": "Meter"
+    },
+    "manualEntry": "Manual entry",
+    "manual": {
+      "connect": "Connect",
+      "intro": "Enter the IP address of the WiNet-S/S2 dongle. First turn on Modbus TCP in the iSolarCloud app and give the dongle a fixed IP address.",
+      "title": "Enter IP address",
+      "legend": "Connection"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "No updates from device",
     "api_timeout": "iSolarCloud did not respond in time. Please try again.",
     "rate_limited": "Rate limited (429). Please try again later."
+  },
+  "errors": {
+    "hostMissing": "No IP address set.",
+    "hostRequired": "Enter an IP address.",
+    "modbusNoData": "No data received.",
+    "modbusUnreachable": "Device not reachable:",
+    "modbusProbeFailed": "No compatible device answered at this address.",
+    "modbusWriteFailed": "Could not send the command:",
+    "notSupported": "This device does not support that.",
+    "modbusNoUnits": "Nothing of this kind was found at this address.",
+    "notPairable": {
+      "inverter_modbus": "This Sungrow model is not supported over Modbus.",
+      "battery_modbus": "The inverter answered, but no battery is connected to it.",
+      "meter_modbus": "The inverter answered, but no meter is connected to it."
+    },
+    "otherEms": "Another energy manager controls the battery. Set it to self-consumption first.",
+    "socRange": "Minimum SoC must be 0–50% and maximum SoC 50–100%."
+  },
+  "repair": {
+    "manual": {
+      "intro": "Enter the address the device uses now.",
+      "title": "Change IP address"
+    },
+    "current": "current"
+  },
+  "settings": {
+    "host": "IP address",
+    "port": "Port",
+    "unitId": "Unit ID"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: battery control by Homey was taken over elsewhere, for example in iSolarCloud or by an energy provider."
   }
 }

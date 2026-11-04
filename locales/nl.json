@@ -10,6 +10,18 @@
       "eu": "Europa",
       "au": "Australië",
       "intl": "Internationaal"
+    },
+    "deviceName": {
+      "inverter_modbus": "Omvormer",
+      "battery_modbus": "Batterij",
+      "meter_modbus": "Meter"
+    },
+    "manualEntry": "Handmatig",
+    "manual": {
+      "connect": "Verbinden",
+      "intro": "Vul het IP-adres van de WiNet-S/S2-dongle in. Zet eerst Modbus TCP aan in de iSolarCloud-app en geef de dongle een vast IP-adres.",
+      "title": "IP-adres invoeren",
+      "legend": "Verbinding"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "Geen updates van apparaat",
     "api_timeout": "iSolarCloud reageerde niet op tijd. Probeer het opnieuw.",
     "rate_limited": "Te veel verzoeken (429). Probeer het later opnieuw."
+  },
+  "errors": {
+    "hostMissing": "Geen IP-adres ingesteld.",
+    "hostRequired": "Voer een IP-adres in.",
+    "modbusNoData": "Geen data ontvangen.",
+    "modbusUnreachable": "Apparaat niet bereikbaar:",
+    "modbusProbeFailed": "Geen compatibel apparaat reageerde op dit adres.",
+    "modbusWriteFailed": "Kon de opdracht niet versturen:",
+    "notSupported": "Dit apparaat ondersteunt dat niet.",
+    "modbusNoUnits": "Op dit adres is niets van deze soort gevonden.",
+    "notPairable": {
+      "inverter_modbus": "Dit Sungrow-model wordt niet ondersteund via Modbus.",
+      "battery_modbus": "De omvormer reageerde, maar er is geen batterij op aangesloten.",
+      "meter_modbus": "De omvormer reageerde, maar er is geen meter op aangesloten."
+    },
+    "otherEms": "Een andere energiemanager stuurt de batterij. Zet hem eerst op eigen verbruik.",
+    "socRange": "Minimale SoC moet 0–50% zijn en maximale SoC 50–100%."
+  },
+  "repair": {
+    "manual": {
+      "intro": "Voer het adres in dat het apparaat nu gebruikt.",
+      "title": "IP-adres wijzigen"
+    },
+    "current": "huidig"
+  },
+  "settings": {
+    "host": "IP-adres",
+    "port": "Poort",
+    "unitId": "Unit-ID"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: de batterijsturing door Homey is elders overgenomen, bijvoorbeeld in iSolarCloud of door een energieleverancier."
   }
 }

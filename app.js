@@ -22,6 +22,8 @@ along with com.sungrowpower.  If not, see <http://www.gnu.org/licenses/>.
 const Homey = require('homey');
 const { OAuth2App } = require('homey-oauth2app');
 const SungrowOAuth2Client = require('./lib/SungrowOAuth2Client');
+const ModbusPool = require('./lib/ModbusPool');
+const { pollEvent: MODBUS_POLL_EVENT } = require('./lib/modbusBrand');
 
 const REDIRECT_URL = 'https://gruijter.github.io/sungrow-oauth-redirect/';
 
@@ -61,7 +63,19 @@ module.exports = class SungrowApp extends OAuth2App {
   // static OAUTH2_DRIVERS = ['inverter', 'battery']; // Default: all drivers
 
   async onOAuth2Init() {
+    // the local Modbus devices on one inverter share its Modbus TCP connection
+    this.pool = new ModbusPool();
     this.registerRegionConfigs();
+    this.homey.flow.getActionCard('set_soc_limits')
+      .registerRunListener(({ device, min, max }) => device.setSocLimits({ min, max }));
+    // Homey makes no "is on" condition for a boolean sub-capability
+    this.homey.flow.getConditionCard('alarm_generic.control_is')
+      .registerRunListener(async ({ device }) => device.getCapabilityValue('alarm_generic.control') === true);
+    this.homey.flow.getActionCard('force_poll').registerRunListener(async () => {
+      this.log('Flow action force_poll called.');
+      this.homey.emit('everyXminutes');
+      this.homey.emit(MODBUS_POLL_EVENT);
+    });
     this.everyXminutes(5); // start time trigger emitter
     this.log('Sungrow app has been initialized with OAuth2');
   }

@@ -10,6 +10,18 @@
       "eu": "Europa",
       "au": "Australien",
       "intl": "International"
+    },
+    "deviceName": {
+      "inverter_modbus": "Inverter",
+      "battery_modbus": "Batteri",
+      "meter_modbus": "Måler"
+    },
+    "manualEntry": "Manuelt",
+    "manual": {
+      "connect": "Forbind",
+      "intro": "Indtast IP-adressen på WiNet-S/S2-donglen. Slå først Modbus TCP til i iSolarCloud-appen, og giv donglen en fast IP-adresse.",
+      "title": "Indtast IP-adresse",
+      "legend": "Forbindelse"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "Ingen opdateringer fra enheden",
     "api_timeout": "iSolarCloud svarede ikke i tide. Prøv igen.",
     "rate_limited": "For mange anmodninger (429). Prøv igen senere."
+  },
+  "errors": {
+    "hostMissing": "Ingen IP-adresse angivet.",
+    "hostRequired": "Indtast en IP-adresse.",
+    "modbusNoData": "Ingen data modtaget.",
+    "modbusUnreachable": "Enheden kan ikke nås:",
+    "modbusProbeFailed": "Ingen kompatibel enhed svarede på denne adresse.",
+    "modbusWriteFailed": "Kunne ikke sende kommandoen:",
+    "notSupported": "Denne enhed understøtter det ikke.",
+    "modbusNoUnits": "Der blev ikke fundet noget af denne type på denne adresse.",
+    "notPairable": {
+      "inverter_modbus": "Denne Sungrow-model understøttes ikke via Modbus.",
+      "battery_modbus": "Inverteren svarede, men der er intet batteri tilsluttet.",
+      "meter_modbus": "Inverteren svarede, men der er ingen måler tilsluttet."
+    },
+    "otherEms": "En anden energistyring styrer batteriet. Sæt det først til eget forbrug.",
+    "socRange": "Minimum SoC skal være 0–50 % og maksimum SoC 50–100 %."
+  },
+  "repair": {
+    "manual": {
+      "intro": "Indtast den adresse, enheden bruger nu.",
+      "title": "Skift IP-adresse"
+    },
+    "current": "nuværende"
+  },
+  "settings": {
+    "host": "IP-adresse",
+    "port": "Port",
+    "unitId": "Enheds-ID"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: Homeys batteristyring er overtaget et andet sted, for eksempel i iSolarCloud eller af et energiselskab."
   }
 }

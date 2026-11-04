@@ -10,6 +10,18 @@
       "eu": "Europa",
       "au": "Australien",
       "intl": "International"
+    },
+    "deviceName": {
+      "inverter_modbus": "Wechselrichter",
+      "battery_modbus": "Batterie",
+      "meter_modbus": "Zähler"
+    },
+    "manualEntry": "Manuell",
+    "manual": {
+      "connect": "Verbinden",
+      "intro": "Gib die IP-Adresse des WiNet-S/S2-Dongles ein. Schalte zuerst Modbus TCP in der iSolarCloud-App ein und gib dem Dongle eine feste IP-Adresse.",
+      "title": "IP-Adresse eingeben",
+      "legend": "Verbindung"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "Keine Aktualisierungen vom Gerät",
     "api_timeout": "iSolarCloud hat nicht rechtzeitig geantwortet. Bitte erneut versuchen.",
     "rate_limited": "Zu viele Anfragen (429). Bitte versuchen Sie es später erneut."
+  },
+  "errors": {
+    "hostMissing": "Keine IP-Adresse eingestellt.",
+    "hostRequired": "Gib eine IP-Adresse ein.",
+    "modbusNoData": "Keine Daten empfangen.",
+    "modbusUnreachable": "Gerät nicht erreichbar:",
+    "modbusProbeFailed": "Unter dieser Adresse hat kein kompatibles Gerät geantwortet.",
+    "modbusWriteFailed": "Befehl konnte nicht gesendet werden:",
+    "notSupported": "Dieses Gerät unterstützt das nicht.",
+    "modbusNoUnits": "Unter dieser Adresse wurde nichts dieser Art gefunden.",
+    "notPairable": {
+      "inverter_modbus": "Dieses Sungrow-Modell wird über Modbus nicht unterstützt.",
+      "battery_modbus": "Der Wechselrichter hat geantwortet, aber es ist keine Batterie angeschlossen.",
+      "meter_modbus": "Der Wechselrichter hat geantwortet, aber es ist kein Zähler angeschlossen."
+    },
+    "otherEms": "Ein anderer Energiemanager steuert die Batterie. Stelle sie zuerst auf Eigenverbrauch.",
+    "socRange": "Der minimale SoC muss 0–50 % und der maximale SoC 50–100 % sein."
+  },
+  "repair": {
+    "manual": {
+      "intro": "Gib die Adresse ein, die das Gerät jetzt verwendet.",
+      "title": "IP-Adresse ändern"
+    },
+    "current": "aktuell"
+  },
+  "settings": {
+    "host": "IP-Adresse",
+    "port": "Port",
+    "unitId": "Unit-ID"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: Die Batteriesteuerung durch Homey wurde anderswo übernommen, zum Beispiel in iSolarCloud oder von einem Energieversorger."
   }
 }

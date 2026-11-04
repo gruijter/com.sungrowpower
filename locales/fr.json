@@ -10,6 +10,18 @@
       "eu": "Europe",
       "au": "Australie",
       "intl": "International"
+    },
+    "deviceName": {
+      "inverter_modbus": "Onduleur",
+      "battery_modbus": "Batterie",
+      "meter_modbus": "Compteur"
+    },
+    "manualEntry": "Manuel",
+    "manual": {
+      "connect": "Connecter",
+      "intro": "Saisissez l'adresse IP du dongle WiNet-S/S2. Activez d'abord Modbus TCP dans l'application iSolarCloud et attribuez au dongle une adresse IP fixe.",
+      "title": "Saisir l'adresse IP",
+      "legend": "Connexion"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "Aucune mise à jour de l'appareil",
     "api_timeout": "iSolarCloud n'a pas répondu à temps. Veuillez réessayer.",
     "rate_limited": "Trop de requêtes (429). Veuillez réessayer plus tard."
+  },
+  "errors": {
+    "hostMissing": "Aucune adresse IP définie.",
+    "hostRequired": "Saisissez une adresse IP.",
+    "modbusNoData": "Aucune donnée reçue.",
+    "modbusUnreachable": "Appareil injoignable :",
+    "modbusProbeFailed": "Aucun appareil compatible n'a répondu à cette adresse.",
+    "modbusWriteFailed": "Impossible d'envoyer la commande :",
+    "notSupported": "Cet appareil ne le prend pas en charge.",
+    "modbusNoUnits": "Rien de ce type n'a été trouvé à cette adresse.",
+    "notPairable": {
+      "inverter_modbus": "Ce modèle Sungrow n'est pas pris en charge via Modbus.",
+      "battery_modbus": "L'onduleur a répondu, mais aucune batterie n'y est raccordée.",
+      "meter_modbus": "L'onduleur a répondu, mais aucun compteur n'y est raccordé."
+    },
+    "otherEms": "Un autre gestionnaire d'énergie pilote la batterie. Passez-la d'abord en autoconsommation.",
+    "socRange": "Le SoC minimal doit être de 0 à 50 % et le SoC maximal de 50 à 100 %."
+  },
+  "repair": {
+    "manual": {
+      "intro": "Saisissez l'adresse utilisée actuellement par l'appareil.",
+      "title": "Modifier l'adresse IP"
+    },
+    "current": "actuel"
+  },
+  "settings": {
+    "host": "Adresse IP",
+    "port": "Port",
+    "unitId": "ID d'unité"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__** : le pilotage de la batterie par Homey a été repris ailleurs, par exemple dans iSolarCloud ou par un fournisseur d'énergie."
   }
 }

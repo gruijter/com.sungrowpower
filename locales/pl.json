@@ -10,6 +10,18 @@
       "eu": "Europa",
       "au": "Australia",
       "intl": "Międzynarodowy"
+    },
+    "deviceName": {
+      "inverter_modbus": "Inwerter",
+      "battery_modbus": "Akumulator",
+      "meter_modbus": "Licznik"
+    },
+    "manualEntry": "Ręcznie",
+    "manual": {
+      "connect": "Połącz",
+      "intro": "Wpisz adres IP klucza WiNet-S/S2. Najpierw włącz Modbus TCP w aplikacji iSolarCloud i nadaj kluczowi stały adres IP.",
+      "title": "Wpisz adres IP",
+      "legend": "Połączenie"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "Brak aktualizacji z urządzenia",
     "api_timeout": "iSolarCloud nie odpowiedział na czas. Spróbuj ponownie.",
     "rate_limited": "Zbyt wiele żądań (429). Spróbuj ponownie później."
+  },
+  "errors": {
+    "hostMissing": "Nie ustawiono adresu IP.",
+    "hostRequired": "Wpisz adres IP.",
+    "modbusNoData": "Nie otrzymano danych.",
+    "modbusUnreachable": "Urządzenie nieosiągalne:",
+    "modbusProbeFailed": "Pod tym adresem nie odpowiedziało żadne zgodne urządzenie.",
+    "modbusWriteFailed": "Nie udało się wysłać polecenia:",
+    "notSupported": "To urządzenie tego nie obsługuje.",
+    "modbusNoUnits": "Pod tym adresem nie znaleziono niczego tego typu.",
+    "notPairable": {
+      "inverter_modbus": "Ten model Sungrow nie jest obsługiwany przez Modbus.",
+      "battery_modbus": "Falownik odpowiedział, ale nie jest do niego podłączony akumulator.",
+      "meter_modbus": "Falownik odpowiedział, ale nie jest do niego podłączony licznik."
+    },
+    "otherEms": "Baterią steruje inny menedżer energii. Najpierw ustaw autokonsumpcję.",
+    "socRange": "Minimalny SoC musi wynosić 0–50%, a maksymalny 50–100%."
+  },
+  "repair": {
+    "manual": {
+      "intro": "Wpisz adres, którego urządzenie używa teraz.",
+      "title": "Zmień adres IP"
+    },
+    "current": "bieżące"
+  },
+  "settings": {
+    "host": "Adres IP",
+    "port": "Port",
+    "unitId": "ID jednostki"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: sterowanie baterią przez Homey zostało przejęte gdzie indziej, na przykład w iSolarCloud lub przez dostawcę energii."
   }
 }

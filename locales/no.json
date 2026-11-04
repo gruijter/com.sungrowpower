@@ -10,6 +10,18 @@
       "eu": "Europa",
       "au": "Australia",
       "intl": "Internasjonal"
+    },
+    "deviceName": {
+      "inverter_modbus": "Vekselretter",
+      "battery_modbus": "Batteri",
+      "meter_modbus": "Måler"
+    },
+    "manualEntry": "Manuelt",
+    "manual": {
+      "connect": "Koble til",
+      "intro": "Skriv inn IP-adressen til WiNet-S/S2-donglen. Slå først på Modbus TCP i iSolarCloud-appen, og gi donglen en fast IP-adresse.",
+      "title": "Skriv inn IP-adresse",
+      "legend": "Tilkobling"
     }
   },
   "error": {
@@ -17,5 +29,37 @@
     "no_updates": "Ingen oppdateringer fra enheten",
     "api_timeout": "iSolarCloud svarte ikke i tide. Prøv igjen.",
     "rate_limited": "For mange forespørsler (429). Prøv igjen senere."
+  },
+  "errors": {
+    "hostMissing": "Ingen IP-adresse angitt.",
+    "hostRequired": "Skriv inn en IP-adresse.",
+    "modbusNoData": "Ingen data mottatt.",
+    "modbusUnreachable": "Enheten kan ikke nås:",
+    "modbusProbeFailed": "Ingen kompatibel enhet svarte på denne adressen.",
+    "modbusWriteFailed": "Kunne ikke sende kommandoen:",
+    "notSupported": "Denne enheten støtter ikke det.",
+    "modbusNoUnits": "Ingenting av denne typen ble funnet på denne adressen.",
+    "notPairable": {
+      "inverter_modbus": "Denne Sungrow-modellen støttes ikke via Modbus.",
+      "battery_modbus": "Vekselretteren svarte, men ingen batteri er tilkoblet.",
+      "meter_modbus": "Vekselretteren svarte, men ingen måler er tilkoblet."
+    },
+    "otherEms": "En annen energistyring styrer batteriet. Sett det først til egetforbruk.",
+    "socRange": "Minimum SoC må være 0–50 % og maksimum SoC 50–100 %."
+  },
+  "repair": {
+    "manual": {
+      "intro": "Skriv inn adressen enheten bruker nå.",
+      "title": "Endre IP-adresse"
+    },
+    "current": "nåværende"
+  },
+  "settings": {
+    "host": "IP-adresse",
+    "port": "Port",
+    "unitId": "Enhets-ID"
+  },
+  "notifications": {
+    "controlOverridden": "**__name__**: Homeys batteristyring er overtatt et annet sted, for eksempel i iSolarCloud eller av en energileverandør."
   }
 }

@@ -2,7 +2,7 @@
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.sungrowpower",
   "version": "2.1.0",
-  "compatibility": ">=12.9.0",
+  "compatibility": ">=12.13.0",
   "sdk": 3,
   "platforms": [
     "local",
@@ -174,6 +174,58 @@
   "support": "https://github.com/gruijter/com.sungrowpower/issues",
   "flow": {
     "triggers": [
+      {
+        "title": {
+          "en": "Control override cleared",
+          "nl": "Overschreven sturing opgeheven",
+          "de": "Überschriebene Steuerung aufgehoben",
+          "fr": "Écrasement du pilotage levé",
+          "es": "Anulación del control eliminada",
+          "it": "Sovrascrittura del controllo annullata",
+          "da": "Overskrevet styring ophævet",
+          "sv": "Överskriven styrning upphävd",
+          "no": "Overstyrt styring opphevet",
+          "pl": "Nadpisanie sterowania anulowane",
+          "ru": "Перехват управления снят",
+          "ar": "تم إلغاء تجاوز التحكم",
+          "ko": "제어 덮어쓰기 해제됨"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery_modbus&capabilities=alarm_generic.control"
+          }
+        ],
+        "id": "alarm_generic.control_false"
+      },
+      {
+        "title": {
+          "en": "Control was overridden",
+          "nl": "Sturing werd overschreven",
+          "de": "Steuerung wurde überschrieben",
+          "fr": "Le pilotage a été écrasé",
+          "es": "El control fue anulado",
+          "it": "Il controllo è stato sovrascritto",
+          "da": "Styringen blev overskrevet",
+          "sv": "Styrningen skrevs över",
+          "no": "Styringen ble overstyrt",
+          "pl": "Sterowanie zostało nadpisane",
+          "ru": "Управление перехвачено",
+          "ar": "تم تجاوز التحكم",
+          "ko": "제어가 덮어써짐"
+        },
+        "highlight": true,
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery_modbus&capabilities=alarm_generic.control"
+          }
+        ],
+        "id": "alarm_generic.control_true"
+      },
       {
         "title": {
           "en": "Voltage phase 1 changed",
@@ -463,6 +515,48 @@
         "id": "meter_power.today_changed"
       }
     ],
+    "conditions": [
+      {
+        "title": {
+          "en": "Control is overridden",
+          "nl": "Sturing is overschreven",
+          "de": "Steuerung ist überschrieben",
+          "fr": "Le pilotage est écrasé",
+          "es": "El control está anulado",
+          "it": "Il controllo è sovrascritto",
+          "da": "Styringen er overskrevet",
+          "sv": "Styrningen är överskriven",
+          "no": "Styringen er overstyrt",
+          "pl": "Sterowanie jest nadpisane",
+          "ru": "Управление перехвачено",
+          "ar": "التحكم متجاوز",
+          "ko": "제어가 덮어써진 상태"
+        },
+        "titleFormatted": {
+          "en": "Control !{{is|is not}} overridden",
+          "nl": "Sturing !{{is|is niet}} overschreven",
+          "de": "Steuerung !{{ist|ist nicht}} überschrieben",
+          "fr": "Le pilotage !{{est|n'est pas}} écrasé",
+          "es": "El control !{{está|no está}} anulado",
+          "it": "Il controllo !{{è|non è}} sovrascritto",
+          "da": "Styringen !{{er|er ikke}} overskrevet",
+          "sv": "Styrningen !{{är|är inte}} överskriven",
+          "no": "Styringen !{{er|er ikke}} overstyrt",
+          "pl": "Sterowanie !{{jest|nie jest}} nadpisane",
+          "ru": "Управление !{{перехвачено|не перехвачено}}",
+          "ar": "التحكم !{{متجاوز|غير متجاوز}}",
+          "ko": "제어가 덮어써진 상태!{{이다|가 아니다}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery_modbus&capabilities=alarm_generic.control"
+          }
+        ],
+        "id": "alarm_generic.control_is"
+      }
+    ],
     "actions": [
       {
         "title": {
@@ -496,6 +590,96 @@
           "ar": "سيحاول هذا تحديث حالة جميع الأجهزة على الفور. احذر: كثرة التحديثات ستؤدي إلى حظرك مؤقتًا من قبل الخادم."
         },
         "id": "force_poll"
+      },
+      {
+        "title": {
+          "en": "Set SoC limits",
+          "nl": "Stel SoC-grenzen in",
+          "de": "SoC-Grenzen einstellen",
+          "fr": "Définir les limites de SoC",
+          "es": "Establecer límites de SoC",
+          "it": "Imposta limiti di SoC",
+          "da": "Indstil SoC-grænser",
+          "sv": "Ställ in SoC-gränser",
+          "no": "Still inn SoC-grenser",
+          "pl": "Ustaw limity SoC",
+          "ru": "Установить пределы SoC",
+          "ar": "تعيين حدود الشحن",
+          "ko": "SoC 한도 설정"
+        },
+        "titleFormatted": {
+          "en": "Set SoC limits to minimum [[min]]%, maximum [[max]]%",
+          "nl": "Stel SoC-grenzen in op minimum [[min]]%, maximum [[max]]%",
+          "de": "SoC-Grenzen auf Minimum [[min]] %, Maximum [[max]] % einstellen",
+          "fr": "Définir les limites de SoC à minimum [[min]] %, maximum [[max]] %",
+          "es": "Establecer límites de SoC en mínimo [[min]] %, máximo [[max]] %",
+          "it": "Imposta limiti di SoC a minimo [[min]]%, massimo [[max]]%",
+          "da": "Indstil SoC-grænser til minimum [[min]] %, maksimum [[max]] %",
+          "sv": "Ställ in SoC-gränser på minimum [[min]] %, maximum [[max]] %",
+          "no": "Still inn SoC-grenser til minimum [[min]] %, maksimum [[max]] %",
+          "pl": "Ustaw limity SoC na minimum [[min]]%, maksimum [[max]]%",
+          "ru": "Установить пределы SoC: минимум [[min]] %, максимум [[max]] %",
+          "ar": "تعيين حدود الشحن إلى حد أدنى [[min]]% وحد أقصى [[max]]%",
+          "ko": "SoC 한도를 최소 [[min]]%, 최대 [[max]]%로 설정"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=battery_modbus&capabilities=battery_min_soc"
+          },
+          {
+            "type": "range",
+            "name": "min",
+            "min": 0,
+            "max": 50,
+            "step": 1,
+            "label": "%",
+            "labelMultiplier": 1,
+            "labelDecimals": 0,
+            "title": {
+              "en": "Minimum",
+              "nl": "Minimum",
+              "de": "Minimum",
+              "fr": "Minimum",
+              "es": "Mínimo",
+              "it": "Minimo",
+              "da": "Minimum",
+              "sv": "Minimum",
+              "no": "Minimum",
+              "pl": "Minimum",
+              "ru": "Минимум",
+              "ar": "الحد الأدنى",
+              "ko": "최소"
+            }
+          },
+          {
+            "type": "range",
+            "name": "max",
+            "min": 50,
+            "max": 100,
+            "step": 1,
+            "label": "%",
+            "labelMultiplier": 1,
+            "labelDecimals": 0,
+            "title": {
+              "en": "Maximum",
+              "nl": "Maximum",
+              "de": "Maximum",
+              "fr": "Maximum",
+              "es": "Máximo",
+              "it": "Massimo",
+              "da": "Maksimum",
+              "sv": "Maximum",
+              "no": "Maksimum",
+              "pl": "Maksimum",
+              "ru": "Максимум",
+              "ar": "الحد الأقصى",
+              "ko": "최대"
+            }
+          }
+        ],
+        "id": "set_soc_limits"
       }
     ]
   },
@@ -757,6 +941,560 @@
                 "ar": "الرقم التسلسلي"
               },
               "value": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/battery_modbus/assets/images/small.png",
+        "large": "/drivers/battery_modbus/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": true
+          },
+          "navigation": {
+            "next": "route"
+          }
+        },
+        {
+          "id": "route",
+          "template": "loading"
+        },
+        {
+          "id": "manual",
+          "navigation": {
+            "prev": "list_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": true
+          },
+          "navigation": {
+            "next": "route"
+          }
+        },
+        {
+          "id": "route",
+          "template": "loading"
+        },
+        {
+          "id": "repair_manual",
+          "navigation": {
+            "prev": "list_devices"
+          }
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
+      ],
+      "name": {
+        "en": "Battery (Modbus)",
+        "nl": "Batterij (Modbus)",
+        "da": "Batteri (Modbus)",
+        "de": "Batterie (Modbus)",
+        "es": "Batería (Modbus)",
+        "fr": "Batterie (Modbus)",
+        "it": "Batteria (Modbus)",
+        "no": "Batteri (Modbus)",
+        "sv": "Batteri (Modbus)",
+        "pl": "Bateria (Modbus)",
+        "ru": "Батарея (Modbus)",
+        "ko": "배터리 (Modbus)",
+        "ar": "بطارية (Modbus)"
+      },
+      "class": "battery",
+      "capabilities": [
+        "measure_power",
+        "target_power",
+        "target_power_mode",
+        "measure_battery",
+        "battery_charging_state",
+        "battery_min_soc",
+        "battery_max_soc",
+        "meter_power.charged",
+        "meter_power.discharged",
+        "measure_voltage",
+        "measure_temperature",
+        "measure_soh",
+        "alarm_generic.control"
+      ],
+      "capabilitiesOptions": {
+        "meter_power.charged": {
+          "title": {
+            "en": "Charged Energy",
+            "de": "Geladene Energie",
+            "fr": "Énergie chargée",
+            "it": "Energia caricata",
+            "es": "Energía cargada",
+            "pl": "Naładowana energia",
+            "sv": "Laddad energi",
+            "no": "Ladet energi",
+            "da": "Opladet energi",
+            "ru": "Заряженная энергия",
+            "ko": "충전된 에너지",
+            "ar": "الطاقة المشحونة",
+            "nl": "Geladen energie"
+          }
+        },
+        "meter_power.discharged": {
+          "title": {
+            "en": "Discharged Energy",
+            "de": "Entladene Energie",
+            "fr": "Énergie déchargée",
+            "it": "Energia scaricata",
+            "es": "Energía descargada",
+            "pl": "Rozładowana energia",
+            "sv": "Urladdad energi",
+            "no": "Utladet energi",
+            "da": "Afladet energi",
+            "ru": "Разряженная энергия",
+            "ko": "방전된 에너지",
+            "ar": "الطاقة المفرغة",
+            "nl": "Ontladen energie"
+          }
+        },
+        "measure_voltage": {
+          "title": {
+            "en": "Battery voltage",
+            "nl": "Batterijspanning",
+            "de": "Batteriespannung",
+            "fr": "Tension batterie",
+            "es": "Voltaje de batería",
+            "it": "Tensione batteria",
+            "da": "Batterispænding",
+            "sv": "Batterispänning",
+            "no": "Batterispenning",
+            "pl": "Napięcie akumulatora",
+            "ru": "Напряжение батареи",
+            "ar": "جهد البطارية",
+            "ko": "배터리 전압"
+          }
+        },
+        "target_power_mode": {
+          "title": {
+            "en": "Mode",
+            "nl": "Modus",
+            "de": "Modus",
+            "fr": "Mode",
+            "es": "Modo",
+            "it": "Modalità",
+            "da": "Tilstand",
+            "sv": "Läge",
+            "no": "Modus",
+            "pl": "Tryb",
+            "ru": "Режим",
+            "ar": "الوضع",
+            "ko": "모드"
+          },
+          "values": [
+            {
+              "id": "homey",
+              "title": {
+                "en": "Homey",
+                "nl": "Homey",
+                "de": "Homey",
+                "fr": "Homey",
+                "it": "Homey",
+                "es": "Homey",
+                "pl": "Homey",
+                "sv": "Homey",
+                "no": "Homey",
+                "da": "Homey",
+                "ru": "Homey",
+                "ko": "Homey",
+                "ar": "Homey"
+              }
+            },
+            {
+              "id": "self_consumption",
+              "title": {
+                "en": "Self-use",
+                "nl": "Eigen verbruik",
+                "de": "Eigenverbrauch",
+                "fr": "Autoconsommation",
+                "it": "Autoconsumo",
+                "es": "Autoconsumo",
+                "pl": "Autokonsumpcja",
+                "sv": "Egenanvändning",
+                "no": "Egetforbruk",
+                "da": "Eget forbrug",
+                "ru": "Собственное потребление",
+                "ko": "자가 소비",
+                "ar": "الاستهلاك الذاتي"
+              }
+            },
+            {
+              "id": "force_charge",
+              "title": {
+                "en": "Force charge",
+                "nl": "Geforceerd laden",
+                "de": "Zwangsladung",
+                "fr": "Charge forcée",
+                "es": "Carga forzada",
+                "it": "Carica forzata",
+                "da": "Tvungen opladning",
+                "sv": "Tvingad laddning",
+                "no": "Tvungen lading",
+                "pl": "Wymuszone ładowanie",
+                "ru": "Принудительный заряд",
+                "ar": "شحن إجباري",
+                "ko": "강제 충전"
+              }
+            },
+            {
+              "id": "force_discharge",
+              "title": {
+                "en": "Force discharge",
+                "nl": "Geforceerd ontladen",
+                "de": "Zwangsentladung",
+                "fr": "Décharge forcée",
+                "es": "Descarga forzada",
+                "it": "Scarica forzata",
+                "da": "Tvungen afladning",
+                "sv": "Tvingad urladdning",
+                "no": "Tvungen utlading",
+                "pl": "Wymuszone rozładowanie",
+                "ru": "Принудительный разряд",
+                "ar": "تفريغ إجباري",
+                "ko": "강제 방전"
+              }
+            },
+            {
+              "id": "external",
+              "title": {
+                "en": "Other control",
+                "nl": "Andere sturing",
+                "de": "Andere Steuerung",
+                "fr": "Autre pilotage",
+                "es": "Otro control",
+                "it": "Altro controllo",
+                "da": "Anden styring",
+                "sv": "Annan styrning",
+                "no": "Annen styring",
+                "pl": "Inne sterowanie",
+                "ru": "Другое управление",
+                "ar": "تحكم آخر",
+                "ko": "다른 제어"
+              }
+            }
+          ]
+        },
+        "battery_min_soc": {
+          "min": 0,
+          "max": 0.5
+        },
+        "battery_max_soc": {
+          "min": 0.5,
+          "max": 1
+        },
+        "alarm_generic.control": {
+          "title": {
+            "en": "Control overridden",
+            "nl": "Sturing overschreven",
+            "de": "Steuerung überschrieben",
+            "fr": "Pilotage écrasé",
+            "es": "Control anulado",
+            "it": "Controllo sovrascritto",
+            "da": "Styring overskrevet",
+            "sv": "Styrning överskriven",
+            "no": "Styring overstyrt",
+            "pl": "Sterowanie nadpisane",
+            "ru": "Управление перехвачено",
+            "ar": "تم تجاوز التحكم",
+            "ko": "제어 덮어씀"
+          }
+        }
+      },
+      "energy": {
+        "homeBattery": true,
+        "meterPowerImportedCapability": "meter_power.charged",
+        "meterPowerExportedCapability": "meter_power.discharged"
+      },
+      "id": "battery_modbus",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding",
+            "de": "Verbindung",
+            "fr": "Connexion",
+            "es": "Conexión",
+            "it": "Connessione",
+            "da": "Forbindelse",
+            "sv": "Anslutning",
+            "no": "Tilkobling",
+            "pl": "Połączenie",
+            "ru": "Подключение",
+            "ar": "الاتصال",
+            "ko": "연결"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "value": "",
+              "label": {
+                "en": "IP address",
+                "nl": "IP-adres",
+                "de": "IP-Adresse",
+                "fr": "Adresse IP",
+                "es": "Dirección IP",
+                "it": "Indirizzo IP",
+                "da": "IP-adresse",
+                "sv": "IP-adress",
+                "no": "IP-adresse",
+                "pl": "Adres IP",
+                "ru": "IP-адрес",
+                "ar": "عنوان IP",
+                "ko": "IP 주소"
+              },
+              "hint": {
+                "en": "Address of the device on your network.",
+                "nl": "Adres van het apparaat in je netwerk.",
+                "de": "Adresse des Geräts in deinem Netzwerk.",
+                "fr": "Adresse de l'appareil sur votre réseau.",
+                "es": "Dirección del dispositivo en tu red.",
+                "it": "Indirizzo del dispositivo nella tua rete.",
+                "da": "Enhedens adresse på dit netværk.",
+                "sv": "Enhetens adress i ditt nätverk.",
+                "no": "Enhetens adresse i nettverket ditt.",
+                "pl": "Adres urządzenia w Twojej sieci.",
+                "ru": "Адрес устройства в вашей сети.",
+                "ar": "عنوان الجهاز في شبكتك.",
+                "ko": "네트워크에서 장치의 주소입니다."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "value": 502,
+              "min": 1,
+              "max": 65535,
+              "step": 1,
+              "label": {
+                "en": "Port",
+                "nl": "Poort",
+                "de": "Port",
+                "fr": "Port",
+                "es": "Puerto",
+                "it": "Porta",
+                "da": "Port",
+                "sv": "Port",
+                "no": "Port",
+                "pl": "Port",
+                "ru": "Порт",
+                "ar": "المنفذ",
+                "ko": "포트"
+              },
+              "hint": {
+                "en": "Modbus TCP port. Normally 502.",
+                "nl": "Modbus TCP-poort. Normaal 502.",
+                "de": "Modbus-TCP-Port. Normalerweise 502.",
+                "fr": "Port Modbus TCP. Normalement 502.",
+                "es": "Puerto Modbus TCP. Normalmente 502.",
+                "it": "Porta Modbus TCP. Normalmente 502.",
+                "da": "Modbus TCP-port. Normalt 502.",
+                "sv": "Modbus TCP-port. Normalt 502.",
+                "no": "Modbus TCP-port. Vanligvis 502.",
+                "pl": "Port Modbus TCP. Zwykle 502.",
+                "ru": "Порт Modbus TCP. Обычно 502.",
+                "ar": "منفذ Modbus TCP. عادة 502.",
+                "ko": "Modbus TCP 포트. 일반적으로 502입니다."
+              }
+            },
+            {
+              "id": "unitId",
+              "type": "number",
+              "value": 1,
+              "min": 1,
+              "max": 255,
+              "step": 1,
+              "label": {
+                "en": "Unit ID",
+                "nl": "Unit-ID",
+                "de": "Unit-ID",
+                "fr": "ID d'unité",
+                "es": "ID de unidad",
+                "it": "ID unità",
+                "da": "Enheds-ID",
+                "sv": "Enhets-ID",
+                "no": "Enhets-ID",
+                "pl": "ID jednostki",
+                "ru": "ID устройства",
+                "ar": "معرّف الوحدة",
+                "ko": "유닛 ID"
+              },
+              "hint": {
+                "en": "Modbus slave address. Normally 1.",
+                "nl": "Modbus slave-adres. Normaal 1.",
+                "de": "Modbus-Slave-Adresse. Normalerweise 1.",
+                "fr": "Adresse esclave Modbus. Normalement 1.",
+                "es": "Dirección de esclavo Modbus. Normalmente 1.",
+                "it": "Indirizzo slave Modbus. Normalmente 1.",
+                "da": "Modbus slave-adresse. Normalt 1.",
+                "sv": "Modbus slavadress. Normalt 1.",
+                "no": "Modbus slaveadresse. Vanligvis 1.",
+                "pl": "Adres slave Modbus. Zwykle 1.",
+                "ru": "Адрес slave Modbus. Обычно 1.",
+                "ar": "عنوان تابع Modbus. عادة 1.",
+                "ko": "Modbus 슬레이브 주소. 일반적으로 1입니다."
+              }
+            },
+            {
+              "value": 15,
+              "id": "pollInterval",
+              "type": "number",
+              "min": 5,
+              "max": 300,
+              "step": 1,
+              "label": {
+                "en": "Update interval",
+                "nl": "Update-interval",
+                "de": "Aktualisierungsintervall",
+                "fr": "Intervalle de mise à jour",
+                "es": "Intervalo de actualización",
+                "it": "Intervallo di aggiornamento",
+                "da": "Opdateringsinterval",
+                "sv": "Uppdateringsintervall",
+                "no": "Oppdateringsintervall",
+                "pl": "Interwał aktualizacji",
+                "ru": "Интервал обновления",
+                "ar": "فترة التحديث",
+                "ko": "업데이트 간격"
+              },
+              "units": {
+                "en": "s",
+                "nl": "s",
+                "de": "s",
+                "fr": "s",
+                "es": "s",
+                "it": "s",
+                "da": "s",
+                "sv": "s",
+                "no": "s",
+                "pl": "s",
+                "ru": "с",
+                "ar": "ث",
+                "ko": "초"
+              },
+              "hint": {
+                "en": "How often the device is read.",
+                "nl": "Hoe vaak het apparaat wordt uitgelezen.",
+                "de": "Wie oft das Gerät ausgelesen wird.",
+                "fr": "Fréquence de lecture de l'appareil.",
+                "es": "Con qué frecuencia se lee el dispositivo.",
+                "it": "Con quale frequenza viene letto il dispositivo.",
+                "da": "Hvor ofte enheden aflæses.",
+                "sv": "Hur ofta enheten läses av.",
+                "no": "Hvor ofte enheten leses av.",
+                "pl": "Jak często urządzenie jest odczytywane.",
+                "ru": "Как часто опрашивается устройство.",
+                "ar": "عدد مرات قراءة الجهاز.",
+                "ko": "장치를 읽는 주기입니다."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device information",
+            "nl": "Apparaatinformatie",
+            "de": "Geräteinformationen",
+            "fr": "Informations de l'appareil",
+            "es": "Información del dispositivo",
+            "it": "Informazioni dispositivo",
+            "da": "Enhedsinformation",
+            "sv": "Enhetsinformation",
+            "no": "Enhetsinformasjon",
+            "pl": "Informacje o urządzeniu",
+            "ru": "Информация об устройстве",
+            "ar": "معلومات الجهاز",
+            "ko": "장치 정보"
+          },
+          "children": [
+            {
+              "id": "deviceModel",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Model",
+                "nl": "Model",
+                "de": "Modell",
+                "fr": "Modèle",
+                "es": "Modelo",
+                "it": "Modello",
+                "da": "Model",
+                "sv": "Modell",
+                "no": "Modell",
+                "pl": "Model",
+                "ru": "Модель",
+                "ar": "طراز",
+                "ko": "모델"
+              }
+            },
+            {
+              "id": "deviceSn",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Serial number",
+                "nl": "Serienummer",
+                "de": "Seriennummer",
+                "fr": "Numéro de série",
+                "es": "Número de serie",
+                "it": "Numero di serie",
+                "da": "Serienummer",
+                "sv": "Serienummer",
+                "no": "Serienummer",
+                "pl": "Numer seryjny",
+                "ru": "Серийный номер",
+                "ar": "الرقم التسلسلي",
+                "ko": "일련 번호"
+              }
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Firmware version",
+                "nl": "Firmwareversie",
+                "de": "Firmware-Version",
+                "fr": "Version du firmware",
+                "es": "Versión de firmware",
+                "it": "Versione firmware",
+                "da": "Firmwareversion",
+                "sv": "Firmwareversion",
+                "no": "Firmwareversjon",
+                "pl": "Wersja firmware",
+                "ru": "Версия прошивки",
+                "ar": "إصدار البرنامج الثابت",
+                "ko": "펌웨어 버전"
+              }
             }
           ]
         }
@@ -1241,6 +1979,816 @@
       ]
     },
     {
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/inverter_modbus/assets/images/small.png",
+        "large": "/drivers/inverter_modbus/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": true
+          },
+          "navigation": {
+            "next": "route"
+          }
+        },
+        {
+          "id": "route",
+          "template": "loading"
+        },
+        {
+          "id": "manual",
+          "navigation": {
+            "prev": "list_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": true
+          },
+          "navigation": {
+            "next": "route"
+          }
+        },
+        {
+          "id": "route",
+          "template": "loading"
+        },
+        {
+          "id": "repair_manual",
+          "navigation": {
+            "prev": "list_devices"
+          }
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
+      ],
+      "name": {
+        "en": "Solar inverter (Modbus)",
+        "nl": "PV omvormer (Modbus)",
+        "da": "Solcelleinverter (Modbus)",
+        "de": "Solar-Wechselrichter (Modbus)",
+        "es": "Inversor solar (Modbus)",
+        "fr": "Onduleur solaire (Modbus)",
+        "it": "Inverter solare (Modbus)",
+        "no": "Solcelleinverter (Modbus)",
+        "sv": "Växelriktare (Modbus)",
+        "pl": "Falownik słoneczny (Modbus)",
+        "ru": "Солнечный инвертор (Modbus)",
+        "ko": "태양광 인버터 (Modbus)",
+        "ar": "عاكس الطاقة الشمسية (Modbus)"
+      },
+      "class": "solarpanel",
+      "capabilities": [
+        "measure_power",
+        "measure_power.dc_solar",
+        "measure_power.ac_inverter",
+        "measure_efficiency",
+        "meter_power",
+        "meter_power.today",
+        "meter_power.ac_inverter",
+        "measure_temperature",
+        "measure_voltage.1",
+        "measure_voltage.2",
+        "measure_voltage.3",
+        "measure_current.1",
+        "measure_current.2",
+        "measure_current.3",
+        "measure_frequency",
+        "measure_power.pv1",
+        "measure_voltage.pv1",
+        "measure_current.pv1",
+        "measure_power.pv2",
+        "measure_voltage.pv2",
+        "measure_current.pv2",
+        "measure_power.pv3",
+        "measure_voltage.pv3",
+        "measure_current.pv3",
+        "measure_power.pv4",
+        "measure_voltage.pv4",
+        "measure_current.pv4",
+        "alarm_problem"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "Solar power (AC)",
+            "nl": "Zonnevermogen (AC)",
+            "da": "Soleffekt (AC)",
+            "de": "Solarleistung (AC)",
+            "es": "Potencia solar (CA)",
+            "fr": "Puissance solaire (CA)",
+            "it": "Potenza solare (CA)",
+            "no": "Soleffekt (AC)",
+            "sv": "Soleffekt (AC)",
+            "pl": "Moc słoneczna (AC)",
+            "ru": "Солнечная мощность (AC)",
+            "ko": "태양광 전력 (AC)",
+            "ar": "القدرة الشمسية (AC)"
+          },
+          "decimals": 0
+        },
+        "measure_power.dc_solar": {
+          "title": {
+            "en": "Solar power (DC)",
+            "nl": "Zonnevermogen (DC)",
+            "de": "Solarleistung (DC)",
+            "fr": "Puissance solaire (CC)",
+            "it": "Potenza solare (CC)",
+            "es": "Potencia solar (CC)",
+            "pl": "Moc słoneczna (DC)",
+            "sv": "Soleffekt (DC)",
+            "no": "Soleffekt (DC)",
+            "da": "Soleffekt (DC)",
+            "ru": "Солнечная мощность (DC)",
+            "ko": "태양광 전력 (DC)",
+            "ar": "القدرة الشمسية (DC)"
+          },
+          "decimals": 0
+        },
+        "measure_power.ac_inverter": {
+          "title": {
+            "en": "Inverter power (AC)",
+            "nl": "Omvormer vermogen (AC)",
+            "de": "Inverterleistung (AC)",
+            "fr": "Puissance onduleur (CA)",
+            "it": "Potenza inverter (CA)",
+            "es": "Potencia inversor (CA)",
+            "pl": "Moc falownika (AC)",
+            "sv": "Växelriktareffekt (AC)",
+            "no": "Inverter effekt (AC)",
+            "da": "Inverter effekt (AC)",
+            "ru": "Мощность инвертора (AC)",
+            "ko": "인버터 전력(AC)",
+            "ar": "قدرة العاكس (AC)"
+          },
+          "decimals": 0
+        },
+        "meter_power": {
+          "title": {
+            "en": "Solar energy",
+            "nl": "Zonopbrengst",
+            "da": "Solproduktion",
+            "de": "Solarertrag",
+            "es": "Producción solar",
+            "fr": "Production solaire",
+            "it": "Produzione solare",
+            "no": "Solproduksjon",
+            "sv": "Solproduktion",
+            "pl": "Uzysk słoneczny",
+            "ru": "Солнечная энергия",
+            "ko": "태양광 발전량",
+            "ar": "الطاقة الشمسية"
+          },
+          "decimals": 2
+        },
+        "meter_power.today": {
+          "title": {
+            "en": "Solar energy today",
+            "nl": "Opbrengst vandaag",
+            "da": "Produktion i dag",
+            "de": "Solarertrag heute",
+            "es": "Producción de hoy",
+            "fr": "Production du jour",
+            "it": "Produzione di oggi",
+            "no": "Produksjon i dag",
+            "sv": "Solproduktion idag",
+            "pl": "Uzysk dzisiaj",
+            "ru": "Энергия сегодня",
+            "ko": "오늘 태양광 발전량",
+            "ar": "الطاقة اليوم"
+          }
+        },
+        "meter_power.ac_inverter": {
+          "title": {
+            "en": "Inverter energy (AC)",
+            "nl": "Omvormeropbrengst (AC)",
+            "de": "Inverterertrag (AC)",
+            "fr": "Énergie onduleur (CA)",
+            "it": "Energia inverter (CA)",
+            "es": "Energía inversor (CA)",
+            "pl": "Uzysk falownika (AC)",
+            "sv": "Växelriktarenergi (AC)",
+            "no": "Inverterproduksjon (AC)",
+            "da": "Inverterproduktion (AC)",
+            "ru": "Энергия инвертора (AC)",
+            "ko": "인버터 발전량 (AC)",
+            "ar": "إنتاج العاكس (AC)"
+          },
+          "decimals": 2
+        },
+        "measure_voltage.1": {
+          "title": {
+            "en": "Voltage phase 1 (AC)",
+            "nl": "Voltage fase 1 (AC)",
+            "de": "Spannung Phase 1 (AC)",
+            "fr": "Tension phase 1 (CA)",
+            "it": "Tensione fase 1 (CA)",
+            "es": "Voltaje fase 1 (CA)",
+            "pl": "Napięcie fazy 1 (AC)",
+            "sv": "Spänning fas 1 (AC)",
+            "no": "Spenning fase 1 (AC)",
+            "da": "Spænding fase 1 (AC)",
+            "ru": "Напряжение фазы 1 (AC)",
+            "ko": "전압 위상 1 (AC)",
+            "ar": "جهد المرحلة 1 (AC)"
+          },
+          "decimals": 1
+        },
+        "measure_voltage.2": {
+          "title": {
+            "en": "Voltage phase 2 (AC)",
+            "nl": "Voltage fase 2 (AC)",
+            "de": "Spannung Phase 2 (AC)",
+            "fr": "Tension phase 2 (CA)",
+            "it": "Tensione fase 2 (CA)",
+            "es": "Voltaje fase 2 (CA)",
+            "pl": "Napięcie fazy 2 (AC)",
+            "sv": "Spänning fas 2 (AC)",
+            "no": "Spenning fase 2 (AC)",
+            "da": "Spænding fase 2 (AC)",
+            "ru": "Напряжение фазы 2 (AC)",
+            "ko": "전압 위상 2 (AC)",
+            "ar": "جهد المرحلة 2 (AC)"
+          },
+          "decimals": 1
+        },
+        "measure_voltage.3": {
+          "title": {
+            "en": "Voltage phase 3 (AC)",
+            "nl": "Voltage fase 3 (AC)",
+            "de": "Spannung Phase 3 (AC)",
+            "fr": "Tension phase 3 (CA)",
+            "it": "Tensione fase 3 (CA)",
+            "es": "Voltaje fase 3 (CA)",
+            "pl": "Napięcie fazy 3 (AC)",
+            "sv": "Spänning fas 3 (AC)",
+            "no": "Spenning fase 3 (AC)",
+            "da": "Spænding fase 3 (AC)",
+            "ru": "Напряжение фазы 3 (AC)",
+            "ko": "전압 위상 3 (AC)",
+            "ar": "جهد المرحلة 3 (AC)"
+          },
+          "decimals": 1
+        },
+        "measure_current.1": {
+          "title": {
+            "en": "Current phase 1 (AC)",
+            "nl": "Stroom fase 1 (AC)",
+            "de": "Strom Phase 1 (AC)",
+            "fr": "Courant phase 1 (CA)",
+            "es": "Corriente fase 1 (CA)",
+            "it": "Corrente fase 1 (CA)",
+            "da": "Strøm fase 1 (AC)",
+            "sv": "Ström fas 1 (AC)",
+            "no": "Strøm fase 1 (AC)",
+            "pl": "Prąd fazy 1 (AC)",
+            "ru": "Ток фазы 1 (AC)",
+            "ar": "تيار المرحلة 1 (AC)",
+            "ko": "전류 위상 1 (AC)"
+          },
+          "decimals": 2
+        },
+        "measure_current.2": {
+          "title": {
+            "en": "Current phase 2 (AC)",
+            "nl": "Stroom fase 2 (AC)",
+            "de": "Strom Phase 2 (AC)",
+            "fr": "Courant phase 2 (CA)",
+            "es": "Corriente fase 2 (CA)",
+            "it": "Corrente fase 2 (CA)",
+            "da": "Strøm fase 2 (AC)",
+            "sv": "Ström fas 2 (AC)",
+            "no": "Strøm fase 2 (AC)",
+            "pl": "Prąd fazy 2 (AC)",
+            "ru": "Ток фазы 2 (AC)",
+            "ar": "تيار المرحلة 2 (AC)",
+            "ko": "전류 위상 2 (AC)"
+          },
+          "decimals": 2
+        },
+        "measure_current.3": {
+          "title": {
+            "en": "Current phase 3 (AC)",
+            "nl": "Stroom fase 3 (AC)",
+            "de": "Strom Phase 3 (AC)",
+            "fr": "Courant phase 3 (CA)",
+            "es": "Corriente fase 3 (CA)",
+            "it": "Corrente fase 3 (CA)",
+            "da": "Strøm fase 3 (AC)",
+            "sv": "Ström fas 3 (AC)",
+            "no": "Strøm fase 3 (AC)",
+            "pl": "Prąd fazy 3 (AC)",
+            "ru": "Ток фазы 3 (AC)",
+            "ar": "تيار المرحلة 3 (AC)",
+            "ko": "전류 위상 3 (AC)"
+          },
+          "decimals": 2
+        },
+        "measure_power.pv1": {
+          "title": {
+            "en": "PV1 power",
+            "nl": "PV1 vermogen",
+            "de": "PV1 Leistung",
+            "fr": "Puissance PV1",
+            "es": "Potencia PV1",
+            "it": "Potenza PV1",
+            "da": "PV1 effekt",
+            "sv": "PV1 effekt",
+            "no": "PV1 effekt",
+            "pl": "Moc PV1",
+            "ru": "Мощность PV1",
+            "ar": "القدرة PV1",
+            "ko": "PV1 전력"
+          },
+          "decimals": 0
+        },
+        "measure_voltage.pv1": {
+          "title": {
+            "en": "PV1 voltage",
+            "nl": "PV1 spanning",
+            "de": "PV1 Spannung",
+            "fr": "Tension PV1",
+            "es": "Voltaje PV1",
+            "it": "Tensione PV1",
+            "da": "PV1 spænding",
+            "sv": "PV1 spänning",
+            "no": "PV1 spenning",
+            "pl": "Napięcie PV1",
+            "ru": "Напряжение PV1",
+            "ar": "الجهد PV1",
+            "ko": "PV1 전압"
+          },
+          "decimals": 1
+        },
+        "measure_current.pv1": {
+          "title": {
+            "en": "PV1 current",
+            "nl": "PV1 stroom",
+            "de": "PV1 Strom",
+            "fr": "Courant PV1",
+            "es": "Corriente PV1",
+            "it": "Corrente PV1",
+            "da": "PV1 strøm",
+            "sv": "PV1 ström",
+            "no": "PV1 strøm",
+            "pl": "Prąd PV1",
+            "ru": "Ток PV1",
+            "ar": "التيار PV1",
+            "ko": "PV1 전류"
+          },
+          "decimals": 2
+        },
+        "measure_power.pv2": {
+          "title": {
+            "en": "PV2 power",
+            "nl": "PV2 vermogen",
+            "de": "PV2 Leistung",
+            "fr": "Puissance PV2",
+            "es": "Potencia PV2",
+            "it": "Potenza PV2",
+            "da": "PV2 effekt",
+            "sv": "PV2 effekt",
+            "no": "PV2 effekt",
+            "pl": "Moc PV2",
+            "ru": "Мощность PV2",
+            "ar": "القدرة PV2",
+            "ko": "PV2 전력"
+          },
+          "decimals": 0
+        },
+        "measure_voltage.pv2": {
+          "title": {
+            "en": "PV2 voltage",
+            "nl": "PV2 spanning",
+            "de": "PV2 Spannung",
+            "fr": "Tension PV2",
+            "es": "Voltaje PV2",
+            "it": "Tensione PV2",
+            "da": "PV2 spænding",
+            "sv": "PV2 spänning",
+            "no": "PV2 spenning",
+            "pl": "Napięcie PV2",
+            "ru": "Напряжение PV2",
+            "ar": "الجهد PV2",
+            "ko": "PV2 전압"
+          },
+          "decimals": 1
+        },
+        "measure_current.pv2": {
+          "title": {
+            "en": "PV2 current",
+            "nl": "PV2 stroom",
+            "de": "PV2 Strom",
+            "fr": "Courant PV2",
+            "es": "Corriente PV2",
+            "it": "Corrente PV2",
+            "da": "PV2 strøm",
+            "sv": "PV2 ström",
+            "no": "PV2 strøm",
+            "pl": "Prąd PV2",
+            "ru": "Ток PV2",
+            "ar": "التيار PV2",
+            "ko": "PV2 전류"
+          },
+          "decimals": 2
+        },
+        "measure_power.pv3": {
+          "title": {
+            "en": "PV3 power",
+            "nl": "PV3 vermogen",
+            "de": "PV3 Leistung",
+            "fr": "Puissance PV3",
+            "es": "Potencia PV3",
+            "it": "Potenza PV3",
+            "da": "PV3 effekt",
+            "sv": "PV3 effekt",
+            "no": "PV3 effekt",
+            "pl": "Moc PV3",
+            "ru": "Мощность PV3",
+            "ar": "القدرة PV3",
+            "ko": "PV3 전력"
+          },
+          "decimals": 0
+        },
+        "measure_voltage.pv3": {
+          "title": {
+            "en": "PV3 voltage",
+            "nl": "PV3 spanning",
+            "de": "PV3 Spannung",
+            "fr": "Tension PV3",
+            "es": "Voltaje PV3",
+            "it": "Tensione PV3",
+            "da": "PV3 spænding",
+            "sv": "PV3 spänning",
+            "no": "PV3 spenning",
+            "pl": "Napięcie PV3",
+            "ru": "Напряжение PV3",
+            "ar": "الجهد PV3",
+            "ko": "PV3 전압"
+          },
+          "decimals": 1
+        },
+        "measure_current.pv3": {
+          "title": {
+            "en": "PV3 current",
+            "nl": "PV3 stroom",
+            "de": "PV3 Strom",
+            "fr": "Courant PV3",
+            "es": "Corriente PV3",
+            "it": "Corrente PV3",
+            "da": "PV3 strøm",
+            "sv": "PV3 ström",
+            "no": "PV3 strøm",
+            "pl": "Prąd PV3",
+            "ru": "Ток PV3",
+            "ar": "التيار PV3",
+            "ko": "PV3 전류"
+          },
+          "decimals": 2
+        },
+        "measure_power.pv4": {
+          "title": {
+            "en": "PV4 power",
+            "nl": "PV4 vermogen",
+            "de": "PV4 Leistung",
+            "fr": "Puissance PV4",
+            "es": "Potencia PV4",
+            "it": "Potenza PV4",
+            "da": "PV4 effekt",
+            "sv": "PV4 effekt",
+            "no": "PV4 effekt",
+            "pl": "Moc PV4",
+            "ru": "Мощность PV4",
+            "ar": "القدرة PV4",
+            "ko": "PV4 전력"
+          },
+          "decimals": 0
+        },
+        "measure_voltage.pv4": {
+          "title": {
+            "en": "PV4 voltage",
+            "nl": "PV4 spanning",
+            "de": "PV4 Spannung",
+            "fr": "Tension PV4",
+            "es": "Voltaje PV4",
+            "it": "Tensione PV4",
+            "da": "PV4 spænding",
+            "sv": "PV4 spänning",
+            "no": "PV4 spenning",
+            "pl": "Napięcie PV4",
+            "ru": "Напряжение PV4",
+            "ar": "الجهد PV4",
+            "ko": "PV4 전압"
+          },
+          "decimals": 1
+        },
+        "measure_current.pv4": {
+          "title": {
+            "en": "PV4 current",
+            "nl": "PV4 stroom",
+            "de": "PV4 Strom",
+            "fr": "Courant PV4",
+            "es": "Corriente PV4",
+            "it": "Corrente PV4",
+            "da": "PV4 strøm",
+            "sv": "PV4 ström",
+            "no": "PV4 strøm",
+            "pl": "Prąd PV4",
+            "ru": "Ток PV4",
+            "ar": "التيار PV4",
+            "ko": "PV4 전류"
+          },
+          "decimals": 2
+        }
+      },
+      "id": "inverter_modbus",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding",
+            "de": "Verbindung",
+            "fr": "Connexion",
+            "es": "Conexión",
+            "it": "Connessione",
+            "da": "Forbindelse",
+            "sv": "Anslutning",
+            "no": "Tilkobling",
+            "pl": "Połączenie",
+            "ru": "Подключение",
+            "ar": "الاتصال",
+            "ko": "연결"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "value": "",
+              "label": {
+                "en": "IP address",
+                "nl": "IP-adres",
+                "de": "IP-Adresse",
+                "fr": "Adresse IP",
+                "es": "Dirección IP",
+                "it": "Indirizzo IP",
+                "da": "IP-adresse",
+                "sv": "IP-adress",
+                "no": "IP-adresse",
+                "pl": "Adres IP",
+                "ru": "IP-адрес",
+                "ar": "عنوان IP",
+                "ko": "IP 주소"
+              },
+              "hint": {
+                "en": "Address of the device on your network.",
+                "nl": "Adres van het apparaat in je netwerk.",
+                "de": "Adresse des Geräts in deinem Netzwerk.",
+                "fr": "Adresse de l'appareil sur votre réseau.",
+                "es": "Dirección del dispositivo en tu red.",
+                "it": "Indirizzo del dispositivo nella tua rete.",
+                "da": "Enhedens adresse på dit netværk.",
+                "sv": "Enhetens adress i ditt nätverk.",
+                "no": "Enhetens adresse i nettverket ditt.",
+                "pl": "Adres urządzenia w Twojej sieci.",
+                "ru": "Адрес устройства в вашей сети.",
+                "ar": "عنوان الجهاز في شبكتك.",
+                "ko": "네트워크에서 장치의 주소입니다."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "value": 502,
+              "min": 1,
+              "max": 65535,
+              "step": 1,
+              "label": {
+                "en": "Port",
+                "nl": "Poort",
+                "de": "Port",
+                "fr": "Port",
+                "es": "Puerto",
+                "it": "Porta",
+                "da": "Port",
+                "sv": "Port",
+                "no": "Port",
+                "pl": "Port",
+                "ru": "Порт",
+                "ar": "المنفذ",
+                "ko": "포트"
+              },
+              "hint": {
+                "en": "Modbus TCP port. Normally 502.",
+                "nl": "Modbus TCP-poort. Normaal 502.",
+                "de": "Modbus-TCP-Port. Normalerweise 502.",
+                "fr": "Port Modbus TCP. Normalement 502.",
+                "es": "Puerto Modbus TCP. Normalmente 502.",
+                "it": "Porta Modbus TCP. Normalmente 502.",
+                "da": "Modbus TCP-port. Normalt 502.",
+                "sv": "Modbus TCP-port. Normalt 502.",
+                "no": "Modbus TCP-port. Vanligvis 502.",
+                "pl": "Port Modbus TCP. Zwykle 502.",
+                "ru": "Порт Modbus TCP. Обычно 502.",
+                "ar": "منفذ Modbus TCP. عادة 502.",
+                "ko": "Modbus TCP 포트. 일반적으로 502입니다."
+              }
+            },
+            {
+              "id": "unitId",
+              "type": "number",
+              "value": 1,
+              "min": 1,
+              "max": 255,
+              "step": 1,
+              "label": {
+                "en": "Unit ID",
+                "nl": "Unit-ID",
+                "de": "Unit-ID",
+                "fr": "ID d'unité",
+                "es": "ID de unidad",
+                "it": "ID unità",
+                "da": "Enheds-ID",
+                "sv": "Enhets-ID",
+                "no": "Enhets-ID",
+                "pl": "ID jednostki",
+                "ru": "ID устройства",
+                "ar": "معرّف الوحدة",
+                "ko": "유닛 ID"
+              },
+              "hint": {
+                "en": "Modbus slave address. Normally 1.",
+                "nl": "Modbus slave-adres. Normaal 1.",
+                "de": "Modbus-Slave-Adresse. Normalerweise 1.",
+                "fr": "Adresse esclave Modbus. Normalement 1.",
+                "es": "Dirección de esclavo Modbus. Normalmente 1.",
+                "it": "Indirizzo slave Modbus. Normalmente 1.",
+                "da": "Modbus slave-adresse. Normalt 1.",
+                "sv": "Modbus slavadress. Normalt 1.",
+                "no": "Modbus slaveadresse. Vanligvis 1.",
+                "pl": "Adres slave Modbus. Zwykle 1.",
+                "ru": "Адрес slave Modbus. Обычно 1.",
+                "ar": "عنوان تابع Modbus. عادة 1.",
+                "ko": "Modbus 슬레이브 주소. 일반적으로 1입니다."
+              }
+            },
+            {
+              "value": 15,
+              "id": "pollInterval",
+              "type": "number",
+              "min": 5,
+              "max": 300,
+              "step": 1,
+              "label": {
+                "en": "Update interval",
+                "nl": "Update-interval",
+                "de": "Aktualisierungsintervall",
+                "fr": "Intervalle de mise à jour",
+                "es": "Intervalo de actualización",
+                "it": "Intervallo di aggiornamento",
+                "da": "Opdateringsinterval",
+                "sv": "Uppdateringsintervall",
+                "no": "Oppdateringsintervall",
+                "pl": "Interwał aktualizacji",
+                "ru": "Интервал обновления",
+                "ar": "فترة التحديث",
+                "ko": "업데이트 간격"
+              },
+              "units": {
+                "en": "s",
+                "nl": "s",
+                "de": "s",
+                "fr": "s",
+                "es": "s",
+                "it": "s",
+                "da": "s",
+                "sv": "s",
+                "no": "s",
+                "pl": "s",
+                "ru": "с",
+                "ar": "ث",
+                "ko": "초"
+              },
+              "hint": {
+                "en": "How often the device is read.",
+                "nl": "Hoe vaak het apparaat wordt uitgelezen.",
+                "de": "Wie oft das Gerät ausgelesen wird.",
+                "fr": "Fréquence de lecture de l'appareil.",
+                "es": "Con qué frecuencia se lee el dispositivo.",
+                "it": "Con quale frequenza viene letto il dispositivo.",
+                "da": "Hvor ofte enheden aflæses.",
+                "sv": "Hur ofta enheten läses av.",
+                "no": "Hvor ofte enheten leses av.",
+                "pl": "Jak często urządzenie jest odczytywane.",
+                "ru": "Как часто опрашивается устройство.",
+                "ar": "عدد مرات قراءة الجهاز.",
+                "ko": "장치를 읽는 주기입니다."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device information",
+            "nl": "Apparaatinformatie",
+            "de": "Geräteinformationen",
+            "fr": "Informations de l'appareil",
+            "es": "Información del dispositivo",
+            "it": "Informazioni dispositivo",
+            "da": "Enhedsinformation",
+            "sv": "Enhetsinformation",
+            "no": "Enhetsinformasjon",
+            "pl": "Informacje o urządzeniu",
+            "ru": "Информация об устройстве",
+            "ar": "معلومات الجهاز",
+            "ko": "장치 정보"
+          },
+          "children": [
+            {
+              "id": "deviceModel",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Model",
+                "nl": "Model",
+                "de": "Modell",
+                "fr": "Modèle",
+                "es": "Modelo",
+                "it": "Modello",
+                "da": "Model",
+                "sv": "Modell",
+                "no": "Modell",
+                "pl": "Model",
+                "ru": "Модель",
+                "ar": "طراز",
+                "ko": "모델"
+              }
+            },
+            {
+              "id": "deviceSn",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Serial number",
+                "nl": "Serienummer",
+                "de": "Seriennummer",
+                "fr": "Numéro de série",
+                "es": "Número de serie",
+                "it": "Numero di serie",
+                "da": "Serienummer",
+                "sv": "Serienummer",
+                "no": "Serienummer",
+                "pl": "Numer seryjny",
+                "ru": "Серийный номер",
+                "ar": "الرقم التسلسلي",
+                "ko": "일련 번호"
+              }
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Firmware version",
+                "nl": "Firmwareversie",
+                "de": "Firmware-Version",
+                "fr": "Version du firmware",
+                "es": "Versión de firmware",
+                "it": "Versione firmware",
+                "da": "Firmwareversion",
+                "sv": "Firmwareversion",
+                "no": "Firmwareversjon",
+                "pl": "Wersja firmware",
+                "ru": "Версия прошивки",
+                "ar": "إصدار البرنامج الثابت",
+                "ko": "펌웨어 버전"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": {
         "en": "Meter",
         "nl": "Meter",
@@ -1557,6 +3105,624 @@
           ]
         }
       ]
+    },
+    {
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/meter_modbus/assets/images/small.png",
+        "large": "/drivers/meter_modbus/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": true
+          },
+          "navigation": {
+            "next": "route"
+          }
+        },
+        {
+          "id": "route",
+          "template": "loading"
+        },
+        {
+          "id": "manual",
+          "navigation": {
+            "prev": "list_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "options": {
+            "singular": true
+          },
+          "navigation": {
+            "next": "route"
+          }
+        },
+        {
+          "id": "route",
+          "template": "loading"
+        },
+        {
+          "id": "repair_manual",
+          "navigation": {
+            "prev": "list_devices"
+          }
+        },
+        {
+          "id": "done",
+          "template": "done"
+        }
+      ],
+      "name": {
+        "en": "Meter (Modbus)",
+        "nl": "Meter (Modbus)",
+        "da": "Måler (Modbus)",
+        "de": "Zähler (Modbus)",
+        "es": "Medidor (Modbus)",
+        "fr": "Compteur (Modbus)",
+        "it": "Contatore (Modbus)",
+        "no": "Måler (Modbus)",
+        "sv": "Mätare (Modbus)",
+        "pl": "Miernik (Modbus)",
+        "ru": "Счетчик (Modbus)",
+        "ko": "미터 (Modbus)",
+        "ar": "عداد (Modbus)"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_power",
+        "measure_power.1",
+        "measure_power.2",
+        "measure_power.3",
+        "meter_power.imported",
+        "meter_power.exported"
+      ],
+      "capabilitiesOptions": {
+        "measure_power.1": {
+          "title": {
+            "en": "Power phase 1",
+            "nl": "Vermogen fase 1",
+            "de": "Leistung Phase 1",
+            "fr": "Puissance phase 1",
+            "es": "Potencia fase 1",
+            "it": "Potenza fase 1",
+            "da": "Effekt fase 1",
+            "sv": "Effekt fas 1",
+            "no": "Effekt fase 1",
+            "pl": "Moc fazy 1",
+            "ru": "Мощность фазы 1",
+            "ar": "قدرة المرحلة 1",
+            "ko": "전력 위상 1"
+          },
+          "decimals": 0
+        },
+        "measure_power.2": {
+          "title": {
+            "en": "Power phase 2",
+            "nl": "Vermogen fase 2",
+            "de": "Leistung Phase 2",
+            "fr": "Puissance phase 2",
+            "es": "Potencia fase 2",
+            "it": "Potenza fase 2",
+            "da": "Effekt fase 2",
+            "sv": "Effekt fas 2",
+            "no": "Effekt fase 2",
+            "pl": "Moc fazy 2",
+            "ru": "Мощность фазы 2",
+            "ar": "قدرة المرحلة 2",
+            "ko": "전력 위상 2"
+          },
+          "decimals": 0
+        },
+        "measure_power.3": {
+          "title": {
+            "en": "Power phase 3",
+            "nl": "Vermogen fase 3",
+            "de": "Leistung Phase 3",
+            "fr": "Puissance phase 3",
+            "es": "Potencia fase 3",
+            "it": "Potenza fase 3",
+            "da": "Effekt fase 3",
+            "sv": "Effekt fas 3",
+            "no": "Effekt fase 3",
+            "pl": "Moc fazy 3",
+            "ru": "Мощность фазы 3",
+            "ar": "قدرة المرحلة 3",
+            "ko": "전력 위상 3"
+          },
+          "decimals": 0
+        },
+        "meter_power.imported": {
+          "title": {
+            "en": "Imported energy",
+            "nl": "Energie import",
+            "de": "Importierte Energie",
+            "fr": "Énergie importée",
+            "it": "Energia importata",
+            "es": "Energía importada",
+            "pl": "Energia importowana",
+            "sv": "Importerad energi",
+            "no": "Importert energi",
+            "da": "Importeret energi",
+            "ru": "Импортированная энергия",
+            "ko": "가져온 에너지",
+            "ar": "الطاقة المستوردة"
+          },
+          "decimals": 2
+        },
+        "meter_power.exported": {
+          "title": {
+            "en": "Exported energy",
+            "nl": "Energie export",
+            "de": "Exportierte Energie",
+            "fr": "Énergie exportée",
+            "it": "Energia esportata",
+            "es": "Energía exportada",
+            "pl": "Energia eksportowana",
+            "sv": "Exporterad energi",
+            "no": "Eksportert energi",
+            "da": "Eksporteret energi",
+            "ru": "Экспортированная энергия",
+            "ko": "내보낸 에너지",
+            "ar": "الطاقة المصدرة"
+          },
+          "decimals": 2
+        }
+      },
+      "energy": {
+        "cumulative": true,
+        "cumulativeImportedCapability": "meter_power.imported",
+        "cumulativeExportedCapability": "meter_power.exported"
+      },
+      "id": "meter_modbus",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Connection",
+            "nl": "Verbinding",
+            "de": "Verbindung",
+            "fr": "Connexion",
+            "es": "Conexión",
+            "it": "Connessione",
+            "da": "Forbindelse",
+            "sv": "Anslutning",
+            "no": "Tilkobling",
+            "pl": "Połączenie",
+            "ru": "Подключение",
+            "ar": "الاتصال",
+            "ko": "연결"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "text",
+              "value": "",
+              "label": {
+                "en": "IP address",
+                "nl": "IP-adres",
+                "de": "IP-Adresse",
+                "fr": "Adresse IP",
+                "es": "Dirección IP",
+                "it": "Indirizzo IP",
+                "da": "IP-adresse",
+                "sv": "IP-adress",
+                "no": "IP-adresse",
+                "pl": "Adres IP",
+                "ru": "IP-адрес",
+                "ar": "عنوان IP",
+                "ko": "IP 주소"
+              },
+              "hint": {
+                "en": "Address of the device on your network.",
+                "nl": "Adres van het apparaat in je netwerk.",
+                "de": "Adresse des Geräts in deinem Netzwerk.",
+                "fr": "Adresse de l'appareil sur votre réseau.",
+                "es": "Dirección del dispositivo en tu red.",
+                "it": "Indirizzo del dispositivo nella tua rete.",
+                "da": "Enhedens adresse på dit netværk.",
+                "sv": "Enhetens adress i ditt nätverk.",
+                "no": "Enhetens adresse i nettverket ditt.",
+                "pl": "Adres urządzenia w Twojej sieci.",
+                "ru": "Адрес устройства в вашей сети.",
+                "ar": "عنوان الجهاز في شبكتك.",
+                "ko": "네트워크에서 장치의 주소입니다."
+              }
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "value": 502,
+              "min": 1,
+              "max": 65535,
+              "step": 1,
+              "label": {
+                "en": "Port",
+                "nl": "Poort",
+                "de": "Port",
+                "fr": "Port",
+                "es": "Puerto",
+                "it": "Porta",
+                "da": "Port",
+                "sv": "Port",
+                "no": "Port",
+                "pl": "Port",
+                "ru": "Порт",
+                "ar": "المنفذ",
+                "ko": "포트"
+              },
+              "hint": {
+                "en": "Modbus TCP port. Normally 502.",
+                "nl": "Modbus TCP-poort. Normaal 502.",
+                "de": "Modbus-TCP-Port. Normalerweise 502.",
+                "fr": "Port Modbus TCP. Normalement 502.",
+                "es": "Puerto Modbus TCP. Normalmente 502.",
+                "it": "Porta Modbus TCP. Normalmente 502.",
+                "da": "Modbus TCP-port. Normalt 502.",
+                "sv": "Modbus TCP-port. Normalt 502.",
+                "no": "Modbus TCP-port. Vanligvis 502.",
+                "pl": "Port Modbus TCP. Zwykle 502.",
+                "ru": "Порт Modbus TCP. Обычно 502.",
+                "ar": "منفذ Modbus TCP. عادة 502.",
+                "ko": "Modbus TCP 포트. 일반적으로 502입니다."
+              }
+            },
+            {
+              "id": "unitId",
+              "type": "number",
+              "value": 1,
+              "min": 1,
+              "max": 255,
+              "step": 1,
+              "label": {
+                "en": "Unit ID",
+                "nl": "Unit-ID",
+                "de": "Unit-ID",
+                "fr": "ID d'unité",
+                "es": "ID de unidad",
+                "it": "ID unità",
+                "da": "Enheds-ID",
+                "sv": "Enhets-ID",
+                "no": "Enhets-ID",
+                "pl": "ID jednostki",
+                "ru": "ID устройства",
+                "ar": "معرّف الوحدة",
+                "ko": "유닛 ID"
+              },
+              "hint": {
+                "en": "Modbus slave address. Normally 1.",
+                "nl": "Modbus slave-adres. Normaal 1.",
+                "de": "Modbus-Slave-Adresse. Normalerweise 1.",
+                "fr": "Adresse esclave Modbus. Normalement 1.",
+                "es": "Dirección de esclavo Modbus. Normalmente 1.",
+                "it": "Indirizzo slave Modbus. Normalmente 1.",
+                "da": "Modbus slave-adresse. Normalt 1.",
+                "sv": "Modbus slavadress. Normalt 1.",
+                "no": "Modbus slaveadresse. Vanligvis 1.",
+                "pl": "Adres slave Modbus. Zwykle 1.",
+                "ru": "Адрес slave Modbus. Обычно 1.",
+                "ar": "عنوان تابع Modbus. عادة 1.",
+                "ko": "Modbus 슬레이브 주소. 일반적으로 1입니다."
+              }
+            },
+            {
+              "value": 15,
+              "id": "pollInterval",
+              "type": "number",
+              "min": 5,
+              "max": 300,
+              "step": 1,
+              "label": {
+                "en": "Update interval",
+                "nl": "Update-interval",
+                "de": "Aktualisierungsintervall",
+                "fr": "Intervalle de mise à jour",
+                "es": "Intervalo de actualización",
+                "it": "Intervallo di aggiornamento",
+                "da": "Opdateringsinterval",
+                "sv": "Uppdateringsintervall",
+                "no": "Oppdateringsintervall",
+                "pl": "Interwał aktualizacji",
+                "ru": "Интервал обновления",
+                "ar": "فترة التحديث",
+                "ko": "업데이트 간격"
+              },
+              "units": {
+                "en": "s",
+                "nl": "s",
+                "de": "s",
+                "fr": "s",
+                "es": "s",
+                "it": "s",
+                "da": "s",
+                "sv": "s",
+                "no": "s",
+                "pl": "s",
+                "ru": "с",
+                "ar": "ث",
+                "ko": "초"
+              },
+              "hint": {
+                "en": "How often the device is read.",
+                "nl": "Hoe vaak het apparaat wordt uitgelezen.",
+                "de": "Wie oft das Gerät ausgelesen wird.",
+                "fr": "Fréquence de lecture de l'appareil.",
+                "es": "Con qué frecuencia se lee el dispositivo.",
+                "it": "Con quale frequenza viene letto il dispositivo.",
+                "da": "Hvor ofte enheden aflæses.",
+                "sv": "Hur ofta enheten läses av.",
+                "no": "Hvor ofte enheten leses av.",
+                "pl": "Jak często urządzenie jest odczytywane.",
+                "ru": "Как часто опрашивается устройство.",
+                "ar": "عدد مرات قراءة الجهاز.",
+                "ko": "장치를 읽는 주기입니다."
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device information",
+            "nl": "Apparaatinformatie",
+            "de": "Geräteinformationen",
+            "fr": "Informations de l'appareil",
+            "es": "Información del dispositivo",
+            "it": "Informazioni dispositivo",
+            "da": "Enhedsinformation",
+            "sv": "Enhetsinformation",
+            "no": "Enhetsinformasjon",
+            "pl": "Informacje o urządzeniu",
+            "ru": "Информация об устройстве",
+            "ar": "معلومات الجهاز",
+            "ko": "장치 정보"
+          },
+          "children": [
+            {
+              "id": "deviceModel",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Model",
+                "nl": "Model",
+                "de": "Modell",
+                "fr": "Modèle",
+                "es": "Modelo",
+                "it": "Modello",
+                "da": "Model",
+                "sv": "Modell",
+                "no": "Modell",
+                "pl": "Model",
+                "ru": "Модель",
+                "ar": "طراز",
+                "ko": "모델"
+              }
+            },
+            {
+              "id": "deviceSn",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Serial number",
+                "nl": "Serienummer",
+                "de": "Seriennummer",
+                "fr": "Numéro de série",
+                "es": "Número de serie",
+                "it": "Numero di serie",
+                "da": "Serienummer",
+                "sv": "Serienummer",
+                "no": "Serienummer",
+                "pl": "Numer seryjny",
+                "ru": "Серийный номер",
+                "ar": "الرقم التسلسلي",
+                "ko": "일련 번호"
+              }
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "value": "",
+              "label": {
+                "en": "Firmware version",
+                "nl": "Firmwareversie",
+                "de": "Firmware-Version",
+                "fr": "Version du firmware",
+                "es": "Versión de firmware",
+                "it": "Versione firmware",
+                "da": "Firmwareversion",
+                "sv": "Firmwareversion",
+                "no": "Firmwareversjon",
+                "pl": "Wersja firmware",
+                "ru": "Версия прошивки",
+                "ar": "إصدار البرنامج الثابت",
+                "ko": "펌웨어 버전"
+              }
+            }
+          ]
+        }
+      ]
     }
-  ]
+  ],
+  "capabilities": {
+    "battery_max_soc": {
+      "type": "number",
+      "title": {
+        "en": "Maximum SoC",
+        "nl": "Maximale SoC",
+        "de": "Maximaler SoC",
+        "fr": "SoC maximal",
+        "es": "SoC máximo",
+        "it": "SoC massimo",
+        "da": "Maksimum SoC",
+        "sv": "Högsta SoC",
+        "no": "Maksimum SoC",
+        "pl": "Maksymalny SoC",
+        "ru": "Максимальный SoC",
+        "ar": "الحد الأقصى للشحن",
+        "ko": "최대 SoC"
+      },
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%",
+        "da": "%",
+        "sv": "%",
+        "no": "%",
+        "pl": "%",
+        "ru": "%",
+        "ar": "%",
+        "ko": "%"
+      },
+      "decimals": 2,
+      "min": 0.1,
+      "max": 1,
+      "step": 0.01,
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "slider",
+      "icon": "./assets/battery_soc_limit.svg"
+    },
+    "battery_min_soc": {
+      "type": "number",
+      "title": {
+        "en": "Minimum SoC",
+        "nl": "Minimale SoC",
+        "de": "Minimaler SoC",
+        "fr": "SoC minimal",
+        "es": "SoC mínimo",
+        "it": "SoC minimo",
+        "da": "Minimum SoC",
+        "sv": "Lägsta SoC",
+        "no": "Minimum SoC",
+        "pl": "Minimalny SoC",
+        "ru": "Минимальный SoC",
+        "ar": "الحد الأدنى للشحن",
+        "ko": "최소 SoC"
+      },
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%",
+        "da": "%",
+        "sv": "%",
+        "no": "%",
+        "pl": "%",
+        "ru": "%",
+        "ar": "%",
+        "ko": "%"
+      },
+      "decimals": 2,
+      "min": 0.1,
+      "max": 1,
+      "step": 0.01,
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "slider",
+      "icon": "./assets/battery_soc_limit.svg"
+    },
+    "measure_efficiency": {
+      "type": "number",
+      "title": {
+        "en": "Inverter efficiency",
+        "nl": "Omvormerrendement",
+        "da": "Invertervirkningsgrad",
+        "de": "Inverter-Wirkungsgrad",
+        "es": "Rendimiento inversor",
+        "fr": "Rendement de l'onduleur",
+        "it": "Rendimento inverter",
+        "no": "Invertervirkningsgrad",
+        "sv": "Växelriktarverkningsgrad",
+        "pl": "Sprawność falownika",
+        "ru": "КПД инвертора",
+        "ko": "인버터 효율",
+        "ar": "كفاءة العاكس"
+      },
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "da": "%",
+        "de": "%",
+        "es": "%",
+        "fr": "%",
+        "it": "%",
+        "no": "%",
+        "sv": "%",
+        "pl": "%",
+        "ru": "%",
+        "ko": "%",
+        "ar": "%"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "./assets/measure_efficiency.svg"
+    },
+    "measure_soh": {
+      "type": "number",
+      "title": {
+        "en": "Battery health",
+        "nl": "Batterijgezondheid",
+        "de": "Batteriezustand",
+        "fr": "État de santé batterie",
+        "es": "Salud de la batería",
+        "it": "Stato di salute batteria",
+        "da": "Batteritilstand",
+        "sv": "Batterihälsa",
+        "no": "Batterihelse",
+        "pl": "Kondycja akumulatora",
+        "ru": "Состояние батареи",
+        "ar": "صحة البطارية",
+        "ko": "배터리 수명 상태"
+      },
+      "units": {
+        "en": "%",
+        "nl": "%",
+        "de": "%",
+        "fr": "%",
+        "es": "%",
+        "it": "%",
+        "da": "%",
+        "sv": "%",
+        "no": "%",
+        "pl": "%",
+        "ru": "%",
+        "ar": "%",
+        "ko": "%"
+      },
+      "decimals": 0,
+      "min": 0,
+      "max": 100,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "uiComponent": "sensor",
+      "icon": "./assets/measure_soh.svg"
+    }
+  }
 }

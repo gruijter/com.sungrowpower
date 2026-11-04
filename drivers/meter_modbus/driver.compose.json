@@ -1,0 +1,126 @@
+{
+  "$extends": [
+    "modbus"
+  ],
+  "name": {
+    "en": "Meter (Modbus)",
+    "nl": "Meter (Modbus)",
+    "da": "Måler (Modbus)",
+    "de": "Zähler (Modbus)",
+    "es": "Medidor (Modbus)",
+    "fr": "Compteur (Modbus)",
+    "it": "Contatore (Modbus)",
+    "no": "Måler (Modbus)",
+    "sv": "Mätare (Modbus)",
+    "pl": "Miernik (Modbus)",
+    "ru": "Счетчик (Modbus)",
+    "ko": "미터 (Modbus)",
+    "ar": "عداد (Modbus)"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "measure_power",
+    "measure_power.1",
+    "measure_power.2",
+    "measure_power.3",
+    "meter_power.imported",
+    "meter_power.exported"
+  ],
+  "capabilitiesOptions": {
+    "measure_power.1": {
+      "title": {
+        "en": "Power phase 1",
+        "nl": "Vermogen fase 1",
+        "de": "Leistung Phase 1",
+        "fr": "Puissance phase 1",
+        "es": "Potencia fase 1",
+        "it": "Potenza fase 1",
+        "da": "Effekt fase 1",
+        "sv": "Effekt fas 1",
+        "no": "Effekt fase 1",
+        "pl": "Moc fazy 1",
+        "ru": "Мощность фазы 1",
+        "ar": "قدرة المرحلة 1",
+        "ko": "전력 위상 1"
+      },
+      "decimals": 0
+    },
+    "measure_power.2": {
+      "title": {
+        "en": "Power phase 2",
+        "nl": "Vermogen fase 2",
+        "de": "Leistung Phase 2",
+        "fr": "Puissance phase 2",
+        "es": "Potencia fase 2",
+        "it": "Potenza fase 2",
+        "da": "Effekt fase 2",
+        "sv": "Effekt fas 2",
+        "no": "Effekt fase 2",
+        "pl": "Moc fazy 2",
+        "ru": "Мощность фазы 2",
+        "ar": "قدرة المرحلة 2",
+        "ko": "전력 위상 2"
+      },
+      "decimals": 0
+    },
+    "measure_power.3": {
+      "title": {
+        "en": "Power phase 3",
+        "nl": "Vermogen fase 3",
+        "de": "Leistung Phase 3",
+        "fr": "Puissance phase 3",
+        "es": "Potencia fase 3",
+        "it": "Potenza fase 3",
+        "da": "Effekt fase 3",
+        "sv": "Effekt fas 3",
+        "no": "Effekt fase 3",
+        "pl": "Moc fazy 3",
+        "ru": "Мощность фазы 3",
+        "ar": "قدرة المرحلة 3",
+        "ko": "전력 위상 3"
+      },
+      "decimals": 0
+    },
+    "meter_power.imported": {
+      "title": {
+        "en": "Imported energy",
+        "nl": "Energie import",
+        "de": "Importierte Energie",
+        "fr": "Énergie importée",
+        "it": "Energia importata",
+        "es": "Energía importada",
+        "pl": "Energia importowana",
+        "sv": "Importerad energi",
+        "no": "Importert energi",
+        "da": "Importeret energi",
+        "ru": "Импортированная энергия",
+        "ko": "가져온 에너지",
+        "ar": "الطاقة المستوردة"
+      },
+      "decimals": 2
+    },
+    "meter_power.exported": {
+      "title": {
+        "en": "Exported energy",
+        "nl": "Energie export",
+        "de": "Exportierte Energie",
+        "fr": "Énergie exportée",
+        "it": "Energia esportata",
+        "es": "Energía exportada",
+        "pl": "Energia eksportowana",
+        "sv": "Exporterad energi",
+        "no": "Eksportert energi",
+        "da": "Eksporteret energi",
+        "ru": "Экспортированная энергия",
+        "ko": "내보낸 에너지",
+        "ar": "الطاقة المصدرة"
+      },
+      "decimals": 2
+    }
+  },
+  "energy": {
+    "cumulative": true,
+    "cumulativeImportedCapability": "meter_power.imported",
+    "cumulativeExportedCapability": "meter_power.exported"
+  }
+}

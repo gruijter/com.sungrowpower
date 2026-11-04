@@ -7,7 +7,7 @@
   },
   "scripts": {
     "lint": "eslint --ext .js,.ts --ignore-path .gitignore .",
-    "test": "test ! -f ../.agents/sync/sync-shared.js || node ../.agents/sync/sync-shared.js check com.sungrowpower"
+    "test": "node test/run.js && (test ! -f ../.agents/sync/sync-shared.js || node ../.agents/sync/sync-shared.js check com.sungrowpower)"
   },
   "devDependencies": {
     "@types/homey": "npm:homey-apps-sdk-v3-types@^0.3.12",
