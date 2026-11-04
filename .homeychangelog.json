@@ -1,4 +1,7 @@
 {
+  "3.0.0": {
+    "en": "Added local Modbus drivers for SH inverters. Solar power on AC side for hybrid inverters. Updated dependencies."
+  },
   "2.1.0": {
     "en": "Fix several oAuth issues. Fix pairing issues. Fix and add translations. General stability fixes."
   },
