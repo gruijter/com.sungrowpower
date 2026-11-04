@@ -76,7 +76,10 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
         const authorizationUrl = client.getAuthorizationUrl();
         const oAuth2Callback = await this.homey.cloud.createOAuth2Callback(authorizationUrl);
         oAuth2Callback
-          .on('url', (url) => socket.emit('url', url).catch(this.error))
+          .on('url', (url) => {
+            this.log('Authorization URL sent to pair window');
+            socket.emit('url', url).catch(this.error);
+          })
           .on('code', (code) => {
             client.getTokenByCode({ code })
               .then(async () => {
@@ -139,7 +142,7 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
       .setHandler('showView', onShowView)
       .setHandler('list_devices', onListDevices)
       .setHandler('add_device', onAddDevice)
-      .setHandler('disconnect', async () => this.log('Pair session disconnected'));
+      .setHandler('disconnect', async () => this.log('Pair session disconnected', sessionId ? '' : '(no authorization received)'));
   }
 
   async onPairListDevices({ oAuth2Client }) {
