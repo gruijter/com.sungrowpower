@@ -781,9 +781,9 @@
       "capabilities": [
         "measure_power",
         "measure_battery",
-        "measure_temperature",
         "meter_power.charged",
-        "meter_power.discharged"
+        "meter_power.discharged",
+        "measure_temperature"
       ],
       "capabilitiesOptions": {
         "meter_power.charged": {
