@@ -89,7 +89,7 @@ module.exports = async (t) => {
         t.eq(errors.join('; '), '', `${unitCase.name}: ${id} captures parse from the log`);
         t.ok(asServed, `${unitCase.name}: ${id} captures hold the registers as served`);
         t.ok(captures[`${prefix}PairIdentity`], `${unitCase.name}: ${id} pairing captures its identity registers`);
-        if (id !== 'battery_modbus') t.ok(reads.every((read) => read.startsWith('4:')), `${unitCase.name}: ${id} reads input registers only`);
+        if (id === 'meter_modbus') t.ok(reads.every((read) => read.startsWith('4:')), `${unitCase.name}: ${id} reads input registers only`);
         if ((unitCase.unpairable || []).includes(id)) {
           t.ok(started === null, `${unitCase.name}: ${id} is not offered`);
           continue;

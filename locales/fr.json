@@ -45,7 +45,8 @@
       "meter_modbus": "L'onduleur a répondu, mais aucun compteur n'y est raccordé."
     },
     "otherEms": "Un autre gestionnaire d'énergie pilote la batterie ; passez-la d'abord en autoconsommation.",
-    "socRange": "Le SoC minimal doit être de 0 à 50 % et le SoC maximal de 50 à 100 %."
+    "socRange": "Le SoC minimal doit être de 0 à 50 % et le SoC maximal de 50 à 100 %.",
+    "limitWrites": "Limite modifiée trop souvent (max. __count__ par jour). Réessayez plus tard."
   },
   "repair": {
     "manual": {

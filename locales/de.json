@@ -45,7 +45,8 @@
       "meter_modbus": "Der Wechselrichter hat geantwortet, aber es ist kein Zähler angeschlossen."
     },
     "otherEms": "Ein anderer Energiemanager steuert die Batterie; stelle sie zuerst auf Eigenverbrauch.",
-    "socRange": "Der minimale SoC muss 0–50 % und der maximale SoC 50–100 % sein."
+    "socRange": "Der minimale SoC muss 0–50 % und der maximale SoC 50–100 % sein.",
+    "limitWrites": "Limit zu oft geändert (max. __count__ pro Tag). Versuche es später erneut."
   },
   "repair": {
     "manual": {

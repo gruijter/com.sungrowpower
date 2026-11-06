@@ -45,7 +45,8 @@
       "meter_modbus": "Vekselretteren svarte, men ingen måler er tilkoblet."
     },
     "otherEms": "En annen energistyring styrer batteriet; sett det først til egetforbruk.",
-    "socRange": "Minimum SoC må være 0–50 % og maksimum SoC 50–100 %."
+    "socRange": "Minimum SoC må være 0–50 % og maksimum SoC 50–100 %.",
+    "limitWrites": "Grensen er endret for ofte (maks. __count__ per dag). Prøv igjen senere."
   },
   "repair": {
     "manual": {

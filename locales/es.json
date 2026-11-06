@@ -45,7 +45,8 @@
       "meter_modbus": "El inversor respondió, pero no tiene ningún medidor conectado."
     },
     "otherEms": "Otro gestor de energía controla la batería; ponla primero en autoconsumo.",
-    "socRange": "El SoC mínimo debe ser 0–50 % y el SoC máximo 50–100 %."
+    "socRange": "El SoC mínimo debe ser 0–50 % y el SoC máximo 50–100 %.",
+    "limitWrites": "Límite cambiado demasiadas veces (máx. __count__ al día). Inténtalo más tarde."
   },
   "repair": {
     "manual": {

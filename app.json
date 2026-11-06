@@ -593,6 +593,83 @@
       },
       {
         "title": {
+          "en": "Set export limit",
+          "nl": "Stel terugleverlimiet in",
+          "de": "Einspeiselimit einstellen",
+          "fr": "Définir la limite d'injection",
+          "es": "Establecer límite de inyección",
+          "it": "Imposta limite di immissione",
+          "da": "Indstil leveringsgrænse",
+          "sv": "Ställ in inmatningsgräns",
+          "no": "Still inn innmatingsgrense",
+          "pl": "Ustaw limit oddawania do sieci",
+          "ru": "Установить предел отдачи в сеть",
+          "ar": "تعيين حد التصدير للشبكة",
+          "ko": "송전 한도 설정"
+        },
+        "titleFormatted": {
+          "en": "Set export limit to [[watts]] W",
+          "nl": "Stel terugleverlimiet in op [[watts]] W",
+          "de": "Einspeiselimit auf [[watts]] W einstellen",
+          "fr": "Définir la limite d'injection à [[watts]] W",
+          "es": "Establecer límite de inyección en [[watts]] W",
+          "it": "Imposta limite di immissione a [[watts]] W",
+          "da": "Indstil leveringsgrænse til [[watts]] W",
+          "sv": "Ställ in inmatningsgräns på [[watts]] W",
+          "no": "Still inn innmatingsgrense til [[watts]] W",
+          "pl": "Ustaw limit oddawania do sieci na [[watts]] W",
+          "ru": "Установить предел отдачи в сеть [[watts]] Вт",
+          "ar": "تعيين حد التصدير إلى [[watts]] واط",
+          "ko": "송전 한도를 [[watts]] W로 설정"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=inverter_modbus&capabilities=export_limit"
+          },
+          {
+            "type": "number",
+            "name": "watts",
+            "min": 0,
+            "max": 125000,
+            "step": 1,
+            "placeholder": {
+              "en": "0",
+              "nl": "0",
+              "de": "0",
+              "fr": "0",
+              "es": "0",
+              "it": "0",
+              "da": "0",
+              "sv": "0",
+              "no": "0",
+              "pl": "0",
+              "ru": "0",
+              "ar": "0",
+              "ko": "0"
+            },
+            "title": {
+              "en": "Limit",
+              "nl": "Limiet",
+              "de": "Limit",
+              "fr": "Limite",
+              "es": "Límite",
+              "it": "Limite",
+              "da": "Grænse",
+              "sv": "Gräns",
+              "no": "Grense",
+              "pl": "Limit",
+              "ru": "Предел",
+              "ar": "الحد",
+              "ko": "한도"
+            }
+          }
+        ],
+        "id": "set_export_limit"
+      },
+      {
+        "title": {
           "en": "Set SoC limits",
           "nl": "Stel SoC-grenzen in",
           "de": "SoC-Grenzen einstellen",
@@ -2059,6 +2136,8 @@
       "class": "solarpanel",
       "capabilities": [
         "measure_power",
+        "target_power",
+        "export_limit",
         "measure_power.dc_solar",
         "measure_power.ac_inverter",
         "measure_efficiency",
@@ -2105,6 +2184,26 @@
             "ar": "القدرة الشمسية (AC)"
           },
           "decimals": 0
+        },
+        "target_power": {
+          "title": {
+            "en": "Power limit",
+            "nl": "Vermogenslimiet",
+            "de": "Leistungslimit",
+            "fr": "Limite de puissance",
+            "es": "Límite de potencia",
+            "it": "Limite di potenza",
+            "da": "Effektgrænse",
+            "sv": "Effektgräns",
+            "no": "Effektgrense",
+            "pl": "Limit mocy",
+            "ru": "Предел мощности",
+            "ar": "حد القدرة",
+            "ko": "전력 한도"
+          },
+          "min": 0,
+          "max": 8000,
+          "step": 80
         },
         "measure_power.dc_solar": {
           "title": {
@@ -3643,6 +3742,48 @@
       "insights": false,
       "uiComponent": "slider",
       "icon": "./assets/battery_soc_limit.svg"
+    },
+    "export_limit": {
+      "type": "number",
+      "title": {
+        "en": "Export limit",
+        "nl": "Terugleverlimiet",
+        "de": "Einspeiselimit",
+        "fr": "Limite d'injection",
+        "es": "Límite de inyección",
+        "it": "Limite di immissione",
+        "da": "Leveringsgrænse",
+        "sv": "Inmatningsgräns",
+        "no": "Innmatingsgrense",
+        "pl": "Limit oddawania do sieci",
+        "ru": "Предел отдачи в сеть",
+        "ar": "حد التصدير للشبكة",
+        "ko": "송전 한도"
+      },
+      "units": {
+        "en": "W",
+        "nl": "W",
+        "de": "W",
+        "fr": "W",
+        "es": "W",
+        "it": "W",
+        "da": "W",
+        "sv": "W",
+        "no": "W",
+        "pl": "W",
+        "ru": "W",
+        "ar": "W",
+        "ko": "W"
+      },
+      "decimals": 0,
+      "min": 0,
+      "max": 8000,
+      "step": 100,
+      "getable": true,
+      "setable": true,
+      "insights": false,
+      "uiComponent": "slider",
+      "icon": "./assets/export_limit.svg"
     },
     "measure_efficiency": {
       "type": "number",

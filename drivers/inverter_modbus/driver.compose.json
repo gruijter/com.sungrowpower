@@ -20,6 +20,8 @@
   "class": "solarpanel",
   "capabilities": [
     "measure_power",
+    "target_power",
+    "export_limit",
     "measure_power.dc_solar",
     "measure_power.ac_inverter",
     "measure_efficiency",
@@ -66,6 +68,26 @@
         "ar": "القدرة الشمسية (AC)"
       },
       "decimals": 0
+    },
+    "target_power": {
+      "title": {
+        "en": "Power limit",
+        "nl": "Vermogenslimiet",
+        "de": "Leistungslimit",
+        "fr": "Limite de puissance",
+        "es": "Límite de potencia",
+        "it": "Limite di potenza",
+        "da": "Effektgrænse",
+        "sv": "Effektgräns",
+        "no": "Effektgrense",
+        "pl": "Limit mocy",
+        "ru": "Предел мощности",
+        "ar": "حد القدرة",
+        "ko": "전력 한도"
+      },
+      "min": 0,
+      "max": 8000,
+      "step": 80
     },
     "measure_power.dc_solar": {
       "title": {

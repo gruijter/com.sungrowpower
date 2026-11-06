@@ -68,6 +68,8 @@ module.exports = class SungrowApp extends OAuth2App {
     this.registerRegionConfigs();
     this.homey.flow.getActionCard('set_soc_limits')
       .registerRunListener(({ device, min, max }) => device.setSocLimits({ min, max }));
+    this.homey.flow.getActionCard('set_export_limit')
+      .registerRunListener(({ device, watts }) => device.setExportLimit(watts));
     // Homey makes no "is on" condition for a boolean sub-capability
     this.homey.flow.getConditionCard('alarm_generic.control_is')
       .registerRunListener(async ({ device }) => device.getCapabilityValue('alarm_generic.control') === true);

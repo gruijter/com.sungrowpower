@@ -45,7 +45,8 @@
       "meter_modbus": "Inverteren svarede, men der er ingen måler tilsluttet."
     },
     "otherEms": "En anden energistyring styrer batteriet; sæt det først til eget forbrug.",
-    "socRange": "Minimum SoC skal være 0–50 % og maksimum SoC 50–100 %."
+    "socRange": "Minimum SoC skal være 0–50 % og maksimum SoC 50–100 %.",
+    "limitWrites": "Grænsen er ændret for ofte (maks. __count__ om dagen). Prøv igen senere."
   },
   "repair": {
     "manual": {

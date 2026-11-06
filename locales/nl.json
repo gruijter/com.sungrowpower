@@ -45,7 +45,8 @@
       "meter_modbus": "De omvormer reageerde, maar er is geen meter op aangesloten."
     },
     "otherEms": "Een andere energiemanager stuurt de batterij; zet hem eerst op eigen verbruik.",
-    "socRange": "Minimale SoC moet 0–50% zijn en maximale SoC 50–100%."
+    "socRange": "Minimale SoC moet 0–50% zijn en maximale SoC 50–100%.",
+    "limitWrites": "Limiet te vaak gewijzigd (max. __count__ per dag). Probeer het later opnieuw."
   },
   "repair": {
     "manual": {

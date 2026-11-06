@@ -45,7 +45,8 @@
       "meter_modbus": "Falownik odpowiedział, ale nie jest do niego podłączony licznik."
     },
     "otherEms": "Baterią steruje inny menedżer energii; najpierw ustaw autokonsumpcję.",
-    "socRange": "Minimalny SoC musi wynosić 0–50%, a maksymalny 50–100%."
+    "socRange": "Minimalny SoC musi wynosić 0–50%, a maksymalny 50–100%.",
+    "limitWrites": "Limit zmieniany zbyt często (maks. __count__ dziennie). Spróbuj później."
   },
   "repair": {
     "manual": {

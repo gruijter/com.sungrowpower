@@ -11,6 +11,7 @@ node test/run.js battery    # one case file, matched by substring
 | --- | --- |
 | `cases/modbus.js` | The Modbus drivers against a fake Modbus TCP server (`units.js`): manifests against the point map, pairing with its detection, no migration right after pairing, decoded values. |
 | `cases/battery-control.js` | Battery control in External EMS mode: register order, heartbeat, a heartbeat gap, another writer taking over, handing back, SoC limits. |
+| `cases/inverter-limits.js` | Power and feed-in limit per model: register order, full scale off, the daily write cap, release on delete. |
 | `cases/modbus-replay.js` | Real register captures (`zzz_responses/modbus/`) replayed: each driver pairs, detects and decodes as it did at that installation. |
 
 ## Captures from a diagnostics report

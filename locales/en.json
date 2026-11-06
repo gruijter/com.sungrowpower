@@ -45,7 +45,8 @@
       "meter_modbus": "The inverter answered, but no meter is connected to it."
     },
     "otherEms": "Another energy manager controls the battery; set it to self-consumption first.",
-    "socRange": "Minimum SoC must be 0–50% and maximum SoC 50–100%."
+    "socRange": "Minimum SoC must be 0–50% and maximum SoC 50–100%.",
+    "limitWrites": "Limit changed too often (max __count__ a day). Try again later."
   },
   "repair": {
     "manual": {

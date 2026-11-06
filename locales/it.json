@@ -45,7 +45,8 @@
       "meter_modbus": "L'inverter ha risposto, ma non è collegato alcun contatore."
     },
     "otherEms": "Un altro gestore di energia controlla la batteria; impostala prima su autoconsumo.",
-    "socRange": "Il SoC minimo deve essere 0–50% e il SoC massimo 50–100%."
+    "socRange": "Il SoC minimo deve essere 0–50% e il SoC massimo 50–100%.",
+    "limitWrites": "Limite modificato troppo spesso (max __count__ al giorno). Riprova più tardi."
   },
   "repair": {
     "manual": {

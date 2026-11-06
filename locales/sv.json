@@ -45,7 +45,8 @@
       "meter_modbus": "Växelriktaren svarade, men ingen mätare är ansluten."
     },
     "otherEms": "En annan energistyrning styr batteriet; ställ det först på egenanvändning.",
-    "socRange": "Lägsta SoC måste vara 0–50 % och högsta SoC 50–100 %."
+    "socRange": "Lägsta SoC måste vara 0–50 % och högsta SoC 50–100 %.",
+    "limitWrites": "Gränsen har ändrats för ofta (max __count__ per dag). Försök igen senare."
   },
   "repair": {
     "manual": {
