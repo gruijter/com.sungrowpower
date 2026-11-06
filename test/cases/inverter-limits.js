@@ -75,6 +75,7 @@ module.exports = async (t) => {
     t.eq(writes(), '[]', 'an app stop leaves the power limit');
     await powerControl.release({ client: device.client, device, deleted: true });
     t.eq(writes(), '[[13088,85]]', 'a deleted device switches the power limit off');
+    t.ok(logs.some((line) => line.includes('power limit off: device deleted')), 'the release is logged');
   });
 
   // 13088-13090 are refused, and the model does not have them
