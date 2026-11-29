@@ -57,7 +57,9 @@ module.exports = class MyDevice extends OAuth2Device {
       await this.setAvailable();
       this.startListeners();
 
-      this.psId = this.getData().id;
+      // data.id is the ps_id for a plant, but the ps_key (<ps_id>_<type>_..) for other devices
+      const { id } = this.getData();
+      this.psId = String(id).includes('_') ? String(id).split('_')[0] : id;
       this.psKey = this.getSettings().psKey;
       this.deviceType = this.getSettings().deviceType;
       this.pointIdList = sungrowPointMap[`${this.driver.id}Points`][this.deviceType];
