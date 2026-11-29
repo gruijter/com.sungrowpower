@@ -1,4 +1,7 @@
 {
+  "3.0.1": {
+    "en": "Modbus: retry on timeouts, faster pairing, same poll interval for all devices on one connection. Fixed meter data fallback."
+  },
   "3.0.0": {
     "en": "Added local Modbus drivers for SH inverters, with battery control, power limit and export limit. Solar power on AC side for hybrid inverters. Updated and reordered dependencies."
   },
