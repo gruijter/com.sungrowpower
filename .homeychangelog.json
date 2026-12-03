@@ -1,4 +1,7 @@
 {
+  "3.0.2": {
+    "en": "Battery charged/discharged energy no longer drops back. Clearer message when iSolarCloud is not reachable. Extra logging to trace cloud logouts. Minor other fixes and improvements."
+  },
   "3.0.1": {
     "en": "Modbus: retry on timeouts, faster pairing, same poll interval for all devices on one connection. Fixed meter data fallback."
   },
