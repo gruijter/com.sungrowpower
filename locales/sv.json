@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "Inloggningen har upphört att gälla. Reparera enheten för att logga in igen.",
     "no_updates": "Inga uppdateringar från enheten",
+    "no_connection": "iSolarCloud kan inte nås",
     "api_timeout": "iSolarCloud svarade inte i tid. Försök igen.",
     "rate_limited": "För många förfrågningar (429). Försök igen senare."
   },

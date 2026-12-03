@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "Anmeldung abgelaufen. Reparieren Sie dieses Gerät, um sich erneut anzumelden.",
     "no_updates": "Keine Aktualisierungen vom Gerät",
+    "no_connection": "iSolarCloud nicht erreichbar",
     "api_timeout": "iSolarCloud hat nicht rechtzeitig geantwortet. Bitte erneut versuchen.",
     "rate_limited": "Zu viele Anfragen (429). Bitte versuchen Sie es später erneut."
   },

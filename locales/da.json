@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "Login udløbet. Reparer denne enhed for at logge ind igen.",
     "no_updates": "Ingen opdateringer fra enheden",
+    "no_connection": "iSolarCloud kan ikke nås",
     "api_timeout": "iSolarCloud svarede ikke i tide. Prøv igen.",
     "rate_limited": "For mange anmodninger (429). Prøv igen senere."
   },

@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "Connexion expirée. Réparez cet appareil pour vous reconnecter.",
     "no_updates": "Aucune mise à jour de l'appareil",
+    "no_connection": "iSolarCloud injoignable",
     "api_timeout": "iSolarCloud n'a pas répondu à temps. Veuillez réessayer.",
     "rate_limited": "Trop de requêtes (429). Veuillez réessayer plus tard."
   },

@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "Accesso scaduto. Ripara questo dispositivo per accedere di nuovo.",
     "no_updates": "Nessun aggiornamento dal dispositivo",
+    "no_connection": "iSolarCloud non raggiungibile",
     "api_timeout": "iSolarCloud non ha risposto in tempo. Riprova.",
     "rate_limited": "Troppe richieste (429). Riprova più tardi."
   },

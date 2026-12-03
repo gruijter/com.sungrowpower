@@ -26,6 +26,10 @@ const { OAuth2Device } = require('homey-oauth2app');
 const sungrowPointMap = require('./lib/sungrowPointMap');
 const DeviceMigrator = require('./lib/DeviceMigrator');
 const { solarTitle } = require('./lib/solarTitles');
+const { isNetworkError, monotonic } = require('./lib/deviceHelpers');
+
+// lifetime counters kept from falling for Homey Energy (deviceHelpers.monotonic)
+const LIFETIME_COUNTERS = { battery: ['meter_power.charged', 'meter_power.discharged'] };
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
@@ -149,16 +153,40 @@ module.exports = class MyDevice extends OAuth2Device {
   }
 
   async handleData(data) {
-    await this.setAvailable();
+    // before the first await: the poll checks it right after calling this
     this.lastPoll = Date.now();
+    await this.setAvailable();
     // map the data to homey capabilities
     const capFuncs = sungrowPointMap[`${this.driver.id}Map`][this.deviceType];
-    for (const [cap, func] of Object.entries(capFuncs)) this.setCapability(cap, func(data)).catch((error) => this.error(error));
+    const values = Object.fromEntries(Object.entries(capFuncs).map(([cap, func]) => [cap, func(data)]));
+    await this.holdLifetimeCounters(values);
+    for (const [cap, value] of Object.entries(values)) this.setCapability(cap, value).catch((error) => this.error(error));
     // set settings that have changed
     // const newSettings = {
     //   plantName: data.ps_name,
     // };
     // for (const [key, value] of Object.entries(newSettings)) this.setSetting(key, value);
+  }
+
+  /**
+   * Lifetime counters through monotonic(). An unchanged reading is skipped: the cloud can answer
+   * the same data twice, and a repeated low reading would confirm a fall on its own.
+   * @param {object} values capability values, changed in place
+   */
+  async holdLifetimeCounters(values) {
+    if (!this.lastCounterReadings) this.lastCounterReadings = {};
+    for (const cap of LIFETIME_COUNTERS[this.driver.id] || []) {
+      const reading = values[cap];
+      if (!Number.isFinite(reading) || reading === this.lastCounterReadings[cap]) {
+        delete values[cap];
+        continue;
+      }
+      this.lastCounterReadings[cap] = reading;
+      values[cap] = await monotonic(this, cap, reading).catch((error) => {
+        this.error(error);
+        return reading;
+      });
+    }
   }
 
   // start listeners
@@ -233,7 +261,10 @@ module.exports = class MyDevice extends OAuth2Device {
         if (isReauthRequired(error)) {
           this.setUnavailable(this._t('error.reauthorize_required', 'Login expired. Repair this device to log in again.')).catch((err) => this.error(err));
         } else if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
-          this.setUnavailable(this._t('error.no_updates', 'No updates from device')).catch((err) => this.error(err));
+          const message = isNetworkError(error)
+            ? this._t('error.no_connection', 'iSolarCloud not reachable')
+            : this._t('error.no_updates', 'No updates from device');
+          this.setUnavailable(message).catch((err) => this.error(err));
         }
       } finally {
         this.isPolling = false;

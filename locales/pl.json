@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "Sesja wygasła. Napraw to urządzenie, aby zalogować się ponownie.",
     "no_updates": "Brak aktualizacji z urządzenia",
+    "no_connection": "iSolarCloud niedostępna",
     "api_timeout": "iSolarCloud nie odpowiedział na czas. Spróbuj ponownie.",
     "rate_limited": "Zbyt wiele żądań (429). Spróbuj ponownie później."
   },

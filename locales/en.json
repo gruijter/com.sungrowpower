@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "Login expired. Repair this device to log in again.",
     "no_updates": "No updates from device",
+    "no_connection": "iSolarCloud not reachable",
     "api_timeout": "iSolarCloud did not respond in time. Please try again.",
     "rate_limited": "Rate limited (429). Please try again later."
   },

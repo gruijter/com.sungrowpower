@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "Login verlopen. Herstel dit apparaat om opnieuw in te loggen.",
     "no_updates": "Geen updates van apparaat",
+    "no_connection": "iSolarCloud niet bereikbaar",
     "api_timeout": "iSolarCloud reageerde niet op tijd. Probeer het opnieuw.",
     "rate_limited": "Te veel verzoeken (429). Probeer het later opnieuw."
   },

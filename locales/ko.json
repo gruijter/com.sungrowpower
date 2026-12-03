@@ -27,6 +27,7 @@
   "error": {
     "reauthorize_required": "로그인이 만료되었습니다. 이 기기를 복구하여 다시 로그인하세요.",
     "no_updates": "기기에서 업데이트 없음",
+    "no_connection": "iSolarCloud에 연결할 수 없음",
     "api_timeout": "iSolarCloud가 제시간에 응답하지 않았습니다. 다시 시도해 주세요.",
     "rate_limited": "요청이 너무 많습니다 (429). 나중에 다시 시도하세요."
   },
