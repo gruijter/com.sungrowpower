@@ -1,4 +1,7 @@
 {
+  "3.0.3": {
+    "en": "Fixed cloud logouts caused by rate limiting."
+  },
   "3.0.2": {
     "en": "Battery charged/discharged energy no longer drops back. Clearer message when iSolarCloud is not reachable. Extra logging to trace cloud logouts. Minor other fixes and improvements."
   },
