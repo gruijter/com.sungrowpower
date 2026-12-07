@@ -176,25 +176,26 @@ module.exports = class SungrowApp extends OAuth2App {
     }
   }
 
+  // Every Homey on this app shares one appkey. Polling on the exact 5-minute mark makes them all hit
+  // iSolarCloud in the same second, and a token refresh caught in that 429 burst gets its refresh
+  // token invalidated. A random offset per app start spreads the load.
   everyXminutes(interval) {
+    const slot = interval * 60 * 1000;
+    const offset = Math.round(30000 + Math.random() * (slot - 60000));
     const scheduleNextXminutes = () => {
       if (this._everyXminutesTimeoutId) {
         this.homey.clearTimeout(this._everyXminutesTimeoutId); // Clear any existing timeout
       }
-      const now = new Date();
-      const nextXminutes = new Date(now);
-      const currentMinutes = now.getMinutes();
-      const nextMultipleOfX = currentMinutes % interval === 0 ? currentMinutes + interval : Math.ceil(currentMinutes / interval) * interval;
-      nextXminutes.setMinutes(nextMultipleOfX, 0, 0);
-      const timeToNextXminutes = nextXminutes - now;
-      // console.log('everyXminutes starts in', timeToNextXminutes / 1000);
+      const now = Date.now();
+      let next = Math.floor(now / slot) * slot + offset;
+      if (next <= now) next += slot;
       this._everyXminutesTimeoutId = this.homey.setTimeout(() => {
         this.everyXminutesHandler().catch((error) => this.error(error));
         scheduleNextXminutes(); // Schedule the next X minutes
-      }, timeToNextXminutes);
+      }, next - now);
     };
     scheduleNextXminutes();
-    this.log('everyXminutes job started');
+    this.log(`everyXminutes job started, offset ${Math.round(offset / 1000)}s`);
   }
 
   async everyXminutesHandler() {
