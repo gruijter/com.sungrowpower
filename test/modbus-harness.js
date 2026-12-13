@@ -126,6 +126,10 @@ class Device extends SimpleClass {
     this.problems.push(`unavailable: ${message}`);
   }
 
+  async setWarning(message) {
+    this.warning = message;
+  }
+
   registerMultipleCapabilityListener() {}
 
   error(...args) {
