@@ -60,10 +60,12 @@
   "settings": {
     "host": "عنوان IP",
     "port": "المنفذ",
-    "unitId": "معرّف الوحدة"
+    "unitId": "معرّف الوحدة",
+    "energyManagerNone": "لم يُعثر عليه"
   },
   "notifications": {
-    "controlOverridden": "**__name__**: تم الاستيلاء على تحكم Homey في البطارية من مكان آخر، مثل iSolarCloud أو مزود الطاقة."
+    "controlOverridden": "**__name__**: تم الاستيلاء على تحكم Homey في البطارية من مكان آخر، مثل iSolarCloud أو مزود الطاقة.",
+    "controlOverriddenBy": "**__name__**: يتحكم __manager__ أيضًا في هذا الجهاز."
   },
   "migrating": "جارٍ ترحيل الجهاز، يرجى الانتظار..."
 }

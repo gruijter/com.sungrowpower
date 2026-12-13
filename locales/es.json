@@ -60,10 +60,12 @@
   "settings": {
     "host": "Dirección IP",
     "port": "Puerto",
-    "unitId": "ID de unidad"
+    "unitId": "ID de unidad",
+    "energyManagerNone": "No encontrado"
   },
   "notifications": {
-    "controlOverridden": "**__name__**: el control de la batería por Homey se ha asumido en otro lugar, por ejemplo en iSolarCloud o por un proveedor de energía."
+    "controlOverridden": "**__name__**: el control de la batería por Homey se ha asumido en otro lugar, por ejemplo en iSolarCloud o por un proveedor de energía.",
+    "controlOverriddenBy": "**__name__**: __manager__ también controla este dispositivo."
   },
   "migrating": "Migrando dispositivo, espera un momento..."
 }

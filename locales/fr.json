@@ -60,10 +60,12 @@
   "settings": {
     "host": "Adresse IP",
     "port": "Port",
-    "unitId": "ID d'unité"
+    "unitId": "ID d'unité",
+    "energyManagerNone": "Aucun trouvé"
   },
   "notifications": {
-    "controlOverridden": "**__name__** : le pilotage de la batterie par Homey a été repris ailleurs, par exemple dans iSolarCloud ou par un fournisseur d'énergie."
+    "controlOverridden": "**__name__** : le pilotage de la batterie par Homey a été repris ailleurs, par exemple dans iSolarCloud ou par un fournisseur d'énergie.",
+    "controlOverriddenBy": "**__name__** : __manager__ pilote aussi cet appareil."
   },
   "migrating": "Migration de l'appareil, veuillez patienter..."
 }

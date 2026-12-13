@@ -60,10 +60,12 @@
   "settings": {
     "host": "IP-Adresse",
     "port": "Port",
-    "unitId": "Unit-ID"
+    "unitId": "Unit-ID",
+    "energyManagerNone": "Nicht gefunden"
   },
   "notifications": {
-    "controlOverridden": "**__name__**: Die Batteriesteuerung durch Homey wurde anderswo übernommen, zum Beispiel in iSolarCloud oder von einem Energieversorger."
+    "controlOverridden": "**__name__**: Die Batteriesteuerung durch Homey wurde anderswo übernommen, zum Beispiel in iSolarCloud oder von einem Energieversorger.",
+    "controlOverriddenBy": "**__name__**: __manager__ steuert dieses Gerät ebenfalls."
   },
   "migrating": "Gerät wird aktualisiert, bitte warten…"
 }

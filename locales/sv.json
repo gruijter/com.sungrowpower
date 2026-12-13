@@ -60,10 +60,12 @@
   "settings": {
     "host": "IP-adress",
     "port": "Port",
-    "unitId": "Enhets-ID"
+    "unitId": "Enhets-ID",
+    "energyManagerNone": "Hittades inte"
   },
   "notifications": {
-    "controlOverridden": "**__name__**: Homeys batteristyrning har tagits över någon annanstans, till exempel i iSolarCloud eller av ett energibolag."
+    "controlOverridden": "**__name__**: Homeys batteristyrning har tagits över någon annanstans, till exempel i iSolarCloud eller av ett energibolag.",
+    "controlOverriddenBy": "**__name__**: __manager__ styr också den här enheten."
   },
   "migrating": "Migrerar enhet, vänta..."
 }

@@ -60,10 +60,12 @@
   "settings": {
     "host": "IP-adres",
     "port": "Poort",
-    "unitId": "Unit-ID"
+    "unitId": "Unit-ID",
+    "energyManagerNone": "Niet gevonden"
   },
   "notifications": {
-    "controlOverridden": "**__name__**: de batterijsturing door Homey is elders overgenomen, bijvoorbeeld in iSolarCloud of door een energieleverancier."
+    "controlOverridden": "**__name__**: de batterijsturing door Homey is elders overgenomen, bijvoorbeeld in iSolarCloud of door een energieleverancier.",
+    "controlOverriddenBy": "**__name__**: __manager__ stuurt dit apparaat ook aan."
   },
   "migrating": "Apparaat wordt bijgewerkt, even geduld…"
 }
