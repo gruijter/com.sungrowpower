@@ -26,12 +26,17 @@ const { OAuth2Device } = require('homey-oauth2app');
 const sungrowPointMap = require('./lib/sungrowPointMap');
 const DeviceMigrator = require('./lib/DeviceMigrator');
 const { solarTitle } = require('./lib/solarTitles');
-const { isNetworkError, monotonic } = require('./lib/deviceHelpers');
+const {
+  ASLEEP_BELOW_W, MAX_SLEEP_MS, asleepValues, isNetworkError, monotonic,
+} = require('./lib/deviceHelpers');
 
 // lifetime counters kept from falling for Homey Energy (deviceHelpers.monotonic)
 const LIFETIME_COUNTERS = { battery: ['meter_power.charged', 'meter_power.discharged'] };
 
 const setTimeoutPromise = util.promisify(setTimeout);
+
+// no new data this long at (next to) 0 W: an inverter asleep for the night (as com.foxess)
+const ASLEEP_AFTER_MS = 61 * 60 * 1000;
 
 // Two non-obvious rules govern every this.homey.__() + setUnavailable() pair below. Getting
 // either wrong leaves a broken device looking perfectly healthy, with nothing logged:
@@ -155,6 +160,7 @@ module.exports = class MyDevice extends OAuth2Device {
   async handleData(data) {
     // before the first await: the poll checks it right after calling this
     this.lastPoll = Date.now();
+    this.sleepShown = false;
     await this.setAvailable();
     // map the data to homey capabilities
     const capFuncs = sungrowPointMap[`${this.driver.id}Map`][this.deviceType];
@@ -186,6 +192,31 @@ module.exports = class MyDevice extends OAuth2Device {
         this.error(error);
         return reading;
       });
+    }
+  }
+
+  /** An inverter whose last reading was (next to) 0 W; not verified that iSolarCloud stops answering at night. */
+  asleep() {
+    if (this.driver.id !== 'inverter') return false;
+    const power = this.getCapabilityValue('measure_power');
+    return Number.isFinite(power) && Math.abs(power) < ASLEEP_BELOW_W;
+  }
+
+  /** No new data: asleep shows power 0 and no live readings; unavailable after a day. */
+  markStale(error) {
+    const age = Date.now() - this.lastPoll;
+    if (age > MAX_SLEEP_MS) {
+      const message = isNetworkError(error)
+        ? this._t('error.no_connection', 'iSolarCloud not reachable')
+        : this._t('error.no_updates', 'No updates from device');
+      this.setUnavailable(message).catch((err) => this.error(err));
+      return;
+    }
+    if (age <= ASLEEP_AFTER_MS || this.sleepShown || !this.asleep()) return;
+    this.sleepShown = true;
+    this.log('asleep: stays available');
+    for (const [capability, value] of Object.entries(asleepValues(this.getCapabilities()))) {
+      this.setCapability(capability, value).catch((err) => this.error(err));
     }
   }
 
@@ -252,19 +283,13 @@ module.exports = class MyDevice extends OAuth2Device {
             this.handleData(data).catch((error) => this.error(error));
           }
         }
-        // check if data is very old
-        if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
-          this.setUnavailable(this._t('error.no_updates', 'No updates from device')).catch((error) => this.error(error));
-        }
+        this.markStale();
       } catch (error) {
         this.error(error);
         if (isReauthRequired(error)) {
           this.setUnavailable(this._t('error.reauthorize_required', 'Login expired. Repair this device to log in again.')).catch((err) => this.error(err));
-        } else if ((Date.now() - this.lastPoll) > 24 * 60 * 60 * 1000) {
-          const message = isNetworkError(error)
-            ? this._t('error.no_connection', 'iSolarCloud not reachable')
-            : this._t('error.no_updates', 'No updates from device');
-          this.setUnavailable(message).catch((err) => this.error(err));
+        } else {
+          this.markStale(error);
         }
       } finally {
         this.isPolling = false;
