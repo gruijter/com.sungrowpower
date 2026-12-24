@@ -26,6 +26,8 @@ const { OAuth2Device } = require('homey-oauth2app');
 const sungrowPointMap = require('./lib/sungrowPointMap');
 const DeviceMigrator = require('./lib/DeviceMigrator');
 const { solarTitle } = require('./lib/solarTitles');
+const { batteryTitles } = require('./lib/batteryTitles');
+const { acEnergy } = require('./lib/batteryAC');
 const {
   ASLEEP_BELOW_W, MAX_SLEEP_MS, asleepValues, isNetworkError, monotonic,
 } = require('./lib/deviceHelpers');
@@ -72,7 +74,13 @@ module.exports = class MyDevice extends OAuth2Device {
       this.psKey = this.getSettings().psKey;
       this.deviceType = this.getSettings().deviceType;
       this.pointIdList = sungrowPointMap[`${this.driver.id}Points`][this.deviceType];
-      await DeviceMigrator.syncCapabilityOptions(this, this.capabilityOptions()).catch((error) => this.error(error));
+      let migrated = false;
+      if (this.driver.id === 'battery') {
+        // paired before the DC capabilities
+        migrated = await DeviceMigrator.migrateCapabilities(this, Object.keys(sungrowPointMap.batteryMap[this.deviceType]))
+          .catch((error) => this.error(error));
+      }
+      await DeviceMigrator.syncCapabilityOptions(this, this.capabilityOptions(), { force: Boolean(migrated) }).catch((error) => this.error(error));
       // poll once
       await this.eventListenerEveryXminutes().catch((error) => this.error(error));
       this.log(this.getName(), 'has been initialized');
@@ -131,8 +139,9 @@ module.exports = class MyDevice extends OAuth2Device {
     this.onOAuth2Init().catch((error) => this.error(error));
   }
 
-  /** The AC/DC side in the title of an inverter's solar capabilities (sungrowPointMap.inverterSides). */
+  /** The AC/DC side in the title of a battery's (batterySides) or an inverter's solar capabilities (inverterSides). */
   capabilityOptions() {
+    if (this.driver.id === 'battery') return batteryTitles(sungrowPointMap.batterySides[this.deviceType]);
     const sides = (this.driver.id === 'inverter' && sungrowPointMap.inverterSides[this.deviceType]) || {};
     return Object.fromEntries(Object.entries(sides).map(([cap, side]) => [cap, { title: solarTitle(cap, side) }]));
   }
@@ -165,6 +174,7 @@ module.exports = class MyDevice extends OAuth2Device {
     // map the data to homey capabilities
     const capFuncs = sungrowPointMap[`${this.driver.id}Map`][this.deviceType];
     const values = Object.fromEntries(Object.entries(capFuncs).map(([cap, func]) => [cap, func(data)]));
+    if (this.driver.id === 'battery') await this.countAC(values, data);
     await this.holdLifetimeCounters(values);
     for (const [cap, value] of Object.entries(values)) this.setCapability(cap, value).catch((error) => this.error(error));
     // set settings that have changed
@@ -172,6 +182,25 @@ module.exports = class MyDevice extends OAuth2Device {
     //   plantName: data.ps_name,
     // };
     // for (const [key, value] of Object.entries(newSettings)) this.setSetting(key, value);
+  }
+
+  /**
+   * The AC energy iSolarCloud does not count, from the DC counters. An unchanged reading counts as
+   * none, as in holdLifetimeCounters().
+   * @param {object} values capability values, changed in place
+   */
+  async countAC(values, data) {
+    if (!this.lastCounterReadings) this.lastCounterReadings = {};
+    for (const counter of sungrowPointMap.batteryCounters(this.deviceType, data)) {
+      const { capability, dcCapability, reading } = counter;
+      const changed = Number.isFinite(reading) && reading !== this.lastCounterReadings[dcCapability];
+      if (changed) this.lastCounterReadings[dcCapability] = reading;
+      const energy = await acEnergy(this, { ...counter, reading: changed ? reading : undefined }).catch((error) => {
+        this.error(error);
+        return undefined;
+      });
+      Object.assign(values, { [capability]: energy?.ac, [dcCapability]: energy?.dc });
+    }
   }
 
   /**
