@@ -102,7 +102,7 @@ module.exports = class SungrowApp extends OAuth2App {
           const isSameAccount = isSameRegion && targetPsList && sourcePsList.some((id) => targetPsList.includes(id));
 
           if (isSameAccount) {
-            this.log(`Syncing fresh OAuth2 token from session '${sessionId}' to session '${sId}' (Account PS: ${sourcePsList.join(',')})`);
+            this.log(`Syncing fresh OAuth2 token from session '${sessionId}' to session '${sId}' (${sourcePsList.length} plants)`);
             sess.token = (token.toJSON ? token.toJSON() : token);
             updated = true;
 
@@ -123,7 +123,7 @@ module.exports = class SungrowApp extends OAuth2App {
 
       if (updated) {
         this.homey.settings.set('OAuth2Sessions', savedSessions);
-        this.log(`Successfully synced fresh token across all devices for account (${sourcePsList.join(',')})`);
+        this.log(`Successfully synced fresh token across all devices for account (${sourcePsList.length} plants)`);
       }
     } catch (err) {
       this.error('Error syncing OAuth2 token across sessions:', err);

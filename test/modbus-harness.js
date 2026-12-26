@@ -168,6 +168,10 @@ const serve = (unit) => new Promise((resolve) => {
   const server = net.createServer((socket) => {
     socket.on('error', () => {});
     socket.on('data', (frame) => {
+      if (unit.ignore > 0) { // a busy dongle: no answer
+        unit.ignore -= 1; // eslint-disable-line no-param-reassign
+        return;
+      }
       const fc = frame.readUInt8(7);
       const address = frame.readUInt16BE(8);
       if (fc === 0x06) {

@@ -35,7 +35,7 @@
     "hostMissing": "Geen IP-adres ingesteld.",
     "hostRequired": "Voer een IP-adres in.",
     "modbusNoData": "Geen data ontvangen.",
-    "modbusNoConnection": "Geen verbinding. Sluit andere Modbus-apps en herstart het apparaat of de dongle.",
+    "modbusNoConnection": "Geen verbinding: sluit andere apps die dit apparaat gebruiken, of herstart het.",
     "modbusUnreachable": "Apparaat niet bereikbaar:",
     "modbusPartial": "Sommige waarden worden niet bijgewerkt.",
     "modbusProbeFailed": "Geen compatibel apparaat reageerde op dit adres.",
@@ -49,7 +49,7 @@
     },
     "otherEms": "Een andere energiemanager stuurt de batterij; zet hem eerst op eigen verbruik.",
     "socRange": "Minimale SoC moet 0–50% zijn en maximale SoC 50–100%.",
-    "limitWrites": "Limiet te vaak gewijzigd (max. __count__ per dag). Probeer het later opnieuw."
+    "limitWrites": "Je kunt deze limiet maximaal __count__ keer per dag wijzigen."
   },
   "repair": {
     "manual": {

@@ -78,6 +78,36 @@ module.exports = async (t) => {
     t.ok(logs.some((line) => line.includes('power limit off: device deleted')), 'the release is logged');
   });
 
+  // a write that fails halfway: the old ratio (10 %) must not stay active
+  await run({ ...SH10RT_INPUT, ...RANGE }, { 13074: [8000], 13087: [0x55, 0, 0x55, 100] }, async ({ device, writes }) => {
+    const { client } = device;
+    const writeRegister = client.writeRegister.bind(client);
+    const failAt = (address) => {
+      client.writeRegister = async (at, value) => {
+        if (at === address) throw Error('Timeout');
+        return writeRegister(at, value);
+      };
+    };
+    failAt(13089);
+    const failed = await device.writeControl(powerControl, { target_power: 8000 }).then(() => null, (error) => error);
+    t.ok(failed, 'power limit: the failure is reported');
+    t.eq(writes(), '[[13088,170],[13088,85]]', 'power limit: off again when the ratio fails');
+    t.eq(device.getStoreValue('powerLimited'), true, 'power limit: still switched off on a delete');
+    failAt(13073);
+    await device.writeControl(exportControl, { export_limit: 2500 }).catch(() => null);
+    t.eq(writes(), '[[13086,170],[13086,85]]', 'feed-in limit: off again when the value fails');
+    client.writeRegister = writeRegister;
+
+    await device.adoptUnit('', { replaced: true });
+    t.eq(device.getStoreValue('powerLimited'), null, 'a replaced inverter is not ours to switch off');
+  });
+
+  // no rated power: no share to write, 0 would block all export
+  await run({ ...SH10RT_INPUT, ...RANGE, 5000: [0xE03, 0, 1] }, { 13074: [8000], 13087: [0x55, 0, 0x55, 1000] }, async ({ device, writes }) => {
+    await device.writeControl(exportControl, { export_limit: 5000 });
+    t.eq(writes(), '[[13086,170],[13073,5000]]', 'no rated power: feed-in limit without the ratio');
+  });
+
   // 13088-13090 are refused, and the model does not have them
   const SH10RL = { ...SH10RT_INPUT, 5000: [0xD2E, 100, 1] };
   await run(SH10RL, { 13074: [8000], 13087: [0x55] }, async ({ device, offer, writes }) => {

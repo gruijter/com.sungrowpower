@@ -35,7 +35,7 @@
     "hostMissing": "Ingen IP-adress angiven.",
     "hostRequired": "Ange en IP-adress.",
     "modbusNoData": "Ingen data mottagen.",
-    "modbusNoConnection": "Ingen anslutning. Stäng andra Modbus-appar och starta om enheten eller dongeln.",
+    "modbusNoConnection": "Ingen anslutning: stäng andra appar som använder enheten eller starta om den.",
     "modbusUnreachable": "Enheten kan inte nås:",
     "modbusPartial": "Vissa värden uppdateras inte.",
     "modbusProbeFailed": "Ingen kompatibel enhet svarade på den här adressen.",
@@ -49,7 +49,7 @@
     },
     "otherEms": "En annan energistyrning styr batteriet; ställ det först på egenanvändning.",
     "socRange": "Lägsta SoC måste vara 0–50 % och högsta SoC 50–100 %.",
-    "limitWrites": "Gränsen har ändrats för ofta (max __count__ per dag). Försök igen senare."
+    "limitWrites": "Du kan ändra den här gränsen högst __count__ gånger per dag."
   },
   "repair": {
     "manual": {

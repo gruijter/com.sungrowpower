@@ -9,7 +9,7 @@ const {
 } = require('../modbus-harness');
 
 const {
-  ascii, unit, SH10RT, SH5RS,
+  ascii, unit, SH10RT_INPUT, SH10RT, SH5RS,
 } = require('../units');
 
 const capturesOf = (served) => {
@@ -125,6 +125,34 @@ module.exports = async (t) => {
   t.eq(device.getSetting('deviceSn'), 'A2212345678', 'SH10RT: serial number');
   stop(device);
   full.server.close();
+
+  // a lost answer is asked for again
+  const busy = unit(SH10RT_INPUT);
+  const busyServer = await serve(busy);
+  const { inverter_modbus: definition } = brand.pointMap;
+  definition.requestTimeout = 100;
+  const { device: retried } = await pairAndStart('inverter_modbus', busyServer.port);
+  delete definition.requestTimeout;
+  busy.ignore = 1;
+  await retried.poll();
+  t.ok(busy.ignore === 0 && !retried.failures && !retried.blocks.some((block) => block.failures), 'one lost answer fails no block');
+  stop(retried);
+  busyServer.server.close();
+
+  // the meter is read through the inverter: asleep with it
+  const night = await serve(SH5RS);
+  const { device: sleeper } = await pairAndStart('meter_modbus', night.port);
+  const { endpoint } = sleeper;
+  homey.drivers = { getDriver: (id) => ({ getDevices: () => (id === 'inverter_modbus' ? [{ endpoint, failures: 3, outage: { asleep: true } }] : []) }) };
+  sleeper.client.readRegisters = async () => {
+    throw Error('Timeout');
+  };
+  sleeper.client.readInputRegisters = sleeper.client.readRegisters;
+  for (let n = 0; n < 3; n += 1) await sleeper.poll(); // eslint-disable-line no-await-in-loop
+  t.ok(sleeper.failures >= 3 && sleeper.getAvailable(), 'the meter stays available while its inverter sleeps');
+  delete homey.drivers;
+  stop(sleeper);
+  night.server.close();
 
   // an unknown device type code (e.g. an SG string inverter) is not offered
   const sg = unit({ 4990: ascii('S0000000001 '.padEnd(20, '\0')), 5000: [0x2C, 50, 0] });

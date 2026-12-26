@@ -35,7 +35,7 @@
     "hostMissing": "No IP address set.",
     "hostRequired": "Enter an IP address.",
     "modbusNoData": "No data received.",
-    "modbusNoConnection": "No connection. Close other Modbus apps and restart the device or dongle.",
+    "modbusNoConnection": "No connection: close other apps that use this device, or restart it.",
     "modbusUnreachable": "Device not reachable:",
     "modbusPartial": "Some values do not update.",
     "modbusProbeFailed": "No compatible device answered at this address.",
@@ -49,7 +49,7 @@
     },
     "otherEms": "Another energy manager controls the battery; set it to self-consumption first.",
     "socRange": "Minimum SoC must be 0–50% and maximum SoC 50–100%.",
-    "limitWrites": "Limit changed too often (max __count__ a day). Try again later."
+    "limitWrites": "You can change this limit at most __count__ times a day."
   },
   "repair": {
     "manual": {

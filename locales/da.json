@@ -35,7 +35,7 @@
     "hostMissing": "Ingen IP-adresse angivet.",
     "hostRequired": "Indtast en IP-adresse.",
     "modbusNoData": "Ingen data modtaget.",
-    "modbusNoConnection": "Ingen forbindelse. Luk andre Modbus-apps, og genstart enheden eller donglen.",
+    "modbusNoConnection": "Ingen forbindelse: luk andre apps, der bruger denne enhed, eller genstart den.",
     "modbusUnreachable": "Enheden kan ikke nås:",
     "modbusPartial": "Nogle værdier opdateres ikke.",
     "modbusProbeFailed": "Ingen kompatibel enhed svarede på denne adresse.",
@@ -49,7 +49,7 @@
     },
     "otherEms": "En anden energistyring styrer batteriet; sæt det først til eget forbrug.",
     "socRange": "Minimum SoC skal være 0–50 % og maksimum SoC 50–100 %.",
-    "limitWrites": "Grænsen er ændret for ofte (maks. __count__ om dagen). Prøv igen senere."
+    "limitWrites": "Du kan højst ændre denne grænse __count__ gange om dagen."
   },
   "repair": {
     "manual": {

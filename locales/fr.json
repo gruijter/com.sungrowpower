@@ -35,7 +35,7 @@
     "hostMissing": "Aucune adresse IP définie.",
     "hostRequired": "Saisissez une adresse IP.",
     "modbusNoData": "Aucune donnée reçue.",
-    "modbusNoConnection": "Pas de connexion. Fermez les autres applications Modbus et redémarrez l'appareil ou le dongle.",
+    "modbusNoConnection": "Pas de connexion : fermez les autres applications qui utilisent cet appareil ou redémarrez-le.",
     "modbusUnreachable": "Appareil injoignable :",
     "modbusPartial": "Certaines valeurs ne sont pas mises à jour.",
     "modbusProbeFailed": "Aucun appareil compatible n'a répondu à cette adresse.",
@@ -49,7 +49,7 @@
     },
     "otherEms": "Un autre gestionnaire d'énergie pilote la batterie ; passez-la d'abord en autoconsommation.",
     "socRange": "Le SoC minimal doit être de 0 à 50 % et le SoC maximal de 50 à 100 %.",
-    "limitWrites": "Limite modifiée trop souvent (max. __count__ par jour). Réessayez plus tard."
+    "limitWrites": "Vous pouvez modifier cette limite au maximum __count__ fois par jour."
   },
   "repair": {
     "manual": {

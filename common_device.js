@@ -32,8 +32,9 @@ const {
   ASLEEP_BELOW_W, MAX_SLEEP_MS, asleepValues, isNetworkError, monotonic,
 } = require('./lib/deviceHelpers');
 
-// lifetime counters kept from falling for Homey Energy (deviceHelpers.monotonic)
-const LIFETIME_COUNTERS = { battery: ['meter_power.charged', 'meter_power.discharged'] };
+// lifetime counters of a DC-sided battery, kept from falling for Homey Energy (deviceHelpers.monotonic);
+// countAC() already does so for the others
+const LIFETIME_COUNTERS = ['meter_power.charged', 'meter_power.discharged'];
 
 const setTimeoutPromise = util.promisify(setTimeout);
 
@@ -141,9 +142,26 @@ module.exports = class MyDevice extends OAuth2Device {
 
   /** The AC/DC side in the title of a battery's (batterySides) or an inverter's solar capabilities (inverterSides). */
   capabilityOptions() {
-    if (this.driver.id === 'battery') return batteryTitles(sungrowPointMap.batterySides[this.deviceType]);
+    if (this.driver.id === 'battery') {
+      const { measure_power: power } = batteryTitles(this.powerSide());
+      return { ...batteryTitles(sungrowPointMap.batterySides[this.deviceType]), measure_power: power };
+    }
     const sides = (this.driver.id === 'inverter' && sungrowPointMap.inverterSides[this.deviceType]) || {};
     return Object.fromEntries(Object.entries(sides).map(([cap, side]) => [cap, { title: solarTitle(cap, side) }]));
+  }
+
+  /** The side of a battery's measure_power as last read. */
+  powerSide() {
+    return this.getStoreValue('powerSide') || sungrowPointMap.batterySides[this.deviceType];
+  }
+
+  /** Keep the title of a battery's measure_power on the side it is read from. */
+  async showPowerSide(data) {
+    const side = sungrowPointMap.batteryPowerSide(this.deviceType, data);
+    if (side === this.powerSide()) return;
+    this.log(`battery power is now ${side.toUpperCase()}`);
+    await this.setStoreValue('powerSide', side);
+    await DeviceMigrator.syncCapabilityOptions(this, this.capabilityOptions());
   }
 
   async setCapability(capability, value) {
@@ -174,8 +192,11 @@ module.exports = class MyDevice extends OAuth2Device {
     // map the data to homey capabilities
     const capFuncs = sungrowPointMap[`${this.driver.id}Map`][this.deviceType];
     const values = Object.fromEntries(Object.entries(capFuncs).map(([cap, func]) => [cap, func(data)]));
-    if (this.driver.id === 'battery') await this.countAC(values, data);
-    await this.holdLifetimeCounters(values);
+    if (this.driver.id === 'battery') {
+      await this.countAC(values, data);
+      await this.holdLifetimeCounters(values);
+      await this.showPowerSide(data).catch((error) => this.error(error));
+    }
     for (const [cap, value] of Object.entries(values)) this.setCapability(cap, value).catch((error) => this.error(error));
     // set settings that have changed
     // const newSettings = {
@@ -192,7 +213,8 @@ module.exports = class MyDevice extends OAuth2Device {
   async countAC(values, data) {
     if (!this.lastCounterReadings) this.lastCounterReadings = {};
     for (const counter of sungrowPointMap.batteryCounters(this.deviceType, data)) {
-      const { capability, dcCapability, reading } = counter;
+      const { capability, dcCapability } = counter;
+      const reading = sungrowPointMap.dcReading(this, capability, counter.reading);
       const changed = Number.isFinite(reading) && reading !== this.lastCounterReadings[dcCapability];
       if (changed) this.lastCounterReadings[dcCapability] = reading;
       const energy = await acEnergy(this, { ...counter, reading: changed ? reading : undefined }).catch((error) => {
@@ -209,8 +231,9 @@ module.exports = class MyDevice extends OAuth2Device {
    * @param {object} values capability values, changed in place
    */
   async holdLifetimeCounters(values) {
+    if (sungrowPointMap.batterySides[this.deviceType] !== 'dc') return;
     if (!this.lastCounterReadings) this.lastCounterReadings = {};
-    for (const cap of LIFETIME_COUNTERS[this.driver.id] || []) {
+    for (const cap of LIFETIME_COUNTERS) {
       const reading = values[cap];
       if (!Number.isFinite(reading) || reading === this.lastCounterReadings[cap]) {
         delete values[cap];
@@ -224,9 +247,9 @@ module.exports = class MyDevice extends OAuth2Device {
     }
   }
 
-  /** An inverter whose last reading was (next to) 0 W; not verified that iSolarCloud stops answering at night. */
+  /** An inverter whose last reading was (next to) 0 W, not a hybrid (14); not verified that iSolarCloud stops answering at night. */
   asleep() {
-    if (this.driver.id !== 'inverter') return false;
+    if (this.driver.id !== 'inverter' || String(this.deviceType) === '14') return false;
     const power = this.getCapabilityValue('measure_power');
     return Number.isFinite(power) && Math.abs(power) < ASLEEP_BELOW_W;
   }

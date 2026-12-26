@@ -55,6 +55,12 @@ module.exports = async (t) => {
   producing.dev.markStale();
   t.eq(producing.dev.getCapabilityValue('measure_power'), 2000, 'quiet at 2 kW: not asleep');
 
+  const hybrid = makeDevice('inverter', { measure_power: 0, measure_temperature: 30 });
+  hybrid.dev.deviceType = 14;
+  hybrid.dev.lastPoll = Date.now() - 2 * HOUR;
+  hybrid.dev.markStale();
+  t.ok(!hybrid.dev.sleepShown, 'a hybrid does not sleep');
+
   const battery = makeDevice('battery', { measure_power: 0 });
   battery.dev.lastPoll = Date.now() - 2 * HOUR;
   battery.dev.markStale();

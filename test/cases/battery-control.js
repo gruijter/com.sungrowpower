@@ -121,6 +121,14 @@ module.exports = async (t) => {
     await device.releaseControls();
     pairs();
 
+    // another inverter after a repair: not controlled until the user asks
+    await device.writeControl(power, { target_power_mode: 'force_charge' });
+    pairs();
+    Object.assign(served.holding, { 13049: 0, 13050: 0xcc, 13051: 0 });
+    await device.adoptUnit('', { replaced: true });
+    await device.keepAlive();
+    t.eq(pairs(), '[]', 'nothing written to a replaced inverter');
+
     await device.writeControl(soc, { battery_min_soc: 0.15 });
     t.eq(pairs(), '[[13058,150]]', 'min SoC 15 % to 13059');
     const bad = await device.writeControl(soc, { battery_max_soc: 0.4 }).then(() => null, (error) => error);

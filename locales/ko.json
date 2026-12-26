@@ -35,7 +35,7 @@
     "hostMissing": "IP 주소가 설정되지 않았습니다.",
     "hostRequired": "IP 주소를 입력하세요.",
     "modbusNoData": "데이터를 받지 못했습니다.",
-    "modbusNoConnection": "연결되지 않았습니다. 다른 Modbus 앱을 닫고 장치나 동글을 다시 시작하세요.",
+    "modbusNoConnection": "연결되지 않음: 이 장치를 사용하는 다른 앱을 닫거나 장치를 다시 시작하세요.",
     "modbusUnreachable": "장치에 연결할 수 없습니다:",
     "modbusPartial": "일부 값이 업데이트되지 않습니다.",
     "modbusProbeFailed": "이 주소에서 호환되는 장치가 응답하지 않았습니다.",
@@ -49,7 +49,7 @@
     },
     "otherEms": "다른 에너지 관리자가 배터리를 제어하고 있으니 먼저 자가 소비로 설정하세요.",
     "socRange": "최소 SoC는 0–50%, 최대 SoC는 50–100%여야 합니다.",
-    "limitWrites": "한도가 너무 자주 변경되었습니다(하루 최대 __count__회). 나중에 다시 시도하세요."
+    "limitWrites": "이 한도는 하루에 최대 __count__회까지 변경할 수 있습니다."
   },
   "repair": {
     "manual": {
