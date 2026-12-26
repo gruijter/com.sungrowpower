@@ -31,18 +31,9 @@ const getEnv = (key) => {
   return (Homey.env && key in Homey.env) ? Homey.env[key] : undefined;
 };
 
-// iSolarCloud runs parallel regional stacks, each with its own API gateway + web authorization
-// host and a numeric cloudId that the authorization page uses to route to the correct cloud.
-// Gateways come from the iSolarCloud OpenAPI server list; auth hosts + cloudIds are confirmed
-// against the working Home Assistant iSolarCloud integration (China=1, International=2, EU=3,
-// Australia=7).
-//
-// applicationId identifies the *registered developer app* on that region's portal and is unique
-// per registration. EU uses 1162 (Robin's app, from the v1.0.2 release). For other regions it
-// must be supplied via env.json (e.g. APPLICATION_ID_AU), together with that region's appkey
-// (CLIENT_ID_AU / CLIENT_SECRET_AU) if it differs from the default.
-//
-// The auto-registered `default` config mirrors EU so devices paired with v1.0.2 keep working.
+// Each iSolarCloud region has its own API gateway, authorization host and cloudId (values as in the
+// Home Assistant iSolarCloud integration). applicationId is the app registered on that region's
+// portal: outside EU it comes from env.json, with that region's appkey.
 const REGIONS = [
   {
     configId: 'eu', name: 'Europe', apiUrl: 'https://gateway.isolarcloud.eu', authHost: 'web3.isolarcloud.eu', cloudId: '3', applicationId: '1162',
@@ -57,10 +48,9 @@ const REGIONS = [
 
 module.exports = class SungrowApp extends OAuth2App {
 
-  static OAUTH2_CLIENT = SungrowOAuth2Client; // Default: OAuth2Client
-  static OAUTH2_DEBUG = true; // Default: false
-  static OAUTH2_MULTI_SESSION = true; // Default: false
-  // static OAUTH2_DRIVERS = ['inverter', 'battery']; // Default: all drivers
+  static OAUTH2_CLIENT = SungrowOAuth2Client;
+  static OAUTH2_DEBUG = true;
+  static OAUTH2_MULTI_SESSION = true;
 
   async onOAuth2Init() {
     // the local Modbus devices on one inverter share its Modbus TCP connection
@@ -78,7 +68,7 @@ module.exports = class SungrowApp extends OAuth2App {
       this.homey.emit('everyXminutes');
       this.homey.emit(MODBUS_POLL_EVENT);
     });
-    this.everyXminutes(5); // start time trigger emitter
+    this.everyXminutes(5);
     this.log('Sungrow app has been initialized with OAuth2');
   }
 
@@ -115,7 +105,7 @@ module.exports = class SungrowApp extends OAuth2App {
                 }
               }
             } catch {
-              // Ignore if client is not instantiated yet
+              // no active client for this session yet
             }
           }
         }
@@ -130,16 +120,8 @@ module.exports = class SungrowApp extends OAuth2App {
     }
   }
 
-  // Register one OAuth2 config per iSolarCloud region. The driver's pick_region pair step
-  // selects which configId a new pairing uses, swapping gateway + authorization host together.
-  //
-  // IMPORTANT (homey-oauth2app@3.7.2 quirk): setOAuth2Config()'s duplicate-check passes a bare
-  // string to hasConfig(), which JS resolves to the 'default' key. The practical effect is that
-  // once a 'default' config exists, every further setOAuth2Config() throws "Duplicate Config ID".
-  // So: the client leaves API_URL/TOKEN_URL null (suppressing the library's automatic 'default'
-  // registration at init), we register every regional config FIRST, and register 'default' LAST.
-  // 'default' mirrors EU so devices paired on v1.0.2 (which stored OAuth2ConfigId 'default') keep
-  // working.
+  // The pick_region pair step selects the configId. 'default' mirrors EU for devices paired on v1.0.2.
+  // API_URL/TOKEN_URL stay null in the client, or the library registers its own 'default'.
   registerRegionConfigs() {
     const buildConfig = (region) => {
       const suffix = region.configId.toUpperCase();
@@ -156,15 +138,13 @@ module.exports = class SungrowApp extends OAuth2App {
     };
 
     const register = (configId, region) => {
-      if (this.hasConfig({ configId })) return; // idempotent if init runs twice
+      if (this.hasConfig({ configId })) return;
       this.setOAuth2Config({ configId, ...buildConfig(region) });
       this.log(`Registered OAuth2 config '${configId}' (${region.apiUrl})`);
     };
 
-    // Regional configs first...
     for (const region of REGIONS) register(region.configId, region);
 
-    // ...then 'default' (EU) LAST, for backward compatibility with v1.0.2 devices.
     const eu = REGIONS.find((r) => r.configId === 'eu');
     register('default', eu);
   }
@@ -176,22 +156,21 @@ module.exports = class SungrowApp extends OAuth2App {
     }
   }
 
-  // Every Homey on this app shares one appkey. Polling on the exact 5-minute mark makes them all hit
-  // iSolarCloud in the same second, and a token refresh caught in that 429 burst gets its refresh
-  // token invalidated. A random offset per app start spreads the load.
+  // All Homeys share one appkey: a random offset per app start keeps them from polling in the same
+  // second and running into its rate limit (429).
   everyXminutes(interval) {
     const slot = interval * 60 * 1000;
     const offset = Math.round(30000 + Math.random() * (slot - 60000));
     const scheduleNextXminutes = () => {
       if (this._everyXminutesTimeoutId) {
-        this.homey.clearTimeout(this._everyXminutesTimeoutId); // Clear any existing timeout
+        this.homey.clearTimeout(this._everyXminutesTimeoutId);
       }
       const now = Date.now();
       let next = Math.floor(now / slot) * slot + offset;
       if (next <= now) next += slot;
       this._everyXminutesTimeoutId = this.homey.setTimeout(() => {
         this.everyXminutesHandler().catch((error) => this.error(error));
-        scheduleNextXminutes(); // Schedule the next X minutes
+        scheduleNextXminutes();
       }, next - now);
     };
     scheduleNextXminutes();
@@ -199,7 +178,7 @@ module.exports = class SungrowApp extends OAuth2App {
   }
 
   async everyXminutesHandler() {
-    this.homey.emit('everyXminutes'); // emit trigger to homey devices
+    this.homey.emit('everyXminutes');
   }
 
 };

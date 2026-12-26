@@ -32,12 +32,8 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
   }
 
   /**
-   * Custom pair flow with a region picker.
-   *
-   * The stock OAuth2Driver.onPair() captures the configId and builds the pair client up-front,
-   * so it can't switch regions mid-flow. We reimplement the (single-session) OAuth2 code flow
-   * here and add a `set_region` handler that rebuilds the pair client against the chosen config
-   * before the login_oauth2 view requests an authorization URL.
+   * Pair flow with a region picker: the stock onPair() fixes the configId up front, so `set_region`
+   * rebuilds the pair client before login_oauth2 asks for the authorization URL.
    * @param {PairSession} socket
    */
   onPair(socket) {
@@ -88,7 +84,7 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
                 const { title } = session;
                 sessionId = session.id;
 
-                // Swap the temporary pair client for the final, persistable one
+                // the final client, which can be saved
                 client.destroy();
                 client = this.homey.app.createOAuth2Client({ sessionId, configId });
                 client.setTitle({ title });
@@ -108,8 +104,7 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
     };
 
     const onListDevices = async () => {
-      // Homey kills this handler at 30s. Give the client a shorter budget so a stalled
-      // iSolarCloud response surfaces as a real error instead of "Timeout after 30000ms".
+      // Homey ends this handler after 30 s; the shorter budget shows the real error instead
       client.startPairBudget();
       try {
         const devices = await this.onPairListDevices({ oAuth2Client: client });
@@ -122,9 +117,7 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
           },
         }));
       } catch (err) {
-        // The pair dialog shows this to the user, but without logging it a diagnostics report
-        // contains only a request and no outcome -- which is exactly the ambiguity that made the
-        // original stalled-body bug so hard to identify. Record it, then let it reach the dialog.
+        // the dialog shows it too, but a diagnostics report needs it in the log
         this.error('Pairing failed while listing devices:', (err && err.message) || err);
         throw err;
       } finally {
@@ -157,13 +150,10 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
     }
     const plantPointIdList = sungrowPointMap[`${this.id}Points`]['plant'];
     for (const site of sites) {
-      // get plant data
       if (plantPointIdList) {
         const data = await oAuth2Client.getPlantRealTimeData({ psIdList: [site.ps_id], pointIdList: plantPointIdList })
           .catch((err) => this.error(err));
         const plantInfo = data?.result_data?.device_point_list?.[0];
-        // console.dir(plantInfo, { depth: null });
-        // add plant as Homey device when it is a valid type and contains desired data
         const hasDesiredData = plantInfo && plantPointIdList.every((pointId) => plantInfo[`p${pointId}`] !== null);
         if (hasDesiredData && validTypes.includes('plant')) {
           const capabilities = Object.keys(sungrowPointMap[`${this.id}Map`]['plant']);
@@ -176,22 +166,19 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
             settings: {
               plantId: site.ps_id.toString(),
               plantName: site.ps_name,
-              deviceName: '', // dev.device_name,
+              deviceName: '',
               psKey: plantInfo.ps_key,
-              deviceSn: '', // dev.device_sn || '',
-              deviceType: 'plant', // dev.device_type,
-              deviceModelCode: '', // dev.device_model_code || '',
+              deviceSn: '',
+              deviceType: 'plant',
+              deviceModelCode: '',
             },
           };
           devices.push(device);
         }
       }
-      // get device data
       const deviceList = await oAuth2Client.getDeviceList({ psId: site.ps_id }).catch((err) => this.error(err));
-      // console.dir(deviceList, { depth: null });
       const list = deviceList?.result_data?.pageList;
       if (!list || !Array.isArray(list)) continue;
-      // add devices as Homey device when it is a valid type
       for (const dev of list) {
         if (validTypes.includes(dev.device_type.toString())) {
           const capabilities = Object.keys(sungrowPointMap[`${this.id}Map`][dev.device_type]);
@@ -219,10 +206,8 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
     return Promise.all(devices);
   }
 
-  // poll one or multiple plants from one client
   async pollPlants({ client, psIdList, pointIdList }) {
     try {
-      // console.log('pollPlants called', psIdList, pointIdList);
       const data = await client.getPlantRealTimeData({ psIdList, pointIdList });
       const plantInfo = data?.result_data?.device_point_list || [];
       return Promise.resolve(plantInfo);
@@ -232,7 +217,6 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
     }
   }
 
-  // poll one or multiple devices from one client
   async pollDeviceType({
     client,
     psKeyList,
@@ -241,8 +225,6 @@ module.exports = class MyBrandDriver extends OAuth2Driver {
   }) {
     try {
       if (deviceType === 'plant') throw new Error('Device type "plant" should not be used in pollDeviceType, use pollPlants instead');
-      // console.log('pollDevices called', deviceType, psKeyList, pointIdList);
-      // deviceData
       const data = await client.getDeviceRealTimeData({ deviceType, psKeyList, pointIdList });
       const deviceInfo = data?.result_data?.device_point_list || [];
       return Promise.resolve(deviceInfo);

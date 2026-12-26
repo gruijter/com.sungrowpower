@@ -19,7 +19,6 @@ along with com.sungrowpower.  If not, see <http://www.gnu.org/licenses/>.
 
 'use strict';
 
-// const Homey = require('homey');
 const util = require('util');
 const { OAuth2Device } = require('homey-oauth2app');
 
@@ -41,21 +40,10 @@ const setTimeoutPromise = util.promisify(setTimeout);
 // no new data this long at (next to) 0 W: an inverter asleep for the night (as com.foxess)
 const ASLEEP_AFTER_MS = 61 * 60 * 1000;
 
-// Two non-obvious rules govern every this.homey.__() + setUnavailable() pair below. Getting
-// either wrong leaves a broken device looking perfectly healthy, with nothing logged:
-//
-//  1. homey.__() resolves dots as a PATH, so locales/*.json must nest these keys
-//     ({ "error": { "reauthorize_required": ... } }). A flat "error.reauthorize_required"
-//     key packages and validates fine, then silently returns null at runtime.
-//  2. setUnavailable(null) is a silent no-op. getAvailable() flips to false locally, so the
-//     app believes it succeeded, while Homey keeps the device available with no message.
-//
-// Together those two hid a dead OAuth token behind stale readings. Verified on a Homey Pro
-// 2023 (2026-09-07): flat key -> msg=null -> available stayed true; nested key -> available
-// false with the message. Do not flatten these keys.
+// Keep the locale keys nested: homey.__() returns null for a flat "error.x" key, and
+// setUnavailable(null) leaves the device available (both confirmed live).
 
-// SungrowOAuth2Client flags this precisely on the error it throws; the message checks are a
-// fallback for failures raised elsewhere (e.g. straight from homey-oauth2app).
+// The message checks are for errors without the client's flag, e.g. from homey-oauth2app.
 const isReauthRequired = (error) => !!error && (error.reauthRequired === true
   || (typeof error.message === 'string'
     && (error.message.includes('refresh token') || error.message.includes('invalid_grant'))));
@@ -82,7 +70,6 @@ module.exports = class MyDevice extends OAuth2Device {
           .catch((error) => this.error(error));
       }
       await DeviceMigrator.syncCapabilityOptions(this, this.capabilityOptions(), { force: Boolean(migrated) }).catch((error) => this.error(error));
-      // poll once
       await this.eventListenerEveryXminutes().catch((error) => this.error(error));
       this.log(this.getName(), 'has been initialized');
     } catch (error) {
@@ -114,7 +101,7 @@ module.exports = class MyDevice extends OAuth2Device {
   async onUninit() {
     this.log('unInit', this.getName());
     this.destroyListeners();
-    await setTimeoutPromise(2000).catch((error) => this.error(error)); // wait 2 secs
+    await setTimeoutPromise(2000).catch((error) => this.error(error));
   }
 
   async onAdded() {
@@ -189,7 +176,6 @@ module.exports = class MyDevice extends OAuth2Device {
     this.lastPoll = Date.now();
     this.sleepShown = false;
     await this.setAvailable();
-    // map the data to homey capabilities
     const capFuncs = sungrowPointMap[`${this.driver.id}Map`][this.deviceType];
     const values = Object.fromEntries(Object.entries(capFuncs).map(([cap, func]) => [cap, func(data)]));
     if (this.driver.id === 'battery') {
@@ -198,11 +184,6 @@ module.exports = class MyDevice extends OAuth2Device {
       await this.showPowerSide(data).catch((error) => this.error(error));
     }
     for (const [cap, value] of Object.entries(values)) this.setCapability(cap, value).catch((error) => this.error(error));
-    // set settings that have changed
-    // const newSettings = {
-    //   plantName: data.ps_name,
-    // };
-    // for (const [key, value] of Object.entries(newSettings)) this.setSetting(key, value);
   }
 
   /**
@@ -272,7 +253,6 @@ module.exports = class MyDevice extends OAuth2Device {
     }
   }
 
-  // start listeners
   startListeners() {
     this.destroyListeners();
     this.log('starting listeners', this.getName());
@@ -280,7 +260,6 @@ module.exports = class MyDevice extends OAuth2Device {
       if (this.isPolling) return;
       this.isPolling = true;
       try {
-        // poll plant data
         if (this.deviceType === 'plant') {
           const plantInfo = await this.driver.pollPlants({
             client: this.oAuth2Client, psIdList: [this.psId], pointIdList: this.pointIdList,
@@ -289,7 +268,6 @@ module.exports = class MyDevice extends OAuth2Device {
             this.handleData(plantInfo[0]).catch((error) => this.error(error));
           }
         }
-        // poll device data
         if (this.deviceType !== 'plant') {
           let data = null;
           if (this.driver.id === 'meter' && this.usePlantFallback) {
@@ -371,7 +349,6 @@ module.exports = class MyDevice extends OAuth2Device {
     }
   }
 
-  // remove listeners
   destroyListeners() {
     this.log('removing listeners', this.getName());
     if (this._tokenUpdateTimer) {
