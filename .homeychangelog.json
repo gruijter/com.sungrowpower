@@ -1,4 +1,7 @@
 {
+  "3.0.4": {
+    "en": "Battery power and energy now shown on AC side. Fixed inverters becoming unavailable at night. Improved Modbus connection stability. Added logging to trace cloud logouts. Minor other fixes and improvements."
+  },
   "3.0.3": {
     "en": "Fixed cloud logouts caused by rate limiting."
   },
